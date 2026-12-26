@@ -114,15 +114,6 @@ export function RoleAndAISections() {
           </div>
 
 
-          {/* === PMD AI IMPACT GRAPH V6 START === */}
-
-          <figure className="pmdAiImpactVisual">
-
-            <img src="/site-assets/custom/ai-impact-growth.webp" alt={"وزاد عدد المطاعم التي تدعمها الذكاء الاصطناعي- من حيث كفاءة المطاعم، والإيرادات، ودوران الطاولة، وترضية الضيوف، في حين انخفضت التكاليف وفترات الانتظار والعمل اليدوي بمرور الوقت."} loading="lazy" decoding="async" />
-
-          </figure>
-
-          {/* === PMD AI IMPACT GRAPH V6 END === */}
 
 
           <div className="twoUpStoryGrid">

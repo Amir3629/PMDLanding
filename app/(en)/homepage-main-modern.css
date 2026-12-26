@@ -15,6 +15,7 @@ html:has(#pmd-home-main-modern) body > main { overflow: visible !important; }
 
 /* Hardware: same scroll-driven shelf approved on /homepage2. */
 #pmd-home-main-modern section[aria-labelledby^='home-hardware-title-'] {
+  position: relative !important;
   background: #ffffff !important;
   color: var(--pmdm-ink) !important;
   padding: 92px 0 100px !important;
@@ -227,12 +228,12 @@ html:has(#pmd-home-main-modern) body > main { overflow: visible !important; }
 }
 #pmd-home-main-modern .offerCard {
   display: grid !important;
-  grid-template-columns: 128px minmax(0, 1fr) !important;
-  gap: 24px !important;
+  grid-template-columns: 204px minmax(0, 1fr) !important;
+  gap: 34px !important;
   align-items: center !important;
-  min-height: 220px !important;
+  min-height: 272px !important;
   margin: 0 !important;
-  padding: 30px 0 !important;
+  padding: 34px 0 !important;
   border: 0 !important;
   border-bottom: 1px solid #bec9b9 !important;
   border-radius: 0 !important;
@@ -248,13 +249,15 @@ html:has(#pmd-home-main-modern) body > main { overflow: visible !important; }
   text-decoration: none !important;
 }
 #pmd-home-main-modern .offerCard .offerCardMedia {
-  width: 128px !important;
-  height: 152px !important;
+  width: 204px !important;
+  height: 224px !important;
   aspect-ratio: auto !important;
   margin: 0 !important;
-  border-radius: 70px 70px 8px 8px !important;
+  border-radius: 112px 112px 28px 28px !important;
   overflow: hidden !important;
   background: #dfe6d8 !important;
+  border: 1px solid rgba(12, 86, 61, .10) !important;
+  box-shadow: 0 18px 34px rgba(13, 52, 38, .10) !important;
 }
 #pmd-home-main-modern .offerCardMedia img {
   display: block !important;
@@ -482,8 +485,8 @@ html:has(#pmd-home-main-modern) body > main { overflow: visible !important; }
   #pmd-home-main-modern section[aria-labelledby^='home-hardware-title-'] > div > div:first-child > a { margin-top: 24px !important; display: inline-flex !important; }
   #pmd-home-main-modern .offerSection > .container { display: block !important; }
   #pmd-home-main-modern .offerSection .sectionHeading { position: static !important; margin-bottom: 16px !important; max-width: 780px !important; }
-  #pmd-home-main-modern .offerCard { grid-template-columns: 180px 1fr !important; gap: 28px !important; }
-  #pmd-home-main-modern .offerCard .offerCardMedia { width: 180px !important; height: 170px !important; }
+  #pmd-home-main-modern .offerCard { grid-template-columns: 204px 1fr !important; gap: 32px !important; }
+  #pmd-home-main-modern .offerCard .offerCardMedia { width: 204px !important; height: 224px !important; }
   #pmd-home-main-modern .workflowSection { display: block !important; padding: 76px var(--pmdm-gutter) !important; }
   #pmd-home-main-modern .workflowShowcase { position: static !important; display: grid !important; grid-template-columns: 1fr .6fr !important; margin-bottom: 38px !important; }
   #pmd-home-main-modern .workflowShowcaseVisual { height: 100% !important; }
@@ -501,8 +504,8 @@ html:has(#pmd-home-main-modern) body > main { overflow: visible !important; }
   #pmd-home-main-modern [data-card] > span:not([aria-hidden]) { inset: 20px 40px auto 20px !important; }
   #pmd-home-main-modern [data-card] > span[aria-hidden='true']:last-child { top: 17px !important; right: 16px !important; font-size: 20px !important; }
   #pmd-home-main-modern .offerSection { padding: 58px 0 !important; }
-  #pmd-home-main-modern .offerCard { grid-template-columns: 112px minmax(0, 1fr) !important; gap: 20px !important; }
-  #pmd-home-main-modern .offerCard .offerCardMedia { width: 112px !important; height: 160px !important; }
+  #pmd-home-main-modern .offerCard { grid-template-columns: 136px minmax(0, 1fr) !important; gap: 22px !important; }
+  #pmd-home-main-modern .offerCard .offerCardMedia { width: 136px !important; height: 172px !important; border-radius: 72px 72px 20px 20px !important; }
   #pmd-home-main-modern .offerCard h3 { font-size: 23px !important; }
   #pmd-home-main-modern .offerCard p { font-size: 14px !important; }
   #pmd-home-main-modern .workflowSection { padding: 58px var(--pmdm-gutter) !important; }
@@ -518,7 +521,7 @@ html:has(#pmd-home-main-modern) body > main { overflow: visible !important; }
   #pmd-home-main-modern [data-card] { aspect-ratio: .95 !important; border-radius: 20px !important; }
   #pmd-home-main-modern [data-card] strong { font-size: 25px !important; }
   #pmd-home-main-modern .offerCard { grid-template-columns: 1fr !important; gap: 20px !important; padding: 28px 0 !important; }
-  #pmd-home-main-modern .offerCard .offerCardMedia { width: 100% !important; height: 200px !important; border-radius: 12px !important; }
+  #pmd-home-main-modern .offerCard .offerCardMedia { width: 100% !important; height: 230px !important; border-radius: 26px !important; }
   #pmd-home-main-modern .offerCard p { font-size: 15px !important; }
 }
 
@@ -634,7 +637,6 @@ html:has(#pmd-home-main-modern) body > main { overflow: visible !important; }
    redundant GPU layers and repaint/compositing work. */
 @media (min-width: 1100px) and (min-height: 740px) {
   #pmd-home-main-modern[data-main-rail='on'] section[aria-labelledby^='home-hardware-title-'] [data-main-track] {
-    transform: translate3d(0, 0, 0) !important;
     will-change: transform !important;
     backface-visibility: hidden !important;
   }
@@ -815,3 +817,54 @@ html:has(#pmd-home-main-modern) body > main { overflow: visible !important; }
   }
 }
 /* === PMD MOBILE HARDWARE CAPTION CASCADE FIX V11.1 END === */
+
+/* === PMD HOME RAIL + OFFER MEDIA STABILITY V12 START ===
+   The sticky element is now the device rail only. Its parent container must
+   span the full scroll rail height so the sticky child can travel through it. */
+#pmd-home-main-modern[data-main-rail='on'] section[aria-labelledby^='home-hardware-title-'] > div {
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+/* Offer media frames: larger, premium arch shape on desktop.
+   These selectors intentionally outrank the legacy global 8:5 overrides. */
+body:has(#pmd-home-main-modern) #what-we-offer .offerCard .offerCardMedia {
+  width: 204px !important;
+  height: 224px !important;
+  min-height: 224px !important;
+  aspect-ratio: auto !important;
+  border-radius: 112px 112px 28px 28px !important;
+  border: 1px solid rgba(12, 86, 61, .10) !important;
+  box-shadow: 0 18px 34px rgba(13, 52, 38, .10) !important;
+  background: #dfe6d8 !important;
+}
+
+@media (max-width: 1099px) {
+  body:has(#pmd-home-main-modern) #what-we-offer .offerCard .offerCardMedia {
+    width: 204px !important;
+    height: 224px !important;
+    min-height: 224px !important;
+    aspect-ratio: auto !important;
+  }
+}
+
+@media (max-width: 760px) {
+  body:has(#pmd-home-main-modern) #what-we-offer .offerCard .offerCardMedia {
+    width: 136px !important;
+    height: 172px !important;
+    min-height: 172px !important;
+    aspect-ratio: auto !important;
+    border-radius: 72px 72px 20px 20px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  body:has(#pmd-home-main-modern) #what-we-offer .offerCard .offerCardMedia {
+    width: 100% !important;
+    height: 230px !important;
+    min-height: 230px !important;
+    aspect-ratio: auto !important;
+    border-radius: 26px !important;
+  }
+}
+/* === PMD HOME RAIL + OFFER MEDIA STABILITY V12 END === */

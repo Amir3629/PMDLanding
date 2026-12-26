@@ -143,15 +143,6 @@ export function RoleAndAISections() {
           </div>
 
 
-          {/* === PMD KI IMPACT GRAPH V6 START === */}
-
-          <figure className="pmdAiImpactVisual">
-
-            <img src="/site-assets/custom/ai-impact-growth.webp" alt={"Abbildung zeigt, dass KI-gestützte Restauranteffizienz, den Umsatz, den Tischumsatz und die Gästezufriedenheit unterstützt, während Kosten, Wartezeiten und manuelle Arbeit im Laufe der Zeit abnehmen."} loading="lazy" decoding="async" />
-
-          </figure>
-
-          {/* === PMD KI IMPACT GRAPH V6 END === */}
 
 
           <div className="twoUpStoryGrid">

@@ -9,7 +9,7 @@ export function mountHomepageMainModern(root, { onHardware = () => {} } = {}) {
   const precise = win.matchMedia('(hover: hover) and (pointer: fine)');
   const content = root.querySelector('[data-main-modern-content]');
   const hardware = content?.querySelector('section[aria-labelledby^="home-hardware-title-"]');
-  const pin = hardware?.firstElementChild;
+  const pin = hardware?.querySelector('[data-main-pin]');
   const track = hardware?.querySelector('[role="list"]');
   const devices = [...(track?.querySelectorAll('[data-card]') || [])];
   const steps = [...root.querySelectorAll('.workflowJourneyItem')];
@@ -27,6 +27,7 @@ export function mountHomepageMainModern(root, { onHardware = () => {} } = {}) {
   let leadHold = 0;
   let pinTop = 110;
   let pinHeight = 0;
+  let naturalPinTop = 0;
   let activeIndex = 0;
   let lastState = '';
 
@@ -73,7 +74,9 @@ export function mountHomepageMainModern(root, { onHardware = () => {} } = {}) {
 
     if (rail && hardware && track && pin) {
       const rect = hardware.getBoundingClientRect();
-      const p = clamp((pinTop - rect.top - leadHold) / Math.max(1, span));
+      // Only the device rail is sticky; the heading scrolls normally.
+      const passed = win.scrollY - naturalPinTop + pinTop;
+      const p = clamp((passed - leadHold) / Math.max(1, span));
       const x = Math.round(-distance * p);
       style(track, 'transform', `translate3d(${x}px, 0, 0)`, 'important');
       activeIndex = Math.round(p * Math.max(1, devices.length - 1));
@@ -107,12 +110,24 @@ export function mountHomepageMainModern(root, { onHardware = () => {} } = {}) {
     if (rail) {
       const width = pin.clientWidth;
       pinHeight = pin.offsetHeight;
+      const hwRect = hardware.getBoundingClientRect();
+      const sectionTop = win.scrollY + hwRect.top;
+      // Measure from the non-sticky intro block, never from the sticky pin
+      // (offsetTop of a stuck element changes with the current scroll).
+      const intro = pin.previousElementSibling;
+      if (intro) {
+        const introCs = win.getComputedStyle(intro);
+        naturalPinTop = win.scrollY + intro.getBoundingClientRect().bottom + (parseFloat(introCs.marginBottom) || 0);
+      } else {
+        naturalPinTop = sectionTop + pin.offsetTop;
+      }
+      const offsetInSection = naturalPinTop - sectionTop;
       distance = Math.max(0, track.scrollWidth - width);
       span = distance * 0.9;
       leadHold = Math.min(220, Math.max(140, Math.round(win.innerHeight * 0.18)));
       pinTop = Math.max(104, Math.round((win.innerHeight - pinHeight) / 2));
       style(hardware, '--pmdm-pin-top', `${pinTop}px`);
-      style(hardware, '--pmdm-rail-height', `${Math.ceil(pinHeight + leadHold + span + 160)}px`);
+      style(hardware, '--pmdm-rail-height', `${Math.ceil(offsetInSection + pinHeight + leadHold + span + 240)}px`);
     } else if (track) {
       pinHeight = 0;
       leadHold = 0;
@@ -128,9 +143,8 @@ export function mountHomepageMainModern(root, { onHardware = () => {} } = {}) {
   function goToIndex(index, immediate = false) {
     if (!rail || !hardware) return;
     const target = clamp(index, 0, devices.length - 1);
-    const absoluteTop = win.scrollY + hardware.getBoundingClientRect().top;
-    const nextY = absoluteTop - pinTop + leadHold + (target / Math.max(1, devices.length - 1)) * span;
-    win.scrollTo({ top: nextY, behavior: immediate || !enabled() ? 'auto' : 'smooth' });
+    const nextY = naturalPinTop - pinTop + leadHold + (target / Math.max(1, devices.length - 1)) * span;
+    win.scrollTo({ top: nextY, behavior: 'auto' });
   }
 
   listen(win, 'scroll', schedule, { passive: true });

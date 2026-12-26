@@ -108,8 +108,9 @@ export default function HomeHardwareRunway({ locale = 'en' }) {
           </a>
         </div>
 
-        <div className={styles.grid} role="list" aria-label={copy.productsLabel}>
-          {copy.devices.map((device, index) => (
+        <div className={styles.rail} data-main-pin>
+          <div className={styles.grid} role="list" aria-label={copy.productsLabel}>
+            {copy.devices.map((device, index) => (
             <a
               className={styles.card}
               href={href}
@@ -135,7 +136,8 @@ export default function HomeHardwareRunway({ locale = 'en' }) {
 
               <span className={styles.arrow} aria-hidden="true">→</span>
             </a>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

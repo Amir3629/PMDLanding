@@ -10164,3 +10164,28 @@ body:not(:has(section.hero.pmdHeroFullBleedFix)) .siteHeader {
 .pmdHeroBenefits { list-style: none; padding-inline-start: 0; display: grid; gap: .55rem; }
 .pmdHeroBenefits li { display: flex; align-items: flex-start; gap: .65rem; line-height: 1.5; }
 .pmdHeroBenefits li::before { content: "✓"; flex: none; color: #287657; font-weight: 750; }
+
+/* === PMD SCROLL STABILITY V1 START ===
+   Keep scrolling static and jitter-free across the landing site.
+   Any legacy reveal/enter/soft-lift classes are neutralised so sections no
+   longer shift, scale or blur while the user scrolls. */
+html { scroll-behavior: auto !important; }
+
+html.pmd-motion-ready .pmd-reveal,
+html.pmd-motion-ready .pmd-reveal.pmd-in-view,
+html.pmd-motion-ready .pmd-reveal-v2,
+html.pmd-motion-ready .pmd-reveal-v2.pmd-in-view-v2,
+html.pmd-motion-ready .pmd-enter,
+html.pmd-motion-ready .pmd-enter-v2,
+.pmd-soft-lift,
+.pmd-soft-lift:hover,
+.pmd-soft-lift-v2,
+.pmd-soft-lift-v2:hover {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  transition: none !important;
+  animation: none !important;
+  will-change: auto !important;
+}
+/* === PMD SCROLL STABILITY V1 END === */
