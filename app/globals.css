@@ -10830,3 +10830,383 @@ html.pmd-motion-ready .pmd-enter-v2,
   display: inline-block;
 }
 /* === PMD FOOTER CONTACT LINKS V1 END === */
+
+/* === PMD PRICING STICKY TABLE HEADER V4 START === */
+@media (min-width: 1041px) {
+  .pmdCompareBlock {
+    scroll-margin-top: 112px;
+  }
+  .pmdCompareScroll {
+    overflow: visible;
+  }
+  .pmdCompareTable {
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 24px;
+  }
+  .pmdCompareTable thead th {
+    position: sticky;
+    top: 106px;
+    z-index: 20;
+    background: #ffffff;
+    box-shadow: 0 8px 18px rgba(5, 55, 41, .08);
+  }
+  .pmdCompareTable thead th:nth-child(3) {
+    background: #f2f9ef;
+  }
+  .pmdCompareTable thead th:first-child {
+    border-top-left-radius: 22px;
+  }
+  .pmdCompareTable thead th:last-child {
+    border-top-right-radius: 22px;
+  }
+  .pmdCompareTable tbody tr:last-child th:first-child {
+    border-bottom-left-radius: 22px;
+  }
+  .pmdCompareTable tbody tr:last-child td:last-child {
+    border-bottom-right-radius: 22px;
+  }
+}
+/* === PMD PRICING STICKY TABLE HEADER V4 END === */
+
+/* === PMD CONTACT FORM COLUMN + REAL SUBMIT V1 START === */
+.contactFormCol {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+.contactFormCol .contactPhoneBlock {
+  margin-top: 0;
+}
+.contactForm button[disabled] {
+  opacity: .65;
+  cursor: wait;
+}
+.contactForm .formSuccess {
+  display: block;
+  margin-top: 14px;
+  padding: 15px 16px;
+  border: 1px solid #cfe8da;
+  line-height: 1.6;
+}
+.contactForm .formSuccess strong {
+  color: #0b533f;
+}
+.contactForm .formSuccess span {
+  display: block;
+  margin-top: 4px;
+}
+.formError {
+  margin: 12px 0 0;
+  padding: 13px 15px;
+  border: 1px solid #f1c9c9;
+  border-radius: 11px;
+  background: #fdf0f0;
+  color: #982b2b;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+/* === PMD CONTACT FORM COLUMN + REAL SUBMIT V1 END === */
+
+/* === PMD PLAN SIGNUP MODAL V1 START === */
+.pmdPlanCta {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.pmdLeadOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(4, 20, 16, .58);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+.pmdLeadModal {
+  width: min(640px, 100%);
+  max-height: min(90vh, 900px);
+  overflow-y: auto;
+  border-radius: 28px;
+  background: #ffffff;
+  color: #0b2e25;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, .35);
+}
+.pmdLeadHead {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 26px 18px;
+  border-bottom: 1px solid #e1eae2;
+  background: #f6faf5;
+}
+.pmdLeadHead span {
+  display: block;
+  margin-bottom: 5px;
+  color: #0b9162;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.pmdLeadHead h3 {
+  margin: 0;
+  color: #082f26;
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.05;
+  letter-spacing: -.035em;
+  font-weight: 750;
+}
+.pmdLeadClose {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #d7e3db;
+  background: #ffffff;
+  color: #0b2e25;
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+}
+.pmdLeadForm {
+  padding: 22px 26px 26px;
+}
+.pmdLeadIntro {
+  margin: 0 0 16px;
+  color: #5c6e65;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.pmdLeadPlanBox {
+  margin: 0 0 18px;
+  padding: 15px 17px;
+  border: 1px solid #cfe4d6;
+  border-radius: 16px;
+  background: #f1f8f3;
+}
+.pmdLeadPlanBox > span {
+  display: block;
+  margin-bottom: 4px;
+  color: #267051;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.pmdLeadPlanBox strong {
+  display: block;
+  color: #083f2e;
+  font-size: 18px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+.pmdLeadPlanBox p {
+  margin: 5px 0 0;
+  color: #5c6e65;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.pmdLeadGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.pmdLeadForm label {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 13px;
+  color: #31453c;
+  font-size: 12.5px;
+  font-weight: 750;
+}
+.pmdLeadForm input,
+.pmdLeadForm select,
+.pmdLeadForm textarea {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #d4e2da;
+  border-radius: 10px;
+  background: #fbfdfc;
+  color: #13231c;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  outline: none;
+}
+.pmdLeadForm input:focus,
+.pmdLeadForm select:focus,
+.pmdLeadForm textarea:focus {
+  border-color: #5cc095;
+  box-shadow: 0 0 0 3px rgba(11, 166, 106, .1);
+}
+.pmdLeadError {
+  margin: 4px 0 12px;
+  padding: 12px 14px;
+  border: 1px solid #f1c9c9;
+  border-radius: 10px;
+  background: #fdf0f0;
+  color: #982b2b;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.pmdLeadSubmit {
+  width: 100%;
+  margin-top: 6px;
+  cursor: pointer;
+}
+.pmdLeadSubmit[disabled] {
+  opacity: .65;
+  cursor: wait;
+}
+.pmdLeadSuccess {
+  padding: 28px 26px 30px;
+  text-align: center;
+}
+.pmdLeadSuccessIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: #e2f5ea;
+  color: #12794f;
+}
+.pmdLeadSuccess h4 {
+  margin: 0 0 8px;
+  color: #082f26;
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -.03em;
+}
+.pmdLeadSuccess > p {
+  max-width: 480px;
+  margin: 0 auto 16px;
+  color: #5c6e65;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.pmdLeadRef {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 18px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: #f1f8f3;
+  border: 1px solid #cfe4d6;
+  font-size: 12px;
+  color: #5c6e65;
+}
+.pmdLeadRef strong {
+  color: #083f2e;
+  font-size: 13px;
+  letter-spacing: .02em;
+}
+.pmdLeadSuccess .pmdLeadPlanBox {
+  text-align: start;
+}
+.pmdLeadNext {
+  margin: 18px 0;
+  padding: 17px 19px;
+  border: 1px solid #e1eae2;
+  border-radius: 16px;
+  text-align: start;
+  background: #fbfdfb;
+}
+.pmdLeadNext > span {
+  display: block;
+  margin-bottom: 9px;
+  color: #267051;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.pmdLeadNext ol {
+  margin: 0;
+  padding-inline-start: 18px;
+  display: grid;
+  gap: 7px;
+  color: #3d4f48;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.pmdLeadPhones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  margin-bottom: 18px;
+  font-size: 12.5px;
+  color: #5c6e65;
+}
+.pmdLeadPhones > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.pmdLeadPhones a {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 13px;
+  border: 1px solid #cfe2d7;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #075b42;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.pmdLeadPhones a:hover {
+  background: #eef7f1;
+}
+.pmdLeadDone {
+  min-width: 180px;
+  cursor: pointer;
+}
+@media (max-width: 680px) {
+  .pmdLeadOverlay {
+    padding: 10px;
+  }
+  .pmdLeadModal {
+    border-radius: 22px;
+    max-height: 92vh;
+  }
+  .pmdLeadHead {
+    padding: 16px 18px 14px;
+  }
+  .pmdLeadForm {
+    padding: 18px 18px 22px;
+  }
+  .pmdLeadGrid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .pmdLeadSuccess {
+    padding: 22px 18px 24px;
+  }
+}
+/* === PMD PLAN SIGNUP MODAL V1 END === */
+
+/* === PMD PRICING STICKY TABLE ANCESTOR FIX V4.1 START === */
+main:has(.pmdCompareBlock) {
+  overflow: visible !important;
+}
+body:has(.pmdCompareBlock) {
+  overflow-x: clip;
+}
+/* === PMD PRICING STICKY TABLE ANCESTOR FIX V4.1 END === */

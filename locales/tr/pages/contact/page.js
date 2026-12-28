@@ -33,9 +33,9 @@ export default function ContactPage() {
               <li>Takım Yönetimi: 6 rol bazlı çalışma alanı ve yetkiler</li>
               <li>Müşteri MİY’i: profiller, sadakat, teklifler, kampanyalar ve geri bildirim</li>
               <li>Entegrasyonlar: POS, muhasebe, teslimat, ödeme ve stok içeriği</li>
-            </ul><div className="contactPhoneBlock"><span className="eyebrow">Konuşmayı mı tercih ediyorsunuz?</span><h3>Ekibimizi arayın</h3><p>Bize doğrudan ulaşın:</p><div className="contactPhoneLinks">{PHONE_NUMBERS.map((phone) => <a href={phone.href} key={phone.href}>{phone.display}</a>)}</div></div>
+            </ul>
           </div>
-          <ContactForm />
+          <div className="contactFormCol"><ContactForm /><div className="contactPhoneBlock"><span className="eyebrow">Konuşmayı mı tercih ediyorsunuz?</span><h3>Ekibimizi arayın</h3><p>Bize doğrudan ulaşın:</p><div className="contactPhoneLinks">{PHONE_NUMBERS.map((phone) => <a href={phone.href} key={phone.href}>{phone.display}</a>)}</div></div></div>
         </div>
       </section>
     </>

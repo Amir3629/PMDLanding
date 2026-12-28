@@ -52,3 +52,6 @@ _backup_*/
 coverage/
 
 # === PMD GITHUB IGNORE END ===
+
+# Lead submissions captured by /api/lead
+/storage/

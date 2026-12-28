@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { Icon } from './Icons';
+import PlanSignupButton from './PlanSignupButton';
 import JsonLd from './JsonLd';
 import { absoluteUrl, localisedPath } from '@/lib/seo';
 
@@ -93,10 +94,11 @@ export default function PricingPlans({ copy }) {
                     <strong>{plan.price}</strong>
                     <span>{copy.perMonth}</span>
                   </div>
-                  <a className="button pmdPlanCta" href={copy.contactHref}>
-                    {copy.cta}
-                    <Icon name="arrow" size={16} />
-                  </a>
+                  <PlanSignupButton
+                    plan={plan}
+                    locale={locale}
+                    perMonth={copy.perMonth}
+                  />
                 </div>
 
                 <p className="pmdPlanIncludes">{plan.includes}</p>
