@@ -7,6 +7,13 @@ export const pricingPlans = {
     cta: 'Get started',
     contactHref: '/contact',
     note: 'Monthly software subscription. Prices shown in EUR per month.',
+    compareLabel: 'Compare all features',
+    tableEyebrow: 'Full feature comparison',
+    tableTitle: 'Compare plans feature by feature.',
+    tableIntro: 'See exactly what is included in each PayMyDine plan.',
+    featureColumn: 'Feature',
+    includedLabel: 'Included',
+    notIncludedLabel: 'Not included',
     featuredLabel: 'Most popular',
     plans: [
       {
@@ -161,6 +168,13 @@ export const pricingPlans = {
     cta: 'Jetzt anfragen',
     contactHref: '/de/contact',
     note: 'Monatliches Software-Abo. Preise in EUR pro Monat.',
+    compareLabel: 'Alle Funktionen vergleichen',
+    tableEyebrow: 'Vollständiger Funktionsvergleich',
+    tableTitle: 'Pakete Funktion für Funktion vergleichen.',
+    tableIntro: 'Sehen Sie genau, was in jedem PayMyDine-Paket enthalten ist.',
+    featureColumn: 'Funktion',
+    includedLabel: 'Enthalten',
+    notIncludedLabel: 'Nicht enthalten',
     featuredLabel: 'Am beliebtesten',
     plans: [
       {
@@ -315,6 +329,13 @@ export const pricingPlans = {
     cta: 'Hemen başvur',
     contactHref: '/tr/contact',
     note: 'Aylık yazılım aboneliği. Fiyatlar aylık olarak TL cinsindendir.',
+    compareLabel: 'Tüm özellikleri karşılaştır',
+    tableEyebrow: 'Tam özellik karşılaştırması',
+    tableTitle: 'Paketleri özellik özellik karşılaştırın.',
+    tableIntro: 'Her PayMyDine paketine nelerin dahil olduğunu tam olarak görün.',
+    featureColumn: 'Özellik',
+    includedLabel: 'Dahil',
+    notIncludedLabel: 'Dahil değil',
     featuredLabel: 'En popüler',
     plans: [
       {

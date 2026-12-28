@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { Icon } from './Icons';
 import JsonLd from './JsonLd';
 import { absoluteUrl, localisedPath } from '@/lib/seo';
@@ -23,6 +24,7 @@ export default function PricingPlans({ copy }) {
         : 'en';
   const currency = locale === 'tr' ? 'TRY' : 'EUR';
   const plansUrl = absoluteUrl(localisedPath(locale, '/pricing'));
+
   const offersSchema = {
     '@context': 'https://schema.org',
     '@type': 'OfferCatalog',
@@ -57,62 +59,125 @@ export default function PricingPlans({ copy }) {
     })
   };
 
+  const compareGroups = copy.plans.flatMap((plan, planIndex) =>
+    plan.groups.map((group) => ({
+      ...group,
+      planIndex
+    }))
+  );
+
   return (
     <>
       <JsonLd data={offersSchema} />
       <section className="section pmdPlansSection" id="plans">
-      <div className="container">
-        <div className="sectionHeading centerHeading">
-          <span className="eyebrow">{copy.eyebrow}</span>
-          <h2>{copy.title}</h2>
-          <p>{copy.intro}</p>
-        </div>
+        <div className="container">
+          <div className="sectionHeading centerHeading">
+            <span className="eyebrow">{copy.eyebrow}</span>
+            <h2>{copy.title}</h2>
+            <p>{copy.intro}</p>
+          </div>
 
-        <div className="pmdPlansGrid">
-          {copy.plans.map((plan) => (
-            <article
-              className={`pmdPlanCard${plan.featured ? ' isFeatured' : ''}`}
-              key={plan.id || plan.name}
-            >
-              <div className="pmdPlanHead">
-                {plan.featured && copy.featuredLabel ? (
-                  <span className="pmdPlanBadge">{copy.featuredLabel}</span>
-                ) : null}
-                <h3>{plan.name}</h3>
-                <p className="pmdPlanSummary">{plan.summary}</p>
-                <div className="pmdPlanPrice">
-                  <strong>{plan.price}</strong>
-                  <span>{copy.perMonth}</span>
-                </div>
-                <a className="button pmdPlanCta" href={copy.contactHref}>
-                  {copy.cta}
-                  <Icon name="arrow" size={16} />
-                </a>
-              </div>
-
-              <p className="pmdPlanIncludes">{plan.includes}</p>
-
-              <div className="pmdPlanGroups">
-                {plan.groups.map((group) => (
-                  <div className="pmdPlanGroup" key={group.title}>
-                    <h4>{group.title}</h4>
-                    <ul>
-                      {group.items.map((item) => (
-                        <li key={item}>
-                          <Icon name="check" size={15} />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
+          <div className="pmdPlansGrid">
+            {copy.plans.map((plan) => (
+              <article
+                className={`pmdPlanCard${plan.featured ? ' isFeatured' : ''}`}
+                key={plan.id || plan.name}
+              >
+                <div className="pmdPlanHead">
+                  {plan.featured && copy.featuredLabel ? (
+                    <span className="pmdPlanBadge">{copy.featuredLabel}</span>
+                  ) : null}
+                  <h3>{plan.name}</h3>
+                  <p className="pmdPlanSummary">{plan.summary}</p>
+                  <div className="pmdPlanPrice">
+                    <strong>{plan.price}</strong>
+                    <span>{copy.perMonth}</span>
                   </div>
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
+                  <a className="button pmdPlanCta" href={copy.contactHref}>
+                    {copy.cta}
+                    <Icon name="arrow" size={16} />
+                  </a>
+                </div>
 
-        <p className="pmdPlanNote">{copy.note}</p>
-      </div>
+                <p className="pmdPlanIncludes">{plan.includes}</p>
+
+                <a className="pmdPlanCompareLink" href="#compare-plans">
+                  {copy.compareLabel}
+                  <span aria-hidden="true">↓</span>
+                </a>
+              </article>
+            ))}
+          </div>
+
+          <p className="pmdPlanNote">{copy.note}</p>
+
+          <div className="pmdCompareBlock" id="compare-plans">
+            <div className="sectionHeading centerHeading pmdCompareHeading">
+              <span className="eyebrow">{copy.tableEyebrow}</span>
+              <h2>{copy.tableTitle}</h2>
+              <p>{copy.tableIntro}</p>
+            </div>
+
+            <div className="pmdCompareScroll">
+              <table className="pmdCompareTable">
+                <caption className="pmdSrOnly">{copy.tableTitle}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">{copy.featureColumn}</th>
+                    {copy.plans.map((plan) => (
+                      <th scope="col" key={plan.id || plan.name}>
+                        <span>{plan.name}</span>
+                        <strong>{plan.price}</strong>
+                        <em>{copy.perMonth}</em>
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {compareGroups.map((group) => (
+                    <Fragment key={group.title}>
+                      <tr className="pmdCompareGroupRow">
+                        <th scope="colgroup" colSpan={copy.plans.length + 1}>
+                          {group.title}
+                        </th>
+                      </tr>
+                      {group.items.map((item) => (
+                        <tr key={`${group.title}-${item}`}>
+                          <th scope="row">{item}</th>
+                          {copy.plans.map((plan, columnIndex) => {
+                            const included = columnIndex >= group.planIndex;
+                            return (
+                              <td
+                                key={plan.id || plan.name}
+                                className={included ? 'isIncluded' : 'isMuted'}
+                              >
+                                {included ? (
+                                  <span
+                                    className="pmdCompareYes"
+                                    aria-label={copy.includedLabel}
+                                  >
+                                    <Icon name="check" size={16} />
+                                  </span>
+                                ) : (
+                                  <span
+                                    className="pmdCompareNo"
+                                    aria-label={copy.notIncludedLabel}
+                                  >
+                                    —
+                                  </span>
+                                )}
+                              </td>
+                            );
+                          })}
+                        </tr>
+                      ))}
+                    </Fragment>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
       </section>
     </>
   );

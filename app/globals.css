@@ -10387,3 +10387,186 @@ html.pmd-motion-ready .pmd-enter-v2,
   }
 }
 /* === PMD PRICING PLANS V1 END === */
+
+/* === PMD PRICING COMPARISON TABLE V2 START === */
+.pmdPlanCompareLink {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: max-content;
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(12, 86, 61, .3);
+  color: #0c563d;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.pmdPlanCompareLink:hover {
+  border-bottom-color: #0c563d;
+}
+.pmdPlanCard.isFeatured .pmdPlanCompareLink {
+  color: #d8f47b;
+  border-bottom-color: rgba(216, 244, 123, .4);
+}
+.pmdPlanCard.isFeatured .pmdPlanCompareLink:hover {
+  border-bottom-color: #d8f47b;
+}
+.pmdCompareBlock {
+  margin-top: 78px;
+  scroll-margin-top: 118px;
+}
+.pmdCompareHeading {
+  margin-bottom: 34px !important;
+}
+.pmdCompareScroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid #d7e1d6;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 14px 34px rgba(5, 55, 41, .05);
+}
+.pmdCompareTable {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: #102f27;
+  font-size: 13px;
+}
+.pmdCompareTable thead th {
+  padding: 20px 16px 18px;
+  border-bottom: 1px solid #d7e1d6;
+  background: #f4f8f3;
+  color: #0b2e25;
+  text-align: center;
+  vertical-align: bottom;
+  font-weight: 700;
+}
+.pmdCompareTable thead th:first-child {
+  width: 43%;
+  text-align: left;
+  color: #5d6e65;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-weight: 900;
+}
+.pmdCompareTable thead th span {
+  display: block;
+  margin-bottom: 6px;
+  color: #267051;
+  font-size: 10px;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  font-weight: 900;
+}
+.pmdCompareTable thead th strong {
+  display: inline-block;
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  font-weight: 800;
+}
+.pmdCompareTable thead th em {
+  margin-inline-start: 4px;
+  color: #64756d;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+}
+.pmdCompareTable tbody th[scope='row'] {
+  padding: 11px 16px;
+  border-bottom: 1px solid #edf1ed;
+  background: #ffffff;
+  color: #3d4f48;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+.pmdCompareTable tbody td {
+  width: 19%;
+  padding: 10px 12px;
+  border-bottom: 1px solid #edf1ed;
+  text-align: center;
+  vertical-align: middle;
+}
+.pmdCompareTable tbody tr:last-child th,
+.pmdCompareTable tbody tr:last-child td {
+  border-bottom: 0;
+}
+.pmdCompareGroupRow th {
+  padding: 12px 16px !important;
+  border-top: 1px solid #d7e1d6;
+  border-bottom: 1px solid #d7e1d6 !important;
+  background: #eaf2e6 !important;
+  color: #0c563d !important;
+  font-size: 10.5px !important;
+  line-height: 1.3 !important;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  font-weight: 900 !important;
+  text-align: left;
+}
+.pmdCompareTable tbody tr.pmdCompareGroupRow:first-child th {
+  border-top: 0;
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+}
+.pmdCompareYes {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #e3f5eb;
+  color: #12794f;
+}
+.pmdCompareNo {
+  color: #b4c0b9;
+  font-weight: 700;
+}
+.pmdCompareTable td.isIncluded {
+  background: #fbfdfb;
+}
+.pmdCompareTable thead th:nth-child(3) {
+  background: #edf5ea;
+}
+.pmdCompareTable tbody td:nth-child(3) {
+  background: #f5faf4;
+}
+.pmdSrOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 1040px) {
+  .pmdCompareBlock {
+    margin-top: 54px;
+  }
+}
+@media (max-width: 680px) {
+  .pmdCompareBlock {
+    margin-top: 44px;
+    scroll-margin-top: 90px;
+  }
+  .pmdCompareScroll {
+    border-radius: 18px;
+  }
+  .pmdCompareTable {
+    min-width: 680px;
+  }
+  .pmdCompareTable thead th:first-child {
+    width: 38%;
+  }
+}
+/* === PMD PRICING COMPARISON TABLE V2 END === */
