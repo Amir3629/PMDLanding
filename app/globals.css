@@ -10570,3 +10570,63 @@ html.pmd-motion-ready .pmd-enter-v2,
   }
 }
 /* === PMD PRICING COMPARISON TABLE V2 END === */
+
+/* === PMD CONTACT PHONE NUMBERS V1 START === */
+.contactPhoneBlock {
+  margin-top: 30px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #f7faf8;
+}
+.contactPhoneBlock .eyebrow {
+  margin-bottom: 10px;
+}
+.contactPhoneBlock h3 {
+  margin: 10px 0 6px;
+  color: var(--forest-deep);
+  font-size: 24px;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+.contactPhoneBlock p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.contactPhoneLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.contactPhoneLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 17px;
+  border: 1px solid #cfe2d7;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #075b42;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  text-decoration: none;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.contactPhoneLinks a:hover,
+.contactPhoneLinks a:focus-visible {
+  background: #eaf6ee;
+  border-color: #9fc8b3;
+}
+@media (max-width: 480px) {
+  .contactPhoneLinks {
+    flex-direction: column;
+  }
+  .contactPhoneLinks a {
+    justify-content: center;
+  }
+}
+/* === PMD CONTACT PHONE NUMBERS V1 END === */

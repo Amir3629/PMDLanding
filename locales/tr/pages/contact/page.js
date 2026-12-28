@@ -1,5 +1,6 @@
 import PageHero from '@/locales/tr/components/PageHero';
 import ContactForm from '@/locales/tr/components/ContactForm';
+import { PHONE_NUMBERS } from '@/data/contact';
 
 export const metadata = {
   title: 'Restoran Yazılımı Tanıtımı Talep Edin',
@@ -32,7 +33,7 @@ export default function ContactPage() {
               <li>Takım Yönetimi: 6 rol bazlı çalışma alanı ve yetkiler</li>
               <li>Müşteri MİY’i: profiller, sadakat, teklifler, kampanyalar ve geri bildirim</li>
               <li>Entegrasyonlar: POS, muhasebe, teslimat, ödeme ve stok içeriği</li>
-            </ul>
+            </ul><div className="contactPhoneBlock"><span className="eyebrow">Konuşmayı mı tercih ediyorsunuz?</span><h3>Ekibimizi arayın</h3><p>Bize doğrudan ulaşın:</p><div className="contactPhoneLinks">{PHONE_NUMBERS.map((phone) => <a href={phone.href} key={phone.href}>{phone.display}</a>)}</div></div>
           </div>
           <ContactForm />
         </div>

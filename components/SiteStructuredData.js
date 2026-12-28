@@ -98,7 +98,24 @@ export default function SiteStructuredData({
         },
 
         description:
-          copy.description
+          copy.description,
+
+        contactPoint: [
+          {
+            '@type': 'ContactPoint',
+            telephone: '+496940807080',
+            contactType: 'customer service',
+            areaServed: ['DE', 'TR'],
+            availableLanguage: ['English', 'German', 'Turkish', 'Arabic']
+          },
+          {
+            '@type': 'ContactPoint',
+            telephone: '+496994177449',
+            contactType: 'customer service',
+            areaServed: ['DE', 'TR'],
+            availableLanguage: ['English', 'German', 'Turkish', 'Arabic']
+          }
+        ]
       },
 
       {

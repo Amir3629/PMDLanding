@@ -1,3 +1,4 @@
+import { PHONE_NUMBERS } from '@/data/contact';
 import Logo from './Logo';
 import { productAreas } from "@/locales/de/data/site";
 export default function Footer() {
@@ -25,6 +26,10 @@ export default function Footer() {
           <a href="/de/pricing">Preise</a>
           <a href="/de/company">Unternehmen</a>
           <a href="/de/contact">Demo buchen</a>
+        </div>
+        <div>
+          <h4>Kontakt</h4>
+          {PHONE_NUMBERS.map((phone) => <a href={phone.href} key={phone.href}>{phone.display}</a>)}
         </div>
       </div>
       <div className="container footerBottom"><span>© 2026 PayMyDine.</span><span>Restaurantbetrieb, Rolle für Rolle.</span></div>

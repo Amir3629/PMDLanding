@@ -1,3 +1,4 @@
+import { PHONE_NUMBERS } from '@/data/contact';
 import Logo from './Logo';
 import { productAreas } from '@/locales/tr/data/site';
 
@@ -27,6 +28,10 @@ export default function Footer() {
           <a href="/tr/pricing">Fiyatlama</a>
           <a href="/tr/company">Şirket</a>
           <a href="/tr/contact">Tanıtım talep et</a>
+        </div>
+        <div>
+          <h4>İletişim</h4>
+          {PHONE_NUMBERS.map((phone) => <a href={phone.href} key={phone.href}>{phone.display}</a>)}
         </div>
       </div>
       <div className="container footerBottom"><span>© 2026 PayMyDine.</span><span>Restoran operasyonları, rollere göre.</span></div>
