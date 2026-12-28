@@ -3,7 +3,7 @@ import { metadataForRoute } from '@/lib/seo';
 
 export const metadata = metadataForRoute('de', '/hardware', {
   title: 'Restaurant-Kassenhardware und Zahlungsgeräte',
-  description: 'Entdecken Sie die PayMyDine Hardware: Pro D100 und Pro D200 Desktop-POS, Mini D200, Pro HT 100 Handheld-POS, K100 Selbstbedienungskiosk, KD 100 Küchen-Displaysystem, Mini PT 100 Zahlungsterminal sowie Tischdisplays, Belegdrucker und Kassenschubladen.'
+  description: 'Entdecken Sie die PayMyDine Hardware: Pro D100 und Pro D200 Desktop-POS, Mini D200, Pro HT 100 Handheld-POS, K100 Selbstbedienungskiosk, KD 100 Küchen-Displaysystem, Mini PT 100 Zahlungsterminal sowie Belegdrucker und Kassenschubladen.'
 });
 
 const copy = {
@@ -52,12 +52,7 @@ const copy = {
       bullets: ["Live-Bestellwarteschlange für die Küche", "Sichtbarer Vorbereitungsstatus", "Klare Übergabe an den Service"]
     },
     {
-      type: "payment-terminal", shortLabel: "ZAHLUNG", category: "Mini-Zahlungsterminal", name: "PayMyDine Mini PT 100", image: "/hardware/smart-payment-terminal.webp",
-      body: "Ein Mini-Zahlungsterminal für schnelle Karten- und Kontaktloszahlungen am Tresen oder direkt am Tisch.",
-      bullets: ["Karten- und Kontaktloszahlungen", "Kompaktes Handgerät", "Passt in den PayMyDine-Zahlungsablauf"]
-    },
-    {
-      type: "table", shortLabel: "QR + PAY", category: "Tischdisplay", name: "Tisch-QR- & Bezahldisplay", image: "/site-assets/hardware-device-20261004/table-qr-pay-display.webp",
+      type: "payment-terminal", shortLabel: "ZAHLUNG", category: "Mini-Zahlungsterminal", name: "PayMyDine Mini PT 100", image: "/site-assets/hardware-device-20261004/table-qr-pay-display.webp",
       body: "Ein kompaktes Gerät für jeden Tisch, das den QR-Einstieg sichtbar macht und Zahlungen direkt am Tisch unterstützt.",
       bullets: ["QR-Menü und Bestelleinstieg", "Zahlungsablauf am Tisch", "Gut sichtbar direkt am Tisch"]
     },

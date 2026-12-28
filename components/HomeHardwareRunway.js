@@ -7,8 +7,7 @@ const DEVICE_IMAGES = {
   ht100: '/site-assets/hardware-device-20261004/mobile-pos-terminal.webp',
   k100: '/site-assets/hardware-device-20261004/kiosk.webp',
   kd100: '/site-assets/hardware-device-20261004/kds.webp',
-  pt100: '/hardware/smart-payment-terminal.webp',
-  table: '/site-assets/hardware-device-20261004/table-qr-pay-display.webp',
+  pt100: '/site-assets/hardware-device-20261004/table-qr-pay-display.webp',
   printer: '/site-assets/hardware-device-20261004/printer.webp',
   drawer: '/site-assets/hardware-device-20261004/cash-drawer.webp'
 };
@@ -28,7 +27,6 @@ const COPY = {
       { role: 'Self-Service Kiosk', name: 'Self-Service Kiosk', image: DEVICE_IMAGES.k100, position: 'center' },
       { role: 'Kitchen Display System', name: 'Kitchen Display System', image: DEVICE_IMAGES.kd100, position: 'center' },
       { role: 'Mini Payment Terminal', name: 'Mini Payment Terminal', image: DEVICE_IMAGES.pt100, position: 'center' },
-      { role: 'Table-side Display', name: 'Table QR & Pay Display', image: DEVICE_IMAGES.table, position: 'center' },
       { role: 'Receipts', name: 'Printer', image: DEVICE_IMAGES.printer, position: 'center' },
       { role: 'Cash handling', name: 'Cash Drawer', image: DEVICE_IMAGES.drawer, position: 'center' }
     ]
@@ -47,7 +45,6 @@ const COPY = {
       { role: 'Self-Servis Kiosk', name: 'Self-Servis Kiosk', image: DEVICE_IMAGES.k100, position: 'center' },
       { role: 'Mutfak Ekran Sistemi', name: 'Mutfak Ekran Sistemi', image: DEVICE_IMAGES.kd100, position: 'center' },
       { role: 'Mini Ödeme Terminali', name: 'Mini Ödeme Terminali', image: DEVICE_IMAGES.pt100, position: 'center' },
-      { role: 'Masa Ekranı', name: 'Masa QR ve Ödeme Ekranı', image: DEVICE_IMAGES.table, position: 'center' },
       { role: 'Fişler', name: 'Fiş Yazıcısı', image: DEVICE_IMAGES.printer, position: 'center' },
       { role: 'Nakit', name: 'Nakit Çekmecesi', image: DEVICE_IMAGES.drawer, position: 'center' }
     ]
@@ -66,7 +63,6 @@ const COPY = {
       { role: 'Selbstbedienungskiosk', name: 'Selbstbedienungskiosk', image: DEVICE_IMAGES.k100, position: 'center' },
       { role: 'Küchen-Displaysystem', name: 'Küchen-Displaysystem', image: DEVICE_IMAGES.kd100, position: 'center' },
       { role: 'Mini-Zahlungsterminal', name: 'Mini-Zahlungsterminal', image: DEVICE_IMAGES.pt100, position: 'center' },
-      { role: 'Tischdisplay', name: 'Tisch-QR- & Bezahldisplay', image: DEVICE_IMAGES.table, position: 'center' },
       { role: 'Belege', name: 'Belegdrucker', image: DEVICE_IMAGES.printer, position: 'center' },
       { role: 'Bargeld', name: 'Kassenschublade', image: DEVICE_IMAGES.drawer, position: 'center' }
     ]
@@ -85,7 +81,6 @@ const COPY = {
       { role: 'كشك الخدمة الذاتية', name: 'كشك الخدمة الذاتية', image: DEVICE_IMAGES.k100, position: 'center' },
       { role: 'نظام شاشة المطبخ', name: 'نظام شاشة المطبخ', image: DEVICE_IMAGES.kd100, position: 'center' },
       { role: 'طرفية دفع مصغرة', name: 'طرفية دفع مصغرة', image: DEVICE_IMAGES.pt100, position: 'center' },
-      { role: 'شاشة الطاولة', name: 'Table QR & Pay Display', image: DEVICE_IMAGES.table, position: 'center' },
       { role: 'الإيصالات', name: 'Printer', image: DEVICE_IMAGES.printer, position: 'center' },
       { role: 'النقد', name: 'Cash Drawer', image: DEVICE_IMAGES.drawer, position: 'center' }
     ]

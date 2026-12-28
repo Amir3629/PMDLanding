@@ -3,7 +3,7 @@ import { metadataForRoute } from '@/lib/seo';
 
 export const metadata = metadataForRoute('en', '/hardware', {
   title: 'Restaurant POS Hardware and Payment Devices',
-  description: 'Explore the PayMyDine hardware portfolio: Pro D100 and Pro D200 desktop POS, Mini D200, Pro HT 100 handheld POS, K100 self-service kiosk, KD 100 kitchen display, Mini PT 100 payment terminal, plus table QR displays, printers and cash drawers.'
+  description: 'Explore the PayMyDine hardware portfolio: Pro D100 and Pro D200 desktop POS, Mini D200, Pro HT 100 handheld POS, K100 self-service kiosk, KD 100 kitchen display, Mini PT 100 payment terminal, plus printers and cash drawers.'
 });
 
 const copy = {
@@ -52,13 +52,8 @@ const copy = {
       bullets: ["Live kitchen order queue", "Preparation status visibility", "Clear handoff to service"]
     },
     {
-      type: "payment-terminal", shortLabel: "PAY", category: "Mini Payment Terminal", name: "PayMyDine Mini PT 100", image: "/hardware/smart-payment-terminal.webp",
-      body: "A mini payment terminal for fast card and contactless payments at the counter or at the table.",
-      bullets: ["Card and contactless payments", "Compact handheld format", "Fits the PayMyDine payment flow"]
-    },
-    {
-      type: "table", shortLabel: "QR + PAY", category: "Table-side Display", name: "Table QR & Pay Display", image: "/site-assets/hardware-device-20261004/table-qr-pay-display.webp",
-      body: "A compact device for each table that gives guests a clear QR entry point and supports table-side payment.",
+      type: "payment-terminal", shortLabel: "PAY", category: "Mini Payment Terminal", name: "PayMyDine Mini PT 100", image: "/site-assets/hardware-device-20261004/table-qr-pay-display.webp",
+      body: "A compact table-side terminal for QR ordering and table-side payment, always visible at the guest table.",
       bullets: ["QR menu and ordering entry", "Table-side payment flow", "Always visible at the table"]
     },
     {

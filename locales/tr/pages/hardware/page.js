@@ -2,7 +2,7 @@ import HardwareShowcase from '@/components/HardwareShowcase';
 
 export const metadata = {
   title: 'Restoran POS Donanımı ve Ödeme Cihazları',
-  description: 'PayMyDine restoran donanımlarını keşfedin: Pro D100 ve Pro D200 masaüstü POS, Mini D200, Pro HT 100 el terminali POS, K100 self servis kiosk, KD 100 mutfak ekran sistemi, Mini PT 100 ödeme terminali; masa QR ekranı, fiş yazıcısı ve nakit çekmecesi.'
+  description: 'PayMyDine restoran donanımlarını keşfedin: Pro D100 ve Pro D200 masaüstü POS, Mini D200, Pro HT 100 el terminali POS, K100 self servis kiosk, KD 100 mutfak ekran sistemi, Mini PT 100 ödeme terminali; fiş yazıcısı ve nakit çekmecesi.'
 };
 
 const copy = {
@@ -51,12 +51,7 @@ const copy = {
       bullets: ["Canlı mutfak sipariş kuyruğu", "Hazırlık durumu görünürlüğü", "Servise net teslimat"]
     },
     {
-      type: "payment-terminal", shortLabel: "PAY", category: "Mini Ödeme Terminali", name: "PayMyDine Mini PT 100", image: "/hardware/smart-payment-terminal.webp",
-      body: "Kasada veya masada hızlı kart ve temassız ödemeler için mini ödeme terminali.",
-      bullets: ["Kart ve temassız ödemeler", "Kompakt el tipi format", "PayMyDine ödeme akışına uyum"]
-    },
-    {
-      type: "table", shortLabel: "QR + PAY", category: "Masa Ekranı", name: "Masa QR ve Ödeme Ekranı", image: "/site-assets/hardware-device-20261004/table-qr-pay-display.webp",
+      type: "payment-terminal", shortLabel: "PAY", category: "Mini Ödeme Terminali", name: "PayMyDine Mini PT 100", image: "/site-assets/hardware-device-20261004/table-qr-pay-display.webp",
       body: "Her masa için kompakt bir cihaz. Müşteriye QR erişimini görünür tutar ve masa başı ödeme akışını destekler.",
       bullets: ["QR menü ve sipariş girişi", "Masa başı ödeme akışı", "Masada sürekli görünür erişim"]
     },

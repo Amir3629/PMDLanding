@@ -2,7 +2,7 @@ import HardwareShowcase from '@/components/HardwareShowcase';
 
 export const metadata = {
   title: 'أجهزة نقاط البيع والدفع للمطاعم',
-  description: 'استكشف أجهزة PayMyDine: Pro D100 وPro D200 وMini D200 لنقاط البيع المكتبية، وPro HT 100 المحمول، وK100 للخدمة الذاتية، وKD 100 لشاشة المطبخ، وMini PT 100 للدفع، بالإضافة إلى شاشة QR للطاولة والطابعة ودرج النقد.'
+  description: 'استكشف أجهزة PayMyDine: Pro D100 وPro D200 وMini D200 لنقاط البيع المكتبية، وPro HT 100 المحمول، وK100 للخدمة الذاتية، وKD 100 لشاشة المطبخ، وMini PT 100 للدفع، بالإضافة إلى الطابعة ودرج النقد.'
 };
 
 const copy = {
@@ -51,12 +51,7 @@ const copy = {
       bullets: ["قائمة طلبات مطبخ مباشرة", "وضوح حالة التحضير", "تسليم أوضح لفريق الخدمة"]
     },
     {
-      type: "payment-terminal", shortLabel: "PAY", category: "طرفية دفع مصغرة", name: "PayMyDine Mini PT 100", image: "/hardware/smart-payment-terminal.webp",
-      body: "طرفية دفع مصغرة للمدفوعات السريعة بالبطاقة واللمس عند الكاشير أو على الطاولة.",
-      bullets: ["مدفوعات البطاقة واللمس", "تصميم محمول ومدمج", "يتوافق مع مسار الدفع في PayMyDine"]
-    },
-    {
-      type: "table", shortLabel: "QR + PAY", category: "شاشة الطاولة", name: "Table QR & Pay Display", image: "/site-assets/hardware-device-20261004/table-qr-pay-display.webp",
+      type: "payment-terminal", shortLabel: "PAY", category: "طرفية دفع مصغرة", name: "PayMyDine Mini PT 100", image: "/site-assets/hardware-device-20261004/table-qr-pay-display.webp",
       body: "جهاز صغير لكل طاولة يمنح الضيف نقطة وصول واضحة عبر QR ويدعم الدفع مباشرة من الطاولة.",
       bullets: ["دخول إلى القائمة والطلب عبر QR", "دفع على الطاولة", "وصول واضح ودائم للضيف"]
     },
