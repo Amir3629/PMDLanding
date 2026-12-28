@@ -21,13 +21,13 @@ const COPY = {
     cta: 'Explore all hardware',
     productsLabel: 'PayMyDine restaurant hardware',
     devices: [
-      { role: 'Single-Screen Desktop POS', name: 'PayMyDine Pro D100', image: DEVICE_IMAGES.d100, position: 'center' },
-      { role: 'Dual-Screen Desktop POS', name: 'PayMyDine Pro D200', image: DEVICE_IMAGES.d200, position: 'center' },
-      { role: 'Mini Dual-Screen Desktop POS', name: 'PayMyDine Mini D200', image: DEVICE_IMAGES.miniD200, position: 'center' },
-      { role: 'Handheld POS', name: 'PayMyDine Pro HT 100', image: DEVICE_IMAGES.ht100, position: 'center' },
-      { role: 'Self-Service Kiosk', name: 'PayMyDine K100', image: DEVICE_IMAGES.k100, position: 'center' },
-      { role: 'Kitchen Display System', name: 'PayMyDine KD 100', image: DEVICE_IMAGES.kd100, position: 'center' },
-      { role: 'Mini Payment Terminal', name: 'PayMyDine Mini PT 100', image: DEVICE_IMAGES.pt100, position: 'center' },
+      { role: 'Single-Screen Desktop POS', name: 'Single-Screen Desktop POS', image: DEVICE_IMAGES.d100, position: 'center' },
+      { role: 'Dual-Screen Desktop POS', name: 'Dual-Screen Desktop POS', image: DEVICE_IMAGES.d200, position: 'center' },
+      { role: 'Mini Dual-Screen Desktop POS', name: 'Mini Dual-Screen Desktop POS', image: DEVICE_IMAGES.miniD200, position: 'center' },
+      { role: 'Handheld POS', name: 'Handheld POS', image: DEVICE_IMAGES.ht100, position: 'center' },
+      { role: 'Self-Service Kiosk', name: 'Self-Service Kiosk', image: DEVICE_IMAGES.k100, position: 'center' },
+      { role: 'Kitchen Display System', name: 'Kitchen Display System', image: DEVICE_IMAGES.kd100, position: 'center' },
+      { role: 'Mini Payment Terminal', name: 'Mini Payment Terminal', image: DEVICE_IMAGES.pt100, position: 'center' },
       { role: 'Table-side Display', name: 'Table QR & Pay Display', image: DEVICE_IMAGES.table, position: 'center' },
       { role: 'Receipts', name: 'Printer', image: DEVICE_IMAGES.printer, position: 'center' },
       { role: 'Cash handling', name: 'Cash Drawer', image: DEVICE_IMAGES.drawer, position: 'center' }
@@ -40,13 +40,13 @@ const COPY = {
     cta: 'Tüm donanımı keşfet',
     productsLabel: 'PayMyDine restoran donanımları',
     devices: [
-      { role: 'Tek Ekranlı Masaüstü POS', name: 'PayMyDine Pro D100', image: DEVICE_IMAGES.d100, position: 'center' },
-      { role: 'Çift Ekranlı Masaüstü POS', name: 'PayMyDine Pro D200', image: DEVICE_IMAGES.d200, position: 'center' },
-      { role: 'Mini Çift Ekranlı Masaüstü POS', name: 'PayMyDine Mini D200', image: DEVICE_IMAGES.miniD200, position: 'center' },
-      { role: 'El Terminali POS', name: 'PayMyDine Pro HT 100', image: DEVICE_IMAGES.ht100, position: 'center' },
-      { role: 'Self-Servis Kiosk', name: 'PayMyDine K100', image: DEVICE_IMAGES.k100, position: 'center' },
-      { role: 'Mutfak Ekran Sistemi', name: 'PayMyDine KD 100', image: DEVICE_IMAGES.kd100, position: 'center' },
-      { role: 'Mini Ödeme Terminali', name: 'PayMyDine Mini PT 100', image: DEVICE_IMAGES.pt100, position: 'center' },
+      { role: 'Tek Ekranlı Masaüstü POS', name: 'Tek Ekranlı Masaüstü POS', image: DEVICE_IMAGES.d100, position: 'center' },
+      { role: 'Çift Ekranlı Masaüstü POS', name: 'Çift Ekranlı Masaüstü POS', image: DEVICE_IMAGES.d200, position: 'center' },
+      { role: 'Mini Çift Ekranlı Masaüstü POS', name: 'Mini Çift Ekranlı Masaüstü POS', image: DEVICE_IMAGES.miniD200, position: 'center' },
+      { role: 'El Terminali POS', name: 'El Terminali POS', image: DEVICE_IMAGES.ht100, position: 'center' },
+      { role: 'Self-Servis Kiosk', name: 'Self-Servis Kiosk', image: DEVICE_IMAGES.k100, position: 'center' },
+      { role: 'Mutfak Ekran Sistemi', name: 'Mutfak Ekran Sistemi', image: DEVICE_IMAGES.kd100, position: 'center' },
+      { role: 'Mini Ödeme Terminali', name: 'Mini Ödeme Terminali', image: DEVICE_IMAGES.pt100, position: 'center' },
       { role: 'Masa Ekranı', name: 'Masa QR ve Ödeme Ekranı', image: DEVICE_IMAGES.table, position: 'center' },
       { role: 'Fişler', name: 'Fiş Yazıcısı', image: DEVICE_IMAGES.printer, position: 'center' },
       { role: 'Nakit', name: 'Nakit Çekmecesi', image: DEVICE_IMAGES.drawer, position: 'center' }
@@ -59,13 +59,13 @@ const COPY = {
     cta: 'Alle Hardware entdecken',
     productsLabel: 'PayMyDine Hardware für Restaurants',
     devices: [
-      { role: 'Desktop-POS mit einem Display', name: 'PayMyDine Pro D100', image: DEVICE_IMAGES.d100, position: 'center' },
-      { role: 'Desktop-POS mit zwei Displays', name: 'PayMyDine Pro D200', image: DEVICE_IMAGES.d200, position: 'center' },
-      { role: 'Mini-Desktop-POS mit zwei Displays', name: 'PayMyDine Mini D200', image: DEVICE_IMAGES.miniD200, position: 'center' },
-      { role: 'Handheld-POS', name: 'PayMyDine Pro HT 100', image: DEVICE_IMAGES.ht100, position: 'center' },
-      { role: 'Selbstbedienungskiosk', name: 'PayMyDine K100', image: DEVICE_IMAGES.k100, position: 'center' },
-      { role: 'Küchen-Displaysystem', name: 'PayMyDine KD 100', image: DEVICE_IMAGES.kd100, position: 'center' },
-      { role: 'Mini-Zahlungsterminal', name: 'PayMyDine Mini PT 100', image: DEVICE_IMAGES.pt100, position: 'center' },
+      { role: 'Desktop-POS mit einem Display', name: 'Desktop-POS mit einem Display', image: DEVICE_IMAGES.d100, position: 'center' },
+      { role: 'Desktop-POS mit zwei Displays', name: 'Desktop-POS mit zwei Displays', image: DEVICE_IMAGES.d200, position: 'center' },
+      { role: 'Mini-Desktop-POS mit zwei Displays', name: 'Mini-Desktop-POS mit zwei Displays', image: DEVICE_IMAGES.miniD200, position: 'center' },
+      { role: 'Handheld-POS', name: 'Handheld-POS', image: DEVICE_IMAGES.ht100, position: 'center' },
+      { role: 'Selbstbedienungskiosk', name: 'Selbstbedienungskiosk', image: DEVICE_IMAGES.k100, position: 'center' },
+      { role: 'Küchen-Displaysystem', name: 'Küchen-Displaysystem', image: DEVICE_IMAGES.kd100, position: 'center' },
+      { role: 'Mini-Zahlungsterminal', name: 'Mini-Zahlungsterminal', image: DEVICE_IMAGES.pt100, position: 'center' },
       { role: 'Tischdisplay', name: 'Tisch-QR- & Bezahldisplay', image: DEVICE_IMAGES.table, position: 'center' },
       { role: 'Belege', name: 'Belegdrucker', image: DEVICE_IMAGES.printer, position: 'center' },
       { role: 'Bargeld', name: 'Kassenschublade', image: DEVICE_IMAGES.drawer, position: 'center' }
@@ -78,13 +78,13 @@ const COPY = {
     cta: 'استكشف جميع الأجهزة',
     productsLabel: 'أجهزة PayMyDine للمطاعم',
     devices: [
-      { role: 'نقطة بيع مكتبية بشاشة واحدة', name: 'PayMyDine Pro D100', image: DEVICE_IMAGES.d100, position: 'center' },
-      { role: 'نقطة بيع مكتبية بشاشتين', name: 'PayMyDine Pro D200', image: DEVICE_IMAGES.d200, position: 'center' },
-      { role: 'نقطة بيع مكتبية مصغرة بشاشتين', name: 'PayMyDine Mini D200', image: DEVICE_IMAGES.miniD200, position: 'center' },
-      { role: 'نقطة بيع محمولة باليد', name: 'PayMyDine Pro HT 100', image: DEVICE_IMAGES.ht100, position: 'center' },
-      { role: 'كشك الخدمة الذاتية', name: 'PayMyDine K100', image: DEVICE_IMAGES.k100, position: 'center' },
-      { role: 'نظام شاشة المطبخ', name: 'PayMyDine KD 100', image: DEVICE_IMAGES.kd100, position: 'center' },
-      { role: 'طرفية دفع مصغرة', name: 'PayMyDine Mini PT 100', image: DEVICE_IMAGES.pt100, position: 'center' },
+      { role: 'نقطة بيع مكتبية بشاشة واحدة', name: 'نقطة بيع مكتبية بشاشة واحدة', image: DEVICE_IMAGES.d100, position: 'center' },
+      { role: 'نقطة بيع مكتبية بشاشتين', name: 'نقطة بيع مكتبية بشاشتين', image: DEVICE_IMAGES.d200, position: 'center' },
+      { role: 'نقطة بيع مكتبية مصغرة بشاشتين', name: 'نقطة بيع مكتبية مصغرة بشاشتين', image: DEVICE_IMAGES.miniD200, position: 'center' },
+      { role: 'نقطة بيع محمولة باليد', name: 'نقطة بيع محمولة باليد', image: DEVICE_IMAGES.ht100, position: 'center' },
+      { role: 'كشك الخدمة الذاتية', name: 'كشك الخدمة الذاتية', image: DEVICE_IMAGES.k100, position: 'center' },
+      { role: 'نظام شاشة المطبخ', name: 'نظام شاشة المطبخ', image: DEVICE_IMAGES.kd100, position: 'center' },
+      { role: 'طرفية دفع مصغرة', name: 'طرفية دفع مصغرة', image: DEVICE_IMAGES.pt100, position: 'center' },
       { role: 'شاشة الطاولة', name: 'Table QR & Pay Display', image: DEVICE_IMAGES.table, position: 'center' },
       { role: 'الإيصالات', name: 'Printer', image: DEVICE_IMAGES.printer, position: 'center' },
       { role: 'النقد', name: 'Cash Drawer', image: DEVICE_IMAGES.drawer, position: 'center' }
@@ -141,7 +141,6 @@ export default function HomeHardwareRunway({ locale = 'en' }) {
                 <span className={styles.cardShade} aria-hidden="true" />
 
                 <span className={styles.cardCopy}>
-                  <em className={styles.cardRole}>{device.role}</em>
                   <strong>{device.name}</strong>
                 </span>
 
