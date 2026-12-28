@@ -1,14 +1,16 @@
 import styles from './HomeHardwareRunway.module.css';
 
 const DEVICE_IMAGES = {
+  d100: '/site-assets/hardware-device-20261004/dual-screen-cashier-pos.webp',
+  d200: '/site-assets/hardware-device-20261004/dual-screen-cashier-pos.webp',
+  miniD200: '/site-assets/hardware-device-20261004/dual-screen-cashier-pos-desktop.webp',
+  ht100: '/site-assets/hardware-device-20261004/mobile-pos-terminal.webp',
+  k100: '/site-assets/hardware-device-20261004/kiosk.webp',
+  kd100: '/site-assets/hardware-device-20261004/kds.webp',
+  pt100: '/hardware/smart-payment-terminal.webp',
   table: '/site-assets/hardware-device-20261004/table-qr-pay-display.webp',
-  cashier: '/site-assets/hardware-device-20261004/dual-screen-cashier-pos-desktop.webp',
-  mobile: '/site-assets/hardware-device-20261004/mobile-pos-terminal.webp',
-  payment: '/site-assets/hardware-device-20261004/dual-screen-cashier-pos.webp',
   printer: '/site-assets/hardware-device-20261004/printer.webp',
-  drawer: '/site-assets/hardware-device-20261004/cash-drawer.webp',
-  kds: '/site-assets/hardware-device-20261004/kds.webp',
-  kiosk: '/site-assets/hardware-device-20261004/kiosk.webp'
+  drawer: '/site-assets/hardware-device-20261004/cash-drawer.webp'
 };
 
 const COPY = {
@@ -19,14 +21,16 @@ const COPY = {
     cta: 'Explore all hardware',
     productsLabel: 'PayMyDine restaurant hardware',
     devices: [
-      { role: 'Payments', name: 'Dual Cashier POS', image: DEVICE_IMAGES.payment, position: 'center' },
-      { role: 'At the table', name: 'Table QR & Pay Display', image: DEVICE_IMAGES.table, position: 'center' },
-      { role: 'Main counter', name: 'Cashier POS Desktop', image: DEVICE_IMAGES.cashier, position: 'center' },
-      { role: 'Service floor', name: 'Mobile POS Terminal', image: DEVICE_IMAGES.mobile, position: 'center' },
-      { role: 'Kitchen', name: 'Kitchen Screen', image: DEVICE_IMAGES.kds, position: 'center' },
-      { role: 'Self-service', name: 'Kiosk', image: DEVICE_IMAGES.kiosk, position: 'center' },
+      { role: 'Single-Screen Desktop POS', name: 'PayMyDine Pro D100', image: DEVICE_IMAGES.d100, position: 'center' },
+      { role: 'Dual-Screen Desktop POS', name: 'PayMyDine Pro D200', image: DEVICE_IMAGES.d200, position: 'center' },
+      { role: 'Mini Dual-Screen Desktop POS', name: 'PayMyDine Mini D200', image: DEVICE_IMAGES.miniD200, position: 'center' },
+      { role: 'Handheld POS', name: 'PayMyDine Pro HT 100', image: DEVICE_IMAGES.ht100, position: 'center' },
+      { role: 'Self-Service Kiosk', name: 'PayMyDine K100', image: DEVICE_IMAGES.k100, position: 'center' },
+      { role: 'Kitchen Display System', name: 'PayMyDine KD 100', image: DEVICE_IMAGES.kd100, position: 'center' },
+      { role: 'Mini Payment Terminal', name: 'PayMyDine Mini PT 100', image: DEVICE_IMAGES.pt100, position: 'center' },
+      { role: 'Table-side Display', name: 'Table QR & Pay Display', image: DEVICE_IMAGES.table, position: 'center' },
       { role: 'Receipts', name: 'Printer', image: DEVICE_IMAGES.printer, position: 'center' },
-      { role: 'Cash', name: 'Cash Drawer', image: DEVICE_IMAGES.drawer, position: 'center' }
+      { role: 'Cash handling', name: 'Cash Drawer', image: DEVICE_IMAGES.drawer, position: 'center' }
     ]
   },
   tr: {
@@ -36,12 +40,14 @@ const COPY = {
     cta: 'Tüm donanımı keşfet',
     productsLabel: 'PayMyDine restoran donanımları',
     devices: [
-      { role: 'Ödemeler', name: 'Çift Ekranlı Kasa POS', image: DEVICE_IMAGES.payment, position: 'center' },
-      { role: 'Masa başı', name: 'Masa QR ve Ödeme Ekranı', image: DEVICE_IMAGES.table, position: 'center' },
-      { role: 'Ana kasa', name: 'Masaüstü Kasa POS', image: DEVICE_IMAGES.cashier, position: 'center' },
-      { role: 'Servis alanı', name: 'Mobil POS Terminali', image: DEVICE_IMAGES.mobile, position: 'center' },
-      { role: 'Mutfak', name: 'Mutfak Ekranı', image: DEVICE_IMAGES.kds, position: 'center' },
-      { role: 'Self servis', name: 'Self Servis Kiosk', image: DEVICE_IMAGES.kiosk, position: 'center' },
+      { role: 'Tek Ekranlı Masaüstü POS', name: 'PayMyDine Pro D100', image: DEVICE_IMAGES.d100, position: 'center' },
+      { role: 'Çift Ekranlı Masaüstü POS', name: 'PayMyDine Pro D200', image: DEVICE_IMAGES.d200, position: 'center' },
+      { role: 'Mini Çift Ekranlı Masaüstü POS', name: 'PayMyDine Mini D200', image: DEVICE_IMAGES.miniD200, position: 'center' },
+      { role: 'El Terminali POS', name: 'PayMyDine Pro HT 100', image: DEVICE_IMAGES.ht100, position: 'center' },
+      { role: 'Self-Servis Kiosk', name: 'PayMyDine K100', image: DEVICE_IMAGES.k100, position: 'center' },
+      { role: 'Mutfak Ekran Sistemi', name: 'PayMyDine KD 100', image: DEVICE_IMAGES.kd100, position: 'center' },
+      { role: 'Mini Ödeme Terminali', name: 'PayMyDine Mini PT 100', image: DEVICE_IMAGES.pt100, position: 'center' },
+      { role: 'Masa Ekranı', name: 'Masa QR ve Ödeme Ekranı', image: DEVICE_IMAGES.table, position: 'center' },
       { role: 'Fişler', name: 'Fiş Yazıcısı', image: DEVICE_IMAGES.printer, position: 'center' },
       { role: 'Nakit', name: 'Nakit Çekmecesi', image: DEVICE_IMAGES.drawer, position: 'center' }
     ]
@@ -53,12 +59,14 @@ const COPY = {
     cta: 'Alle Hardware entdecken',
     productsLabel: 'PayMyDine Hardware für Restaurants',
     devices: [
-      { role: 'Zahlungen', name: 'Kassenstation mit zwei Displays', image: DEVICE_IMAGES.payment, position: 'center' },
-      { role: 'Am Tisch', name: 'Tisch-QR- & Bezahldisplay', image: DEVICE_IMAGES.table, position: 'center' },
-      { role: 'Hauptkasse', name: 'Stationäres Kassenterminal', image: DEVICE_IMAGES.cashier, position: 'center' },
-      { role: 'Servicebereich', name: 'Mobiles Kassenterminal', image: DEVICE_IMAGES.mobile, position: 'center' },
-      { role: 'Küche', name: 'Küchenbildschirm', image: DEVICE_IMAGES.kds, position: 'center' },
-      { role: 'Self-Service', name: 'Selbstbedienungskiosk', image: DEVICE_IMAGES.kiosk, position: 'center' },
+      { role: 'Desktop-POS mit einem Display', name: 'PayMyDine Pro D100', image: DEVICE_IMAGES.d100, position: 'center' },
+      { role: 'Desktop-POS mit zwei Displays', name: 'PayMyDine Pro D200', image: DEVICE_IMAGES.d200, position: 'center' },
+      { role: 'Mini-Desktop-POS mit zwei Displays', name: 'PayMyDine Mini D200', image: DEVICE_IMAGES.miniD200, position: 'center' },
+      { role: 'Handheld-POS', name: 'PayMyDine Pro HT 100', image: DEVICE_IMAGES.ht100, position: 'center' },
+      { role: 'Selbstbedienungskiosk', name: 'PayMyDine K100', image: DEVICE_IMAGES.k100, position: 'center' },
+      { role: 'Küchen-Displaysystem', name: 'PayMyDine KD 100', image: DEVICE_IMAGES.kd100, position: 'center' },
+      { role: 'Mini-Zahlungsterminal', name: 'PayMyDine Mini PT 100', image: DEVICE_IMAGES.pt100, position: 'center' },
+      { role: 'Tischdisplay', name: 'Tisch-QR- & Bezahldisplay', image: DEVICE_IMAGES.table, position: 'center' },
       { role: 'Belege', name: 'Belegdrucker', image: DEVICE_IMAGES.printer, position: 'center' },
       { role: 'Bargeld', name: 'Kassenschublade', image: DEVICE_IMAGES.drawer, position: 'center' }
     ]
@@ -70,12 +78,14 @@ const COPY = {
     cta: 'استكشف جميع الأجهزة',
     productsLabel: 'أجهزة PayMyDine للمطاعم',
     devices: [
-      { role: 'المدفوعات', name: 'Dual Cashier POS', image: DEVICE_IMAGES.payment, position: 'center' },
-      { role: 'على الطاولة', name: 'Table QR & Pay Display', image: DEVICE_IMAGES.table, position: 'center' },
-      { role: 'الكاشير', name: 'Cashier POS Desktop', image: DEVICE_IMAGES.cashier, position: 'center' },
-      { role: 'صالة المطعم', name: 'Mobile POS Terminal', image: DEVICE_IMAGES.mobile, position: 'center' },
-      { role: 'المطبخ', name: 'Kitchen Screen', image: DEVICE_IMAGES.kds, position: 'center' },
-      { role: 'الخدمة الذاتية', name: 'Kiosk', image: DEVICE_IMAGES.kiosk, position: 'center' },
+      { role: 'نقطة بيع مكتبية بشاشة واحدة', name: 'PayMyDine Pro D100', image: DEVICE_IMAGES.d100, position: 'center' },
+      { role: 'نقطة بيع مكتبية بشاشتين', name: 'PayMyDine Pro D200', image: DEVICE_IMAGES.d200, position: 'center' },
+      { role: 'نقطة بيع مكتبية مصغرة بشاشتين', name: 'PayMyDine Mini D200', image: DEVICE_IMAGES.miniD200, position: 'center' },
+      { role: 'نقطة بيع محمولة باليد', name: 'PayMyDine Pro HT 100', image: DEVICE_IMAGES.ht100, position: 'center' },
+      { role: 'كشك الخدمة الذاتية', name: 'PayMyDine K100', image: DEVICE_IMAGES.k100, position: 'center' },
+      { role: 'نظام شاشة المطبخ', name: 'PayMyDine KD 100', image: DEVICE_IMAGES.kd100, position: 'center' },
+      { role: 'طرفية دفع مصغرة', name: 'PayMyDine Mini PT 100', image: DEVICE_IMAGES.pt100, position: 'center' },
+      { role: 'شاشة الطاولة', name: 'Table QR & Pay Display', image: DEVICE_IMAGES.table, position: 'center' },
       { role: 'الإيصالات', name: 'Printer', image: DEVICE_IMAGES.printer, position: 'center' },
       { role: 'النقد', name: 'Cash Drawer', image: DEVICE_IMAGES.drawer, position: 'center' }
     ]
@@ -111,31 +121,32 @@ export default function HomeHardwareRunway({ locale = 'en' }) {
         <div className={styles.rail} data-main-pin>
           <div className={styles.grid} role="list" aria-label={copy.productsLabel}>
             {copy.devices.map((device, index) => (
-            <a
-              className={styles.card}
-              href={href}
-              role="listitem"
-              key={device.name}
-              data-card={index + 1}
-            >
-              <img
-                className={styles.cardImage}
-                src={device.image}
-                alt={device.name}
-                width="1448"
-                height="1086"
-                loading="eager"
-                decoding="async"
-                style={{ objectPosition: device.position }}
-              />
-              <span className={styles.cardShade} aria-hidden="true" />
+              <a
+                className={styles.card}
+                href={href}
+                role="listitem"
+                key={device.name}
+                data-card={index + 1}
+              >
+                <img
+                  className={styles.cardImage}
+                  src={device.image}
+                  alt={device.name}
+                  width="1448"
+                  height="1086"
+                  loading="eager"
+                  decoding="async"
+                  style={{ objectPosition: device.position }}
+                />
+                <span className={styles.cardShade} aria-hidden="true" />
 
-              <span className={styles.cardCopy}>
-                <strong>{device.name}</strong>
-              </span>
+                <span className={styles.cardCopy}>
+                  <em className={styles.cardRole}>{device.role}</em>
+                  <strong>{device.name}</strong>
+                </span>
 
-              <span className={styles.arrow} aria-hidden="true">→</span>
-            </a>
+                <span className={styles.arrow} aria-hidden="true">→</span>
+              </a>
             ))}
           </div>
         </div>

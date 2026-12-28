@@ -80,7 +80,7 @@ export default function HardwareShowcase({ copy }) {
                 <div className={styles.productVisual}>
                   <img
                     className={styles.productImage}
-                    src={PRODUCT_IMAGES[product.type]}
+                    src={product.image || PRODUCT_IMAGES[product.type]}
                     alt={product.name}
                     width="1448"
                     height="1086"
