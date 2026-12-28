@@ -649,6 +649,52 @@ function canonicalHostRedirect(
 }
 
 export function proxy(request) {
+  const requestHost =
+    (request.headers.get('host') || '')
+      .split(':')[0]
+      .toLowerCase();
+
+  /*
+    paymydine.com.tr serves the Turkish website at its root.
+    Apex redirects to www, /tr/* is canonicalised to /*, and
+    internal routing maps clean paths onto the existing /tr pages.
+  */
+  if (requestHost === 'paymydine.com.tr') {
+    const url = request.nextUrl.clone();
+    url.protocol = 'https:';
+    url.hostname = 'www.paymydine.com.tr';
+    url.port = '';
+    return NextResponse.redirect(url, 308);
+  }
+
+  if (requestHost === 'www.paymydine.com.tr' && (request.method === 'GET' || request.method === 'HEAD')) {
+    const { pathname } = request.nextUrl;
+    const first = firstSegment(pathname);
+
+    if (first === 'tr') {
+      const url = request.nextUrl.clone();
+      url.pathname = pathname.replace(/^\/tr(?=\/|$)/, '') || '/';
+      return NextResponse.redirect(url, 308);
+    }
+
+    if (first === 'en' || first === 'de' || first === 'ar') {
+      const mainUrl = new URL(
+        first === 'en'
+          ? pathname.replace(/^\/en(?=\/|$)/, '') || '/'
+          : pathname,
+        'https://www.paymydine.com'
+      );
+      mainUrl.search = request.nextUrl.search;
+      return NextResponse.redirect(mainUrl, 308);
+    }
+
+    const rewriteUrl = request.nextUrl.clone();
+    rewriteUrl.pathname = pathname === '/' ? '/tr' : `/tr${pathname}`;
+    const response = NextResponse.rewrite(rewriteUrl);
+    response.headers.set('Content-Language', 'tr');
+    return response;
+  }
+
   const hostRedirect =
     canonicalHostRedirect(request);
 

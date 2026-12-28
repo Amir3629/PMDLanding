@@ -1,0 +1,8 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /homepage2
+Disallow: /homepage3
+
+Host: www.paymydine.com.tr
+Sitemap: https://www.paymydine.com.tr/sitemap.xml

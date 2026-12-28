@@ -95,8 +95,19 @@ export default function LanguageSwitcher({ locale = 'en' }) {
     setOpen(false);
     if (next === language) return;
     saveLocale(next);
-    const nextPath = localisePath(pathname, next);
-    const target = new URL(nextPath, window.location.origin);
+    const host = window.location.hostname.toLowerCase();
+    const onTurkishDomain = host === 'paymydine.com.tr' || host === 'www.paymydine.com.tr';
+    const basePath = stripLocale(pathname);
+    let target;
+
+    if (onTurkishDomain) {
+      target = next === 'tr'
+        ? new URL(basePath, window.location.origin)
+        : new URL(localisePath(basePath, next), 'https://www.paymydine.com');
+    } else {
+      target = new URL(localisePath(pathname, next), window.location.origin);
+    }
+
     const currentParams = new URLSearchParams(window.location.search || '');
     currentParams.delete('__pmd_locale_refresh');
     currentParams.forEach((value, key) => target.searchParams.append(key, value));
