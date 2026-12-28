@@ -146,45 +146,31 @@ export default function PricingPlans({ copy }) {
                       {group.items.map((item) => (
                         <tr key={`${group.title}-${item}`}>
                           <th scope="row">{item}</th>
-                          {group.planIndex === 0 ? (
-                            <td
-                              colSpan={copy.plans.length}
-                              className="pmdCompareAllCell"
-                            >
-                              <span className="pmdCompareAll">
-                                <span className="pmdCompareYes">
-                                  <Icon name="check" size={14} />
-                                </span>
-                                {copy.allPlansLabel}
-                              </span>
-                            </td>
-                          ) : (
-                            copy.plans.map((plan, columnIndex) => {
-                              const included = columnIndex >= group.planIndex;
-                              return (
-                                <td
-                                  key={plan.id || plan.name}
-                                  className={included ? 'isIncluded' : 'isMuted'}
-                                >
-                                  {included ? (
-                                    <span
-                                      className="pmdCompareYes"
-                                      aria-label={copy.includedLabel}
-                                    >
-                                      <Icon name="check" size={14} />
-                                    </span>
-                                  ) : (
-                                    <span
-                                      className="pmdCompareNo"
-                                      aria-label={copy.notIncludedLabel}
-                                    >
-                                      —
-                                    </span>
-                                  )}
-                                </td>
-                              );
-                            })
-                          )}
+                          {copy.plans.map((plan, columnIndex) => {
+                            const included = columnIndex >= group.planIndex;
+                            return (
+                              <td
+                                key={plan.id || plan.name}
+                                className={included ? 'isIncluded' : 'isMuted'}
+                              >
+                                {included ? (
+                                  <span
+                                    className="pmdCompareYes"
+                                    aria-label={copy.includedLabel}
+                                  >
+                                    <Icon name="check" size={14} />
+                                  </span>
+                                ) : (
+                                  <span
+                                    className="pmdCompareNo"
+                                    aria-label={copy.notIncludedLabel}
+                                  >
+                                    —
+                                  </span>
+                                )}
+                              </td>
+                            );
+                          })}
                         </tr>
                       ))}
                     </Fragment>

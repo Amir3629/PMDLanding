@@ -14,6 +14,7 @@
   "dependencies": {
     "ip-location-api": "5.0.2",
     "next": "latest",
+    "nodemailer": "^11.4.1",
     "react": "latest",
     "react-dom": "latest"
   },

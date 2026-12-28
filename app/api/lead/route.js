@@ -2,12 +2,103 @@ import { NextResponse } from 'next/server';
 import { promises as fs } from 'fs';
 import path from 'path';
 import crypto from 'crypto';
+import nodemailer from 'nodemailer';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
+const DEFAULT_RECIPIENTS = 'info@paymydine.com, a.firoozi@paymydine.com, mirani@paymydine.com';
+
 function clean(value, max = 2000) {
   return String(value || '').trim().slice(0, max);
+}
+
+function escapeHtml(value) {
+  return String(value || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function recipientsList() {
+  return (process.env.LEAD_TO || DEFAULT_RECIPIENTS)
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+async function sendLeadEmail(record) {
+  const host = process.env.SMTP_HOST;
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASSWORD;
+
+  if (!host || !user || !pass) {
+    return { sent: false, reason: 'smtp_not_configured' };
+  }
+
+  const port = Number(process.env.SMTP_PORT || 465);
+  const secure = String(process.env.SMTP_SECURE || 'true') !== 'false';
+  const from = process.env.SMTP_FROM || user;
+
+  const transporter = nodemailer.createTransport({
+    host,
+    port,
+    secure,
+    auth: { user, pass },
+    connectionTimeout: 15000,
+    greetingTimeout: 15000,
+    socketTimeout: 20000
+  });
+
+  const isPlan = record.type === 'plan';
+  const subject = isPlan
+    ? `PayMyDine website: Plan request – ${record.plan || 'Plan'} (${record.id})`
+    : `PayMyDine website: Demo request – ${record.name} (${record.id})`;
+
+  const rows = [
+    ['Type', isPlan ? 'Plan activation request' : 'Demo request'],
+    ['Reference', record.id],
+    ['Plan', record.plan],
+    ['Price', record.price],
+    ['Name', record.name],
+    ['Email', record.email],
+    ['Phone', record.phone],
+    ['Restaurant / Company', record.company],
+    ['Country', record.country],
+    ['Locations', record.locations],
+    ['Restaurant setup', record.setup],
+    ['Current POS', record.pos],
+    ['Message', record.message],
+    ['Language', record.locale],
+    ['Page', record.page],
+    ['Source', record.source],
+    ['Received', record.receivedAt]
+  ].filter(([, value]) => value);
+
+  const text = rows.map(([label, value]) => `${label}: ${value}`).join('\n');
+  const html = `
+    <div style="font-family:Arial,Helvetica,sans-serif;color:#102f27;line-height:1.55">
+      <h2 style="margin:0 0 14px">${escapeHtml(subject)}</h2>
+      <table cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%;max-width:680px">
+        ${rows.map(([label, value]) => `
+          <tr>
+            <td style="border:1px solid #dde7df;background:#f4f8f5;font-weight:700;width:210px;vertical-align:top">${escapeHtml(label)}</td>
+            <td style="border:1px solid #dde7df;vertical-align:top">${escapeHtml(value)}</td>
+          </tr>`).join('')}
+      </table>
+    </div>`;
+
+  await transporter.sendMail({
+    from: `"PayMyDine Website" <${from}>`,
+    to: recipientsList(),
+    replyTo: record.email,
+    subject,
+    text,
+    html
+  });
+
+  return { sent: true };
 }
 
 export async function POST(request) {
@@ -52,11 +143,26 @@ export async function POST(request) {
       source: clean(body.source, 120)
     };
 
+    let emailSent = false;
+    let emailError = '';
+
+    try {
+      const result = await sendLeadEmail(record);
+      emailSent = Boolean(result.sent);
+    } catch (mailError) {
+      emailError = clean(mailError?.message || 'mail_failed', 300);
+      // eslint-disable-next-line no-console
+      console.error('PayMyDine lead email failed', emailError);
+    }
+
+    record.emailSent = emailSent;
+    if (emailError) record.emailError = emailError;
+
     const dir = process.env.PMD_LEADS_DIR || path.join(process.cwd(), 'storage');
     await fs.mkdir(dir, { recursive: true });
     await fs.appendFile(path.join(dir, 'leads.jsonl'), `${JSON.stringify(record)}\n`, 'utf8');
 
-    return NextResponse.json({ ok: true, id });
+    return NextResponse.json({ ok: true, id, emailSent });
   } catch (error) {
     return NextResponse.json({ ok: false, error: 'server_error' }, { status: 500 });
   }

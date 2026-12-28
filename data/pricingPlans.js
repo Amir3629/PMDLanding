@@ -14,7 +14,6 @@ export const pricingPlans = {
     featureColumn: 'Feature',
     includedLabel: 'Included',
     notIncludedLabel: 'Not included',
-    allPlansLabel: 'Included in all plans',
     featuredLabel: 'Most popular',
     plans: [
       {
@@ -176,7 +175,6 @@ export const pricingPlans = {
     featureColumn: 'Funktion',
     includedLabel: 'Enthalten',
     notIncludedLabel: 'Nicht enthalten',
-    allPlansLabel: 'In allen Paketen enthalten',
     featuredLabel: 'Am beliebtesten',
     plans: [
       {
@@ -338,7 +336,6 @@ export const pricingPlans = {
     featureColumn: 'Özellik',
     includedLabel: 'Dahil',
     notIncludedLabel: 'Dahil değil',
-    allPlansLabel: 'Tüm paketlerde dahil',
     featuredLabel: 'En popüler',
     plans: [
       {

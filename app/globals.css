@@ -11210,3 +11210,17 @@ body:has(.pmdCompareBlock) {
   overflow-x: clip;
 }
 /* === PMD PRICING STICKY TABLE ANCESTOR FIX V4.1 END === */
+
+/* === PMD LEAD MODAL FIX V1.1 START === */
+.pmdLeadModal h3,
+.pmdLeadModal .pmdLeadHead h3 {
+  color: #082f26 !important;
+}
+.pmdLeadSuccess .pmdLeadDone {
+  width: 100%;
+  margin-top: 4px;
+}
+.pmdLeadSuccess .pmdLeadPlanBox {
+  margin-bottom: 18px;
+}
+/* === PMD LEAD MODAL FIX V1.1 END === */

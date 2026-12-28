@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Icon } from './Icons';
-import { PHONE_NUMBERS } from '@/data/contact';
 
 const TEXT = {
   en: {
@@ -133,9 +133,14 @@ const TEXT = {
 
 export default function PlanSignupButton({ plan, locale = 'en', perMonth = '/ month' }) {
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [status, setStatus] = useState('idle');
   const [reference, setReference] = useState('');
   const t = TEXT[locale] || TEXT.en;
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -206,7 +211,7 @@ export default function PlanSignupButton({ plan, locale = 'en', perMonth = '/ mo
         <Icon name="arrow" size={16} />
       </button>
 
-      {open ? (
+      {open && mounted ? createPortal(
         <div
           className="pmdLeadOverlay"
           role="dialog"
@@ -237,20 +242,6 @@ export default function PlanSignupButton({ plan, locale = 'en', perMonth = '/ mo
                 <div className="pmdLeadPlanBox">
                   <span>{t.planLabel}</span>
                   <strong>{plan.name} · {plan.price} {perMonth}</strong>
-                </div>
-                <div className="pmdLeadNext">
-                  <span>{t.nextTitle}</span>
-                  <ol>
-                    {t.nextSteps.map((step) => <li key={step}>{step}</li>)}
-                  </ol>
-                </div>
-                <div className="pmdLeadPhones">
-                  <span>{t.callLabel}</span>
-                  <div>
-                    {PHONE_NUMBERS.map((phone) => (
-                      <a href={phone.href} key={phone.href}>{phone.display}</a>
-                    ))}
-                  </div>
                 </div>
                 <button type="button" className="button pmdLeadDone" onClick={closeModal}>{t.done}</button>
               </div>
@@ -293,7 +284,8 @@ export default function PlanSignupButton({ plan, locale = 'en', perMonth = '/ mo
               </form>
             )}
           </div>
-        </div>
+        </div>,
+        document.body
       ) : null}
     </>
   );
