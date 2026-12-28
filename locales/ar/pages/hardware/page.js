@@ -2,7 +2,7 @@ import HardwareShowcase from '@/components/HardwareShowcase';
 
 export const metadata = {
   title: 'أجهزة نقاط البيع والدفع للمطاعم',
-  description: 'استكشف أجهزة PayMyDine: Pro D100 وPro D200 وMini D200 لنقاط البيع المكتبية، وPro HT 100 المحمول، وK100 للخدمة الذاتية، وKD 100 لشاشة المطبخ، وMini PT 100 للدفع، بالإضافة إلى الطابعة ودرج النقد.'
+  description: 'أجهزة PayMyDine: Pro D100 وPro D200 وMini D200 لنقاط البيع المكتبية، وPro HT 100 المحمول، وK100 وKD 100 وMini PT 100 للدفع والطلب.'
 };
 
 const copy = {

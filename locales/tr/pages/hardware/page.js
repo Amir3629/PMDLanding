@@ -2,7 +2,7 @@ import HardwareShowcase from '@/components/HardwareShowcase';
 
 export const metadata = {
   title: 'Restoran POS Donanımı ve Ödeme Cihazları',
-  description: 'PayMyDine restoran donanımlarını keşfedin: Pro D100 ve Pro D200 masaüstü POS, Mini D200, Pro HT 100 el terminali POS, K100 self servis kiosk, KD 100 mutfak ekran sistemi, Mini PT 100 ödeme terminali; fiş yazıcısı ve nakit çekmecesi.'
+  description: 'PayMyDine donanımları: Pro D100 ve Pro D200 masaüstü POS, Mini D200, Pro HT 100 el terminali POS, K100 kiosk, KD 100 mutfak ekranı ve Mini PT 100 terminal.'
 };
 
 const copy = {

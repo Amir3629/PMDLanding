@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation';
 import SolutionPage from "@/locales/tr/components/SolutionPage";
 import { solutionPages } from "@/locales/tr/data/site";
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbSchema, serviceSchema } from '@/lib/schema';
 export function generateStaticParams() {
   return Object.keys(solutionPages).map(slug => ({
     slug
@@ -27,5 +29,15 @@ export default async function SolutionRoute({
   } = await params;
   const page = solutionPages[slug];
   if (!page) notFound();
-  return <SolutionPage page={page} />;
+  return (
+    <>
+      <JsonLd data={breadcrumbSchema('tr', [
+        { name: 'Ana Sayfa', path: '/' },
+        { name: 'Çözümler', path: '/solutions' },
+        { name: page.eyebrow, path: `/solutions/${slug}` }
+      ])} />
+      <JsonLd data={serviceSchema('tr', slug, page)} />
+      <SolutionPage page={page} />
+    </>
+  );
 }

@@ -4,8 +4,8 @@ import CTA from '@/locales/tr/components/CTA';
 import { pricingPlans } from '@/data/pricingPlans';
 
 export const metadata = {
-  title: 'Restoran Yazılımı Fiyatlaması',
-  description: 'PayMyDine aylık yazılım paketlerini keşfedin: Essential, Professional ve AI Premium. Şube, donanım, rol, entegrasyon ve kurulum kapsamınıza göre plan seçin.'
+  title: 'Restoran Yazılımı Fiyatları ve Paketleri',
+  description: 'PayMyDine restoran yazılımı paketleri: Essential ₺990, Professional ₺1.990 ve AI Premium ₺3.990/ay. Özellikleri karşılaştırın ve size uygun paketi seçin.'
 };
 
 const factors = [

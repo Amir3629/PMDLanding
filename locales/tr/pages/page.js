@@ -6,7 +6,6 @@ import InteractiveDemos from '@/locales/tr/components/InteractiveDemos';
 import { StatusGallery, LifestyleMarquee } from '@/locales/tr/components/StatusGallery';
 import { RoleAndAISections, FlexibilityAndIntegrationSections } from '@/locales/tr/components/StorySections';
 import CTA from '@/locales/tr/components/CTA';
-import SiteStructuredData from '@/components/SiteStructuredData';
 import HomepageMainExperience from '@/components/homepage-main/HomepageMainExperience';
 import '../../../app/(en)/homepage-main-modern.css';
 
@@ -18,7 +17,6 @@ export const metadata = {
 export function HomePageContent() {
   return (
     <>
-      <SiteStructuredData locale="tr" />
       <Hero />
       <HomeHardwareRunway locale="tr" />
       <OfferGrid />

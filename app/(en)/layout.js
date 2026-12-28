@@ -5,6 +5,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CookieNotice from '@/components/CookieNotice';
 import SmoothMotion from '@/components/SmoothMotion';
+import SiteStructuredData from '@/components/SiteStructuredData';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 
 export const metadata = siteRootMetadata('en');
@@ -50,6 +51,7 @@ export default function EnglishRootLayout({ children }) {
         </div>
 
         <SmoothMotion />
+        <SiteStructuredData locale="en" />
         <Header />
         <LanguageSwitcher locale="en" />
         <main>{children}</main>

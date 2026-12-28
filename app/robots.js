@@ -9,7 +9,9 @@ export default function robots() {
         userAgent: '*',
         allow: '/',
         disallow: [
-          '/api/'
+          '/api/',
+          '/homepage2',
+          '/homepage3'
         ]
       }
     ],
@@ -18,6 +20,6 @@ export default function robots() {
       `${SITE_URL}/sitemap.xml`,
 
     host:
-      SITE_URL
+      new URL(SITE_URL).host
   };
 }

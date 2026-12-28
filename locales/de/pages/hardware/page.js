@@ -3,7 +3,7 @@ import { metadataForRoute } from '@/lib/seo';
 
 export const metadata = metadataForRoute('de', '/hardware', {
   title: 'Restaurant-Kassenhardware und Zahlungsgeräte',
-  description: 'Entdecken Sie die PayMyDine Hardware: Pro D100 und Pro D200 Desktop-POS, Mini D200, Pro HT 100 Handheld-POS, K100 Selbstbedienungskiosk, KD 100 Küchen-Displaysystem, Mini PT 100 Zahlungsterminal sowie Belegdrucker und Kassenschubladen.'
+  description: 'PayMyDine Hardware: Pro D100 und Pro D200 Desktop-POS, Mini D200, Pro HT 100 Handheld-POS, K100 Kiosk, KD 100 Küchen-Display und Mini PT 100 Terminal.'
 });
 
 const copy = {

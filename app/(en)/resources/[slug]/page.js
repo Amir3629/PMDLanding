@@ -3,6 +3,8 @@ import { resources } from '@/data/site';
 import PageHero from '@/components/PageHero';
 import CTA from '@/components/CTA';
 import { metadataForRoute } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
+import { articleSchema, breadcrumbSchema } from '@/lib/schema';
 
 export function generateStaticParams() {
   return resources.map(
@@ -32,7 +34,9 @@ export async function generateMetadata({
     `/resources/${slug}`,
     {
       title: item.title,
-      description: item.intro
+      description: item.intro,
+      ogType: 'article',
+      section: item.category
     }
   );
 }
@@ -54,6 +58,12 @@ export default async function ResourceArticle({
 
   return (
     <>
+      <JsonLd data={breadcrumbSchema('en', [
+        { name: 'Home', path: '/' },
+        { name: 'Resources', path: '/resources' },
+        { name: item.title, path: `/resources/${slug}` }
+      ])} />
+      <JsonLd data={articleSchema('en', slug, item)} />
       <PageHero
         eyebrow={item.category}
         title={item.title}

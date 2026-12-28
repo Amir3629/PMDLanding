@@ -3,6 +3,7 @@ import { siteRootMetadata } from '@/lib/seo';
 
 import { notFound } from 'next/navigation';
 import SmoothMotion from '@/components/SmoothMotion';
+import SiteStructuredData from '@/components/SiteStructuredData';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 
 import HeaderTr from '@/locales/tr/components/Header';
@@ -118,6 +119,7 @@ export default async function LocalizedRootLayout({ children, params }) {
         </div>
 
         <SmoothMotion />
+        <SiteStructuredData locale={locale} />
         <Header />
         <LanguageSwitcher locale={locale} />
         <main>{children}</main>

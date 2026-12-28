@@ -3,7 +3,7 @@ import { metadataForRoute } from '@/lib/seo';
 
 export const metadata = metadataForRoute('en', '/hardware', {
   title: 'Restaurant POS Hardware and Payment Devices',
-  description: 'Explore the PayMyDine hardware portfolio: Pro D100 and Pro D200 desktop POS, Mini D200, Pro HT 100 handheld POS, K100 self-service kiosk, KD 100 kitchen display, Mini PT 100 payment terminal, plus printers and cash drawers.'
+  description: 'PayMyDine restaurant hardware: Pro D100 and Pro D200 desktop POS, Mini D200, Pro HT 100 handheld POS, K100 kiosk, KD 100 kitchen display and Mini PT 100 terminal.'
 });
 
 const copy = {

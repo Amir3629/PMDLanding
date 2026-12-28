@@ -1,4 +1,6 @@
 import styles from './HardwareShowcase.module.css';
+import JsonLd from './JsonLd';
+import { SITE_URL } from '@/lib/seo';
 
 const PRODUCT_TONES = ['green', 'blue', 'orange', 'purple', 'forest', 'gold', 'mint', 'slate'];
 
@@ -31,8 +33,37 @@ function DeviceMock({ type, label, compact = false }) {
 }
 
 export default function HardwareShowcase({ copy }) {
+  const prefix = copy.contactHref.replace('/contact', '');
+  const hardwareUrl = `${SITE_URL}${prefix}/hardware`;
+  const hardwareSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': `${hardwareUrl}#hardware-portfolio`,
+    name: 'PayMyDine Hardware Portfolio',
+    url: hardwareUrl,
+    numberOfItems: copy.products.length,
+    itemListElement: copy.products.map((product, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'Product',
+        name: product.name,
+        image: `${SITE_URL}${product.image || PRODUCT_IMAGES[product.type]}`,
+        description: product.body,
+        category: product.category,
+        brand: {
+          '@type': 'Brand',
+          name: 'PayMyDine'
+        },
+        url: `${hardwareUrl}#hardware-products`
+      }
+    }))
+  };
+
   return (
-    <main className={styles.page}>
+    <>
+      <JsonLd data={hardwareSchema} />
+      <main className={styles.page}>
       <section className={styles.hero}>
         <div className={styles.heroGlow} />
         <div className={styles.container}>
@@ -157,6 +188,7 @@ export default function HardwareShowcase({ copy }) {
           </div>
         </div>
       </section>
-    </main>
+      </main>
+    </>
   );
 }

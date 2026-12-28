@@ -229,15 +229,24 @@ export async function generateMetadata({ params }) {
       path
     );
 
+  const rawTitle =
+    raw.title;
+
   const title =
-    typeof raw.title === 'string'
-      ? raw.title
-      : fallback.title;
+    typeof rawTitle === 'string'
+      ? rawTitle
+      : typeof rawTitle?.absolute === 'string'
+        ? rawTitle.absolute
+        : typeof rawTitle?.default === 'string'
+          ? rawTitle.default
+          : fallback.title;
 
   const description =
     typeof raw.description === 'string'
       ? raw.description
-      : fallback.description;
+      : typeof raw.openGraph?.description === 'string'
+        ? raw.openGraph.description
+        : fallback.description;
 
   return {
     ...raw,
@@ -247,7 +256,8 @@ export async function generateMetadata({ params }) {
       path,
       {
         title,
-        description
+        description,
+        ...(path.startsWith('/resources/') ? { ogType: 'article' } : {})
       }
     )
   };

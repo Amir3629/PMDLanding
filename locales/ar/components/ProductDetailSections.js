@@ -11,7 +11,32 @@ export default function ProductDetailSections({
   const metrics = details.metrics || [];
   const implementation = details.implementation || [];
   const faqs = details.faqs || [];
-  return <>
+  const faqSchema = faqs.length
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqs.map(([question, answer]) => ({
+          '@type': 'Question',
+          name: question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: answer
+          }
+        }))
+      }
+    : null;
+
+  return (
+    <>
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c')
+          }}
+        />
+      )}
+
       {facts.length > 0 && <section className="section highlightSection">
           <div className="container">
             <div className="sectionHeading centerHeading">
@@ -109,5 +134,6 @@ export default function ProductDetailSections({
             </div>
           </div>
         </section>}
-    </>;
+    </>
+  );
 }

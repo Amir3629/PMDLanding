@@ -49,6 +49,11 @@ export default function SiteStructuredData({
       )
     );
 
+  const pricingUrl =
+    absoluteUrl(
+      localisedPath(safe, '/pricing')
+    );
+
   const graph = {
     '@context':
       'https://schema.org',
@@ -75,7 +80,21 @@ export default function SiteStructuredData({
             'ImageObject',
 
           url:
-            `${SITE_URL}/icon.svg`
+            `${SITE_URL}/site-assets/custom/seo/paymydine-logo-512.png`,
+
+          width: 512,
+          height: 512
+        },
+
+        image: {
+          '@type':
+            'ImageObject',
+
+          url:
+            `${SITE_URL}/site-assets/custom/seo/paymydine-social-share.png`,
+
+          width: 1200,
+          height: 630
         },
 
         description:
@@ -105,6 +124,45 @@ export default function SiteStructuredData({
           copy.language,
 
         publisher: {
+          '@id':
+            `${SITE_URL}/#organization`
+        }
+      },
+
+      {
+        '@type':
+          'SoftwareApplication',
+
+        '@id':
+          `${SITE_URL}/#software`,
+
+        name:
+          'PayMyDine',
+
+        applicationCategory:
+          'BusinessApplication',
+
+        applicationSubCategory:
+          'Restaurant Management Software',
+
+        operatingSystem:
+          'Web, Android, iOS',
+
+        url:
+          pricingUrl,
+
+        description:
+          copy.description,
+
+        inLanguage:
+          copy.language,
+
+        publisher: {
+          '@id':
+            `${SITE_URL}/#organization`
+        },
+
+        provider: {
           '@id':
             `${SITE_URL}/#organization`
         }

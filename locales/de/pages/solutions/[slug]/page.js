@@ -2,6 +2,8 @@ import { notFound } from 'next/navigation';
 import SolutionPage from "@/locales/de/components/SolutionPage";
 import { solutionPages } from "@/locales/de/data/site";
 import { metadataForRoute } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbSchema, serviceSchema } from '@/lib/schema';
 export function generateStaticParams() {
   return Object.keys(solutionPages).map(slug => ({
     slug
@@ -32,5 +34,15 @@ export default async function SolutionRoute({
   if (!page) {
     notFound();
   }
-  return <SolutionPage page={page} />;
+  return (
+    <>
+      <JsonLd data={breadcrumbSchema('de', [
+        { name: 'Startseite', path: '/' },
+        { name: 'Lösungen', path: '/solutions' },
+        { name: page.eyebrow, path: `/solutions/${slug}` }
+      ])} />
+      <JsonLd data={serviceSchema('de', slug, page)} />
+      <SolutionPage page={page} />
+    </>
+  );
 }

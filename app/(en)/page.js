@@ -12,7 +12,6 @@ import {
   FlexibilityAndIntegrationSections
 } from '@/components/StorySections';
 import CTA from '@/components/CTA';
-import SiteStructuredData from '@/components/SiteStructuredData';
 import { metadataForRoute } from '@/lib/seo';
 import HomepageMainExperience from '@/components/homepage-main/HomepageMainExperience';
 import './homepage-main-modern.css';
@@ -25,7 +24,6 @@ export function HomePageContent() {
 
     <>
 
-      <SiteStructuredData locale="en" />
 
       <Hero />
 
