@@ -22,12 +22,12 @@ const copy = {
   productCta: 'Ask about this device',
   products: [
     {
-      type: "cashier", shortLabel: "POS", category: "Single-Screen Desktop POS", name: "PayMyDine Pro D100", image: "/site-assets/hardware-device-20261004/dual-screen-cashier-pos.webp",
+      type: "cashier", shortLabel: "POS", category: "Single-Screen Desktop POS", name: "PayMyDine Pro D100", image: "/site-assets/hardware-device-20261228/pro-d100-single-screen-pos.webp",
       body: "A single-screen desktop POS for daily counter service, keeping orders, tables and checkout in one clear workstation.",
       bullets: ["Single-screen counter workstation", "Orders, tables and checkout in one place", "Connected to the PayMyDine setup"]
     },
     {
-      type: "payment", shortLabel: "PAY", category: "Dual-Screen Desktop POS", name: "PayMyDine Pro D200", image: "/site-assets/hardware-device-20261004/dual-screen-cashier-pos.webp",
+      type: "payment", shortLabel: "PAY", category: "Dual-Screen Desktop POS", name: "PayMyDine Pro D200", image: "/site-assets/hardware-device-20261228/pro-d200-dual-screen-pos.webp",
       body: "A dual-screen desktop POS with a staff display and a customer-facing display for a smoother checkout.",
       bullets: ["Dual-screen checkout setup", "Staff and customer displays", "Built for daily restaurant service"]
     },

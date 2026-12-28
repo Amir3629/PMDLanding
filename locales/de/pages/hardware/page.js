@@ -22,12 +22,12 @@ const copy = {
   productCta: 'Dieses Gerät anfragen',
   products: [
     {
-      type: "cashier", shortLabel: "KASSE", category: "Desktop-POS mit einem Display", name: "PayMyDine Pro D100", image: "/site-assets/hardware-device-20261004/dual-screen-cashier-pos.webp",
+      type: "cashier", shortLabel: "KASSE", category: "Desktop-POS mit einem Display", name: "PayMyDine Pro D100", image: "/site-assets/hardware-device-20261228/pro-d100-single-screen-pos.webp",
       body: "Ein Desktop-POS mit einem Display für den täglichen Kassenbetrieb, das Bestellungen, Tische und Bezahlung an einem klaren Arbeitsplatz bündelt.",
       bullets: ["Kassenarbeitsplatz mit einem Display", "Bestellungen, Tische und Bezahlung an einem Ort", "Mit dem PayMyDine-System verbunden"]
     },
     {
-      type: "payment", shortLabel: "ZAHLUNG", category: "Desktop-POS mit zwei Displays", name: "PayMyDine Pro D200", image: "/site-assets/hardware-device-20261004/dual-screen-cashier-pos.webp",
+      type: "payment", shortLabel: "ZAHLUNG", category: "Desktop-POS mit zwei Displays", name: "PayMyDine Pro D200", image: "/site-assets/hardware-device-20261228/pro-d200-dual-screen-pos.webp",
       body: "Ein Desktop-POS mit zwei Displays: Mitarbeiterdisplay und Kundenanzeige für einen reibungsloseren Bezahlvorgang.",
       bullets: ["Kasse mit zwei Displays", "Mitarbeiter- und Kundenanzeige", "Für den täglichen Restaurantbetrieb ausgelegt"]
     },

@@ -21,12 +21,12 @@ const copy = {
   productCta: 'Bu cihazı sor',
   products: [
     {
-      type: "cashier", shortLabel: "POS", category: "Tek Ekranlı Masaüstü POS", name: "PayMyDine Pro D100", image: "/site-assets/hardware-device-20261004/dual-screen-cashier-pos.webp",
+      type: "cashier", shortLabel: "POS", category: "Tek Ekranlı Masaüstü POS", name: "PayMyDine Pro D100", image: "/site-assets/hardware-device-20261228/pro-d100-single-screen-pos.webp",
       body: "Günlük kasa hizmeti için siparişleri, masaları ve ödemeyi tek bir net istasyonda toplayan tek ekranlı masaüstü POS.",
       bullets: ["Tek ekranlı kasa istasyonu", "Sipariş, masa ve ödeme tek yerde", "PayMyDine kurulumuna bağlı çalışma"]
     },
     {
-      type: "payment", shortLabel: "PAY", category: "Çift Ekranlı Masaüstü POS", name: "PayMyDine Pro D200", image: "/site-assets/hardware-device-20261004/dual-screen-cashier-pos.webp",
+      type: "payment", shortLabel: "PAY", category: "Çift Ekranlı Masaüstü POS", name: "PayMyDine Pro D200", image: "/site-assets/hardware-device-20261228/pro-d200-dual-screen-pos.webp",
       body: "Personel ekranı ve müşteri ekranıyla daha akıcı bir ödeme için çift ekranlı masaüstü POS.",
       bullets: ["Çift ekranlı kasa kurulumu", "Personel ve müşteri ekranları", "Günlük restoran servisine uygun"]
     },

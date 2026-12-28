@@ -21,12 +21,12 @@ const copy = {
   productCta: 'اسأل عن هذا الجهاز',
   products: [
     {
-      type: "cashier", shortLabel: "POS", category: "نقطة بيع مكتبية بشاشة واحدة", name: "PayMyDine Pro D100", image: "/site-assets/hardware-device-20261004/dual-screen-cashier-pos.webp",
+      type: "cashier", shortLabel: "POS", category: "نقطة بيع مكتبية بشاشة واحدة", name: "PayMyDine Pro D100", image: "/site-assets/hardware-device-20261228/pro-d100-single-screen-pos.webp",
       body: "نقطة بيع مكتبية بشاشة واحدة تجمع الطلبات والطاولات والدفع في محطة عمل واضحة للخدمة اليومية.",
       bullets: ["محطة كاشير بشاشة واحدة", "الطلبات والطاولات والدفع في مكان واحد", "متصل بإعداد PayMyDine"]
     },
     {
-      type: "payment", shortLabel: "PAY", category: "نقطة بيع مكتبية بشاشتين", name: "PayMyDine Pro D200", image: "/site-assets/hardware-device-20261004/dual-screen-cashier-pos.webp",
+      type: "payment", shortLabel: "PAY", category: "نقطة بيع مكتبية بشاشتين", name: "PayMyDine Pro D200", image: "/site-assets/hardware-device-20261228/pro-d200-dual-screen-pos.webp",
       body: "نقطة بيع مكتبية بشاشتين مع شاشة للموظف وشاشة للعميل لتجربة دفع أكثر سلاسة.",
       bullets: ["إعداد كاشير بشاشتين", "شاشة للموظف وأخرى للعميل", "مصمم للخدمة اليومية"]
     },

@@ -1,8 +1,8 @@
 import styles from './HomeHardwareRunway.module.css';
 
 const DEVICE_IMAGES = {
-  d100: '/site-assets/hardware-device-20261004/dual-screen-cashier-pos.webp',
-  d200: '/site-assets/hardware-device-20261004/dual-screen-cashier-pos.webp',
+  d100: '/site-assets/hardware-device-20261228/pro-d100-single-screen-pos.webp',
+  d200: '/site-assets/hardware-device-20261228/pro-d200-dual-screen-pos.webp',
   miniD200: '/site-assets/hardware-device-20261004/dual-screen-cashier-pos-desktop.webp',
   ht100: '/site-assets/hardware-device-20261004/mobile-pos-terminal.webp',
   k100: '/site-assets/hardware-device-20261004/kiosk.webp',

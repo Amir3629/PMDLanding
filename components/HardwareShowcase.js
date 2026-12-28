@@ -4,9 +4,9 @@ const PRODUCT_TONES = ['green', 'blue', 'orange', 'purple', 'forest', 'gold', 'm
 
 const PRODUCT_IMAGES = {
   table: '/site-assets/hardware-device-20261004/table-qr-pay-display.webp',
-  cashier: '/site-assets/hardware-device-20261004/dual-screen-cashier-pos-desktop.webp',
+  cashier: '/site-assets/hardware-device-20261228/pro-d100-single-screen-pos.webp',
   mobile: '/site-assets/hardware-device-20261004/mobile-pos-terminal.webp',
-  payment: '/site-assets/hardware-device-20261004/dual-screen-cashier-pos.webp',
+  payment: '/site-assets/hardware-device-20261228/pro-d200-dual-screen-pos.webp',
   printer: '/site-assets/hardware-device-20261004/printer.webp',
   drawer: '/site-assets/hardware-device-20261004/cash-drawer.webp',
   kds: '/site-assets/hardware-device-20261004/kds.webp',
