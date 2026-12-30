@@ -131,7 +131,7 @@ const TEXT = {
   }
 };
 
-export default function PlanSignupButton({ plan, locale = 'en', perMonth = '/ month' }) {
+export default function PlanSignupButton({ plan, locale = 'en', perMonth = '/ month', currency = locale === 'tr' ? 'TRY' : 'EUR' }) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [status, setStatus] = useState('idle');
@@ -180,7 +180,7 @@ export default function PlanSignupButton({ plan, locale = 'en', perMonth = '/ mo
           plan: plan.name,
           planId: plan.id || '',
           price: plan.price,
-          currency: locale === 'tr' ? 'TRY' : 'EUR',
+          currency,
           cycle: 'monthly',
           locale,
           page: `/${locale === 'en' ? '' : `${locale}/`}pricing`,

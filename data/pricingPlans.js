@@ -482,3 +482,20 @@ export const pricingPlans = {
     ]
   }
 };
+
+// English-language plan copy for the Turkish domain (paymydine.com.tr).
+// The language stays English, but billing is always in Turkish lira (TRY).
+pricingPlans.enTry = {
+  ...pricingPlans.en,
+  currency: 'TRY',
+  note: 'Monthly software subscription. Prices shown in Turkish lira (TRY) per month.',
+  plans: pricingPlans.en.plans.map((plan) => ({
+    ...plan,
+    price:
+      plan.id === 'essential'
+        ? '₺990'
+        : plan.id === 'professional'
+          ? '₺1.990'
+          : '₺3.990'
+  }))
+};

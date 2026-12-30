@@ -23,7 +23,7 @@ export default function PricingPlans({ copy }) {
       : copy.contactHref.startsWith('/ar')
         ? 'ar'
         : 'en';
-  const currency = locale === 'tr' ? 'TRY' : 'EUR';
+  const currency = copy.currency || (locale === 'tr' ? 'TRY' : 'EUR');
   const plansUrl = absoluteUrl(localisedPath(locale, '/pricing'));
 
   const offersSchema = {
@@ -98,6 +98,7 @@ export default function PricingPlans({ copy }) {
                     plan={plan}
                     locale={locale}
                     perMonth={copy.perMonth}
+                    currency={currency}
                   />
                 </div>
 

@@ -3,8 +3,28 @@ import PricingPlans from '@/components/PricingPlans';
 import CTA from '@/components/CTA';
 import { metadataForRoute } from '@/lib/seo';
 import { pricingPlans } from '@/data/pricingPlans';
+import { headers } from 'next/headers';
 
-export const metadata = metadataForRoute('en', '/pricing');
+async function isTurkeyHost() {
+  const h = await headers();
+  const host = (h.get('x-forwarded-host') || h.get('host') || '')
+    .split(',')[0]
+    .trim()
+    .split(':')[0]
+    .toLowerCase();
+  return host === 'www.paymydine.com.tr' || host === 'paymydine.com.tr';
+}
+
+export async function generateMetadata() {
+  if (!(await isTurkeyHost())) {
+    return metadataForRoute('en', '/pricing');
+  }
+  return metadataForRoute('en', '/pricing', {
+    title: 'Restaurant Software Pricing and Plans',
+    description:
+      'PayMyDine restaurant software plans: Essential ₺990, Professional ₺1.990 and AI Premium ₺3.990 per month. Compare features and choose the right plan.'
+  });
+}
 
 const factors = [
   ['Restaurant and location scope', 'The number of locations, floor complexity, service model, order channels and environments that the configuration must support.'],
@@ -13,7 +33,8 @@ const factors = [
   ['Integration and implementation work', 'The supported POS, payment, accounting or delivery connections plus configuration, migration, validation and team preparation.']
 ];
 
-export default function PricingPage() {
+export default async function PricingPage() {
+  const copy = (await isTurkeyHost()) ? pricingPlans.enTry : pricingPlans.en;
   return (
     <>
       <PageHero
@@ -23,7 +44,7 @@ export default function PricingPage() {
         image="/site-assets/extra/qr-couple.webp"
         accent="green"
       />
-      <PricingPlans copy={pricingPlans.en} />
+      <PricingPlans copy={copy} />
       <section className="section pricingSection">
         <div className="container">
           <div className="sectionHeading centerHeading">

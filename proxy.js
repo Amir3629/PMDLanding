@@ -677,21 +677,35 @@ export function proxy(request) {
       return NextResponse.redirect(url, 308);
     }
 
-    if (first === 'en' || first === 'de' || first === 'ar') {
-      const mainUrl = new URL(
-        first === 'en'
-          ? pathname.replace(/^\/en(?=\/|$)/, '') || '/'
-          : pathname,
-        'https://www.paymydine.com'
-      );
+    if (first === 'en') {
+      const url = request.nextUrl.clone();
+      url.pathname = pathname.replace(/^\/en(?=\/|$)/, '') || '/';
+      const response = NextResponse.redirect(url, 308);
+      return setLocaleCookies(response, request, 'en', 'manual');
+    }
+
+    if (first === 'de' || first === 'ar') {
+      const mainUrl = new URL(pathname, 'https://www.paymydine.com');
       mainUrl.search = request.nextUrl.search;
       return NextResponse.redirect(mainUrl, 308);
     }
 
+    /*
+      paymydine.com.tr supports Turkish (default, root URLs) and English
+      (saved via the language switcher, same root URLs). Currency stays TRY.
+    */
+    const savedLocale = normaliseLocale(
+      request.cookies.get(LOCALE_COOKIE)?.value
+    );
+    const useEnglish = savedLocale === 'en';
     const rewriteUrl = request.nextUrl.clone();
-    rewriteUrl.pathname = pathname === '/' ? '/tr' : `/tr${pathname}`;
+    rewriteUrl.pathname = useEnglish
+      ? pathname
+      : pathname === '/'
+        ? '/tr'
+        : `/tr${pathname}`;
     const response = NextResponse.rewrite(rewriteUrl);
-    response.headers.set('Content-Language', 'tr');
+    response.headers.set('Content-Language', useEnglish ? 'en' : 'tr');
     return response;
   }
 

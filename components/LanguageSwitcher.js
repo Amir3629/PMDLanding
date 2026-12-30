@@ -65,6 +65,7 @@ export default function LanguageSwitcher({ locale = 'en' }) {
   const current = LANGUAGES[language];
   const ui = UI[language];
   const [open, setOpen] = useState(false);
+  const [onTurkishDomain, setOnTurkishDomain] = useState(false);
   const rootRef = useRef(null);
 
   useEffect(() => {
@@ -90,20 +91,25 @@ export default function LanguageSwitcher({ locale = 'en' }) {
     window.history.replaceState(window.history.state, '', clean);
   }, []);
 
+  useEffect(() => {
+    const host = window.location.hostname.toLowerCase();
+    setOnTurkishDomain(host === 'paymydine.com.tr' || host === 'www.paymydine.com.tr');
+  }, []);
+
   const changeLanguage = (nextValue) => {
     const next = normaliseLocale(nextValue);
     setOpen(false);
     if (next === language) return;
     saveLocale(next);
     const host = window.location.hostname.toLowerCase();
-    const onTurkishDomain = host === 'paymydine.com.tr' || host === 'www.paymydine.com.tr';
+    const turkishDomain = host === 'paymydine.com.tr' || host === 'www.paymydine.com.tr';
     const basePath = stripLocale(pathname);
     let target;
 
-    if (onTurkishDomain) {
-      target = next === 'tr'
-        ? new URL(basePath, window.location.origin)
-        : new URL(localisePath(basePath, next), 'https://www.paymydine.com');
+    if (turkishDomain) {
+      // Keep the same clean URL on paymydine.com.tr; the locale cookie
+      // switches between Turkish and English content server-side.
+      target = new URL(basePath, window.location.origin);
     } else {
       target = new URL(localisePath(pathname, next), window.location.origin);
     }
@@ -116,8 +122,14 @@ export default function LanguageSwitcher({ locale = 'en' }) {
     window.location.assign(`${target.pathname}${target.search}${target.hash}`);
   };
 
-  // Arabic remains implemented and directly reachable, but is intentionally disabled in the public selector.
-  const items = ['en', 'de', 'tr'];
+  // paymydine.com.tr offers English + Turkish only.
+  // German pages no longer offer Turkish.
+  // Arabic remains implemented and directly reachable, but is disabled here.
+  const items = onTurkishDomain
+    ? ['en', 'tr']
+    : language === 'de'
+      ? ['en', 'de']
+      : ['en', 'de', 'tr'];
 
   return (
     <div className="pmdLanguageSwitcher notranslate" ref={rootRef} data-no-motion translate="no">
