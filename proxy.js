@@ -717,6 +717,18 @@ export function proxy(request) {
   }
 
   if (
+    (requestHost === 'www.paymydine.com' || requestHost === 'paymydine.com') &&
+    (request.method === 'GET' || request.method === 'HEAD') &&
+    (request.nextUrl.pathname === '/tr' || request.nextUrl.pathname.startsWith('/tr/'))
+  ) {
+    const cleanPath =
+      request.nextUrl.pathname.replace(/^\/tr(?=\/|$)/, '') || '/';
+    const turkishUrl = new URL(cleanPath, 'https://www.paymydine.com.tr');
+    turkishUrl.search = request.nextUrl.search;
+    return NextResponse.redirect(turkishUrl, 308);
+  }
+
+  if (
     request.method !== 'GET' &&
     request.method !== 'HEAD'
   ) {
@@ -826,6 +838,16 @@ export function proxy(request) {
       locale = savedLocale;
       source = 'auto';
     }
+  }
+
+  /*
+    Turkish now lives on paymydine.com.tr. Never auto-redirect or keep
+    visitors on the main domain's retired /tr prefix; explicit /tr URLs
+    are redirected to the Turkish domain above.
+  */
+  if (locale === 'tr') {
+    locale = 'en';
+    source = null;
   }
 
   if (

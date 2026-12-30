@@ -110,6 +110,9 @@ export default function LanguageSwitcher({ locale = 'en' }) {
       // Keep the same clean URL on paymydine.com.tr; the locale cookie
       // switches between Turkish and English content server-side.
       target = new URL(basePath, window.location.origin);
+    } else if (next === 'tr') {
+      // Turkish lives on the Turkish domain.
+      target = new URL(basePath, 'https://www.paymydine.com.tr');
     } else {
       target = new URL(localisePath(pathname, next), window.location.origin);
     }
@@ -119,7 +122,7 @@ export default function LanguageSwitcher({ locale = 'en' }) {
     currentParams.forEach((value, key) => target.searchParams.append(key, value));
     target.searchParams.set('__pmd_locale_refresh', String(Date.now()));
     target.hash = window.location.hash || '';
-    window.location.assign(`${target.pathname}${target.search}${target.hash}`);
+    window.location.assign(target.href);
   };
 
   // paymydine.com.tr offers English + Turkish only.

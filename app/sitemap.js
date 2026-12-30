@@ -87,9 +87,12 @@ export default function sitemap() {
   const lastModified =
     new Date();
 
+  const mainDomainLocales =
+    SEO_LOCALES.filter((locale) => locale !== 'tr');
+
   return ALL_PATHS.flatMap(
     (path) =>
-      SEO_LOCALES.map(
+      mainDomainLocales.map(
         (locale) => ({
           url:
             absoluteUrl(
