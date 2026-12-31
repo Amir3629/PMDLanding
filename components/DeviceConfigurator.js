@@ -52,7 +52,9 @@ const TEXT = {
     summaryInstall: 'Installation',
     summarySoftware: 'Software plan',
     summaryEmpty: 'No devices selected yet.',
-    summaryPriceNote: 'Hardware pricing is confirmed by our team for your configuration.',
+    summaryTotal: 'Estimated one-time total',
+    summarySoftwareTotal: 'Software subscription',
+    summaryPriceNote: 'Estimated prices. Final quote, taxes and delivery are confirmed by our team.',
     name: 'Full name',
     email: 'Work email',
     phone: 'Phone',
@@ -123,7 +125,9 @@ const TEXT = {
     summaryInstall: 'Installation',
     summarySoftware: 'Software-Paket',
     summaryEmpty: 'Noch keine Geräte ausgewählt.',
-    summaryPriceNote: 'Die Hardware-Preise bestätigt unser Team für Ihre Konfiguration.',
+    summaryTotal: 'Geschätzte Einmal-Summe',
+    summarySoftwareTotal: 'Software-Abo',
+    summaryPriceNote: 'Geschätzte Preise. Endgültiges Angebot, Steuern und Lieferung bestätigt unser Team.',
     name: 'Vollständiger Name',
     email: 'Geschäftliche E-Mail',
     phone: 'Telefon',
@@ -194,7 +198,9 @@ const TEXT = {
     summaryInstall: 'Kurulum',
     summarySoftware: 'Yazılım paketi',
     summaryEmpty: 'Henüz cihaz seçilmedi.',
-    summaryPriceNote: 'Donanım fiyatları yapılandırmanız için ekibimiz tarafından onaylanır.',
+    summaryTotal: 'Tahmini tek seferlik toplam',
+    summarySoftwareTotal: 'Yazılım aboneliği',
+    summaryPriceNote: 'Tahmini fiyatlar. Nihai teklif, vergiler ve teslimat ekibimiz tarafından onaylanır.',
     name: 'Ad soyad',
     email: 'İş e-postası',
     phone: 'Telefon',
@@ -234,6 +240,15 @@ function localDesc(item, locale) {
   return (item.desc && (item.desc[locale] || item.desc.en)) || '';
 }
 
+function formatMoney(amount, currency) {
+  if (amount == null) return '';
+  const value = Math.round(Number(amount));
+  if (currency === 'TRY') {
+    return `₺${new Intl.NumberFormat('tr-TR').format(value)}`;
+  }
+  return `€${new Intl.NumberFormat('en-US').format(value)}`;
+}
+
 export default function DeviceConfigurator({ locale = 'en' }) {
   const lk = LOCALE_KEY(locale);
   const t = TEXT[lk];
@@ -243,8 +258,7 @@ export default function DeviceConfigurator({ locale = 'en' }) {
   const [addons, setAddons] = useState([]);
   const [options, setOptions] = useState([]);
   const [software, setSoftware] = useState('none');
-  const [payment, setPayment] = useState('one-time');
-  const [install, setInstall] = useState('self');
+  const [galleryIndex, setGalleryIndex] = useState(0);
   const [status, setStatus] = useState('idle');
   const [reference, setReference] = useState('');
 
@@ -270,7 +284,26 @@ export default function DeviceConfigurator({ locale = 'en' }) {
   const selectedOptions = SHOP_OPTIONS.filter((o) => options.includes(o.id));
   const softwarePlan = SOFTWARE_PLANS.find((p) => p.id === software) || SOFTWARE_PLANS[0];
   const softwarePrice = softwarePlan.prices[currency];
-  const softwarePriceLabel = softwarePrice ? `${softwarePrice} ${t.perMonth}` : '';
+  const softwarePriceLabel = softwarePrice != null ? `${formatMoney(softwarePrice, currency)} ${t.perMonth}` : '';
+  const gallery = activeDevice.gallery && activeDevice.gallery.length ? activeDevice.gallery : [activeDevice.image];
+  const currentImage = gallery[galleryIndex % gallery.length] || activeDevice.image;
+  const isProductSlide = (galleryIndex % gallery.length) === gallery.length - 1;
+  const subtotal =
+    selectedDevices.reduce((sum, device) => sum + (qty[device.id] || 0) * (device.prices?.[currency] || 0), 0) +
+    selectedAddons.reduce((sum, addon) => sum + (addon.prices?.[currency] || 0), 0) +
+    selectedOptions.reduce((sum, option) => sum + (option.prices?.[currency] || 0), 0);
+
+  useEffect(() => {
+    setGalleryIndex(0);
+  }, [active]);
+
+  useEffect(() => {
+    if (gallery.length < 2) return undefined;
+    const timer = window.setInterval(() => {
+      setGalleryIndex((index) => (index + 1) % gallery.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [active, gallery.length]);
 
   function changeQty(id, delta) {
     setQty((current) => {
@@ -294,20 +327,19 @@ export default function DeviceConfigurator({ locale = 'en' }) {
     } else {
       lines.push('Devices:');
       selectedDevices.forEach((device) => {
-        lines.push(`- ${localName(device, lk)} (${localCategory(device, lk)}) x${qty[device.id]}`);
+        lines.push(`- ${localName(device, lk)} (${localCategory(device, lk)}) x${qty[device.id]} — ${formatMoney((device.prices?.[currency] || 0) * qty[device.id], currency)}`);
       });
     }
     if (selectedAddons.length) {
       lines.push('Add-ons:');
-      selectedAddons.forEach((addon) => lines.push(`- ${localName(addon, lk)}`));
+      selectedAddons.forEach((addon) => lines.push(`- ${localName(addon, lk)} — ${formatMoney(addon.prices?.[currency] || 0, currency)}`));
     }
     if (selectedOptions.length) {
       lines.push('Options:');
-      selectedOptions.forEach((option) => lines.push(`- ${localName(option, lk)}`));
+      selectedOptions.forEach((option) => lines.push(`- ${localName(option, lk)} — ${formatMoney(option.prices?.[currency] || 0, currency)}`));
     }
     lines.push(`Software plan: ${localName(softwarePlan, lk)}${softwarePriceLabel ? ` (${softwarePriceLabel})` : ''}`);
-    lines.push(`Payment: ${payment === 'one-time' ? t.oneTime : t.installments}`);
-    lines.push(`Installation: ${install === 'self' ? t.selfInstall : t.proInstall}`);
+    lines.push(`Estimated one-time total: ${formatMoney(subtotal, currency)}`);
     lines.push(`Currency: ${currency}`);
     return lines.join('\n');
   }
@@ -361,13 +393,45 @@ export default function DeviceConfigurator({ locale = 'en' }) {
             <div className="cfgPreviewSticky">
               <span className="cfgPreviewLabel">{t.previewTitle}</span>
               <div className="cfgPreviewCard">
-                <div className="cfgPreviewImage">
-                  <img src={activeDevice.image} alt={localName(activeDevice, lk)} />
-                </div>
-                <div className="cfgPreviewMeta">
-                  <span>{localCategory(activeDevice, lk)}</span>
-                  <h2>{localName(activeDevice, lk)}</h2>
-                  <em>{t.priceOnRequest}</em>
+                <div className="cfgPreviewStage">
+                  <img
+                    key={`${activeDevice.id}-${galleryIndex}`}
+                    className={isProductSlide ? 'isProduct' : ''}
+                    src={currentImage}
+                    alt={localName(activeDevice, lk)}
+                  />
+                  <div className="cfgPreviewOverlay">
+                    <span>{localCategory(activeDevice, lk)}</span>
+                    <h2>{localName(activeDevice, lk)}</h2>
+                    <em>{formatMoney(activeDevice.prices?.[currency], currency)}</em>
+                  </div>
+                  {gallery.length > 1 ? (
+                    <>
+                      <button
+                        type="button"
+                        className="cfgPreviewNav isPrev"
+                        aria-label="Previous image"
+                        onClick={() => setGalleryIndex((index) => (index - 1 + gallery.length) % gallery.length)}
+                      >‹</button>
+                      <button
+                        type="button"
+                        className="cfgPreviewNav isNext"
+                        aria-label="Next image"
+                        onClick={() => setGalleryIndex((index) => (index + 1) % gallery.length)}
+                      >›</button>
+                      <div className="cfgPreviewDots">
+                        {gallery.map((_, index) => (
+                          <button
+                            type="button"
+                            key={index}
+                            className={index === galleryIndex % gallery.length ? 'isActive' : ''}
+                            aria-label={`Image ${index + 1}`}
+                            onClick={() => setGalleryIndex(index)}
+                          />
+                        ))}
+                      </div>
+                    </>
+                  ) : null}
                 </div>
               </div>
               {selectedDevices.length > 0 ? (
@@ -420,7 +484,7 @@ export default function DeviceConfigurator({ locale = 'en' }) {
                         </span>
                         <span className="cfgCardCat">{localCategory(device, lk)}</span>
                         <strong>{localName(device, lk)}</strong>
-                        <em>{t.priceOnRequest}</em>
+                        <em>{formatMoney(device.prices?.[currency], currency)}</em>
                       </button>
                       <div className="cfgCardAction">
                         {count === 0 ? (
@@ -459,7 +523,7 @@ export default function DeviceConfigurator({ locale = 'en' }) {
                       onClick={() => setSoftware(plan.id)}
                     >
                       <strong>{localName(plan, lk)}</strong>
-                      <span>{plan.prices[currency] ? `${plan.prices[currency]} ${t.perMonth}` : '—'}</span>
+                      <span>{plan.prices[currency] != null ? `${formatMoney(plan.prices[currency], currency)} ${t.perMonth}` : '—'}</span>
                     </button>
                   ))}
                 </div>
@@ -473,7 +537,7 @@ export default function DeviceConfigurator({ locale = 'en' }) {
                       <div>
                         <strong>{localName(addon, lk)}</strong>
                         <p>{localDesc(addon, lk)}</p>
-                        <em>{t.priceOnRequest}</em>
+                        <em>{formatMoney(addon.prices?.[currency], currency)}</em>
                       </div>
                       <button type="button" className="cfgToggle" onClick={() => toggle(addons, setAddons, addon.id)} aria-pressed={on}>
                         {on ? <Icon name="check" size={16} /> : '+'}
@@ -498,7 +562,7 @@ export default function DeviceConfigurator({ locale = 'en' }) {
                       <div>
                         <strong>{localName(option, lk)}</strong>
                         <p>{localDesc(option, lk)}</p>
-                        <em>{option.free ? t.free : t.priceOnRequest}</em>
+                        <em>{option.free ? t.free : formatMoney(option.prices?.[currency], currency)}</em>
                       </div>
                       <button type="button" className="cfgToggle" onClick={() => toggle(options, setOptions, option.id)} aria-pressed={on}>
                         {on ? <Icon name="check" size={16} /> : '+'}
@@ -509,60 +573,9 @@ export default function DeviceConfigurator({ locale = 'en' }) {
               </div>
             </section>
 
-            <section className="cfgStep">
-              <div className="cfgStepHead">
-                <span>04 · {t.stepPayment}</span>
-                <h2>{t.stepPaymentTitle}</h2>
-                <p>{t.stepPaymentIntro}</p>
-              </div>
-              <div className="cfgChoiceGrid">
-                {[
-                  ['one-time', t.oneTime, t.oneTimeDesc],
-                  ['installments', t.installments, t.installmentsDesc]
-                ].map(([id, title, body]) => (
-                  <button
-                    type="button"
-                    key={id}
-                    className={`cfgChoice${payment === id ? ' isSelected' : ''}`}
-                    onClick={() => setPayment(id)}
-                    aria-pressed={payment === id}
-                  >
-                    <strong>{title}</strong>
-                    <span>{body}</span>
-                  </button>
-                ))}
-              </div>
-            </section>
-
-            <section className="cfgStep">
-              <div className="cfgStepHead">
-                <span>05 · {t.stepInstall}</span>
-                <h2>{t.stepInstallTitle}</h2>
-                <p>{t.stepInstallIntro}</p>
-              </div>
-              <div className="cfgChoiceGrid">
-                {[
-                  ['self', t.selfInstall, t.selfInstallDesc, t.free],
-                  ['pro', t.proInstall, t.proInstallDesc, t.priceOnRequest]
-                ].map(([id, title, body, tag]) => (
-                  <button
-                    type="button"
-                    key={id}
-                    className={`cfgChoice${install === id ? ' isSelected' : ''}`}
-                    onClick={() => setInstall(id)}
-                    aria-pressed={install === id}
-                  >
-                    <strong>{title}</strong>
-                    <span>{body}</span>
-                    <em>{tag}</em>
-                  </button>
-                ))}
-              </div>
-            </section>
-
             <section className="cfgStep cfgRequestStep" id="request">
               <div className="cfgStepHead">
-                <span>06 · {t.stepForm}</span>
+                <span>04 · {t.stepForm}</span>
                 <h2>{t.stepFormTitle}</h2>
                 <p>{t.stepFormIntro}</p>
               </div>
@@ -588,7 +601,7 @@ export default function DeviceConfigurator({ locale = 'en' }) {
                         {selectedDevices.map((device) => (
                           <li key={device.id}>
                             <span>{localName(device, lk)} <b>× {qty[device.id]}</b></span>
-                            <em>{t.priceOnRequest}</em>
+                            <em>{formatMoney((device.prices?.[currency] || 0) * qty[device.id], currency)}</em>
                           </li>
                         ))}
                       </ul>
@@ -608,10 +621,14 @@ export default function DeviceConfigurator({ locale = 'en' }) {
                       )}
                       <dt>{t.summarySoftware}</dt>
                       <dd>{localName(softwarePlan, lk)} {softwarePriceLabel ? `· ${softwarePriceLabel}` : ''}</dd>
-                      <dt>{t.summaryPayment}</dt>
-                      <dd>{payment === 'one-time' ? t.oneTime : t.installments}</dd>
-                      <dt>{t.summaryInstall}</dt>
-                      <dd>{install === 'self' ? t.selfInstall : t.proInstall}</dd>
+                      <dt><strong>{t.summaryTotal}</strong></dt>
+                      <dd><strong>{formatMoney(subtotal, currency)}</strong></dd>
+                      {softwarePrice != null ? (
+                        <>
+                          <dt>{t.summarySoftwareTotal}</dt>
+                          <dd>{formatMoney(softwarePrice, currency)} {t.perMonth}</dd>
+                        </>
+                      ) : null}
                     </dl>
                     <p className="cfgPriceNote">{t.summaryPriceNote}</p>
                   </div>

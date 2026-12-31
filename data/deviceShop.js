@@ -1,55 +1,92 @@
+const PRODUCT = {
+  d100: '/site-assets/hardware-device-20261228/pro-d100-single-screen-pos.webp',
+  d200: '/site-assets/hardware-device-20261228/pro-d200-dual-screen-pos.webp',
+  miniD200: '/site-assets/hardware-device-20261004/dual-screen-cashier-pos-desktop.webp',
+  ht100: '/site-assets/hardware-device-20261004/mobile-pos-terminal.webp',
+  k100: '/site-assets/hardware-device-20261004/kiosk.webp',
+  kd100: '/site-assets/hardware-device-20261004/kds.webp',
+  pt100: '/site-assets/hardware-device-20261004/table-qr-pay-display.webp',
+  printer: '/site-assets/hardware-device-20261004/printer.webp',
+  drawer: '/site-assets/hardware-device-20261004/cash-drawer.webp'
+};
+
+const SCENES = {
+  counter: '/site-assets/home-hero-modern-cafe-pos.webp',
+  ecosystem: '/site-assets/extra/pos-ecosystem.webp',
+  hardware: '/site-assets/hardware-device-20261004/hardware-hero.webp',
+  workflow: '/site-assets/home-workflow-20261005/cozy-cafe-pos-ordering-scene.webp'
+};
+
 export const SHOP_DEVICES = [
   {
     id: 'd100',
-    image: '/site-assets/hardware-device-20261228/pro-d100-single-screen-pos.webp',
+    image: PRODUCT.d100,
+    gallery: [SCENES.counter, PRODUCT.d100],
+    prices: { EUR: 1490, TRY: 54900 },
     names: { en: 'PayMyDine Pro D100', de: 'PayMyDine Pro D100', tr: 'PayMyDine Pro D100' },
     categories: { en: 'Single-Screen Desktop POS', de: 'Desktop-POS mit einem Display', tr: 'Tek Ekranlı Masaüstü POS' }
   },
   {
     id: 'd200',
-    image: '/site-assets/hardware-device-20261228/pro-d200-dual-screen-pos.webp',
+    image: PRODUCT.d200,
+    gallery: [SCENES.counter, PRODUCT.d200],
+    prices: { EUR: 1990, TRY: 72900 },
     names: { en: 'PayMyDine Pro D200', de: 'PayMyDine Pro D200', tr: 'PayMyDine Pro D200' },
     categories: { en: 'Dual-Screen Desktop POS', de: 'Desktop-POS mit zwei Displays', tr: 'Çift Ekranlı Masaüstü POS' }
   },
   {
     id: 'miniD200',
-    image: '/site-assets/hardware-device-20261004/dual-screen-cashier-pos-desktop.webp',
+    image: PRODUCT.miniD200,
+    gallery: [SCENES.ecosystem, PRODUCT.miniD200],
+    prices: { EUR: 1290, TRY: 47900 },
     names: { en: 'PayMyDine Mini D200', de: 'PayMyDine Mini D200', tr: 'PayMyDine Mini D200' },
     categories: { en: 'Mini Dual-Screen Desktop POS', de: 'Mini-Desktop-POS mit zwei Displays', tr: 'Mini Çift Ekranlı Masaüstü POS' }
   },
   {
     id: 'ht100',
-    image: '/site-assets/hardware-device-20261004/mobile-pos-terminal.webp',
+    image: PRODUCT.ht100,
+    gallery: [SCENES.counter, PRODUCT.ht100],
+    prices: { EUR: 690, TRY: 25900 },
     names: { en: 'PayMyDine Pro HT 100', de: 'PayMyDine Pro HT 100', tr: 'PayMyDine Pro HT 100' },
     categories: { en: 'Handheld POS', de: 'Handheld-POS', tr: 'El Terminali POS' }
   },
   {
     id: 'k100',
-    image: '/site-assets/hardware-device-20261004/kiosk.webp',
+    image: PRODUCT.k100,
+    gallery: [SCENES.hardware, PRODUCT.k100],
+    prices: { EUR: 2590, TRY: 95900 },
     names: { en: 'PayMyDine K100', de: 'PayMyDine K100', tr: 'PayMyDine K100' },
     categories: { en: 'Self-Service Kiosk', de: 'Selbstbedienungskiosk', tr: 'Self-Servis Kiosk' }
   },
   {
     id: 'kd100',
-    image: '/site-assets/hardware-device-20261004/kds.webp',
+    image: PRODUCT.kd100,
+    gallery: [SCENES.workflow, PRODUCT.kd100],
+    prices: { EUR: 890, TRY: 32900 },
     names: { en: 'PayMyDine KD 100', de: 'PayMyDine KD 100', tr: 'PayMyDine KD 100' },
     categories: { en: 'Kitchen Display System', de: 'Küchen-Displaysystem', tr: 'Mutfak Ekran Sistemi' }
   },
   {
     id: 'pt100',
-    image: '/site-assets/hardware-device-20261004/table-qr-pay-display.webp',
+    image: PRODUCT.pt100,
+    gallery: [SCENES.counter, PRODUCT.pt100],
+    prices: { EUR: 290, TRY: 10900 },
     names: { en: 'PayMyDine Mini PT 100', de: 'PayMyDine Mini PT 100', tr: 'PayMyDine Mini PT 100' },
     categories: { en: 'Mini Payment Terminal', de: 'Mini-Zahlungsterminal', tr: 'Mini Ödeme Terminali' }
   },
   {
     id: 'printer',
-    image: '/site-assets/hardware-device-20261004/printer.webp',
+    image: PRODUCT.printer,
+    gallery: [SCENES.ecosystem, PRODUCT.printer],
+    prices: { EUR: 295, TRY: 10900 },
     names: { en: 'Receipt Printer', de: 'Belegdrucker', tr: 'Fiş Yazıcısı' },
     categories: { en: 'Receipts', de: 'Belege', tr: 'Fişler' }
   },
   {
     id: 'drawer',
-    image: '/site-assets/hardware-device-20261004/cash-drawer.webp',
+    image: PRODUCT.drawer,
+    gallery: [SCENES.ecosystem, PRODUCT.drawer],
+    prices: { EUR: 95, TRY: 3500 },
     names: { en: 'Cash Drawer', de: 'Kassenschublade', tr: 'Nakit Çekmecesi' },
     categories: { en: 'Cash handling', de: 'Bargeld', tr: 'Nakit' }
   }
@@ -58,6 +95,7 @@ export const SHOP_DEVICES = [
 export const SHOP_ADDONS = [
   {
     id: 'training',
+    prices: { EUR: 290, TRY: 10900 },
     names: { en: 'Staff training', de: 'Mitarbeiterschulung', tr: 'Personel eğitimi' },
     desc: {
       en: 'Hands-on onboarding session for your service and kitchen teams.',
@@ -67,6 +105,7 @@ export const SHOP_ADDONS = [
   },
   {
     id: 'menu-setup',
+    prices: { EUR: 390, TRY: 14500 },
     names: { en: 'Menu setup & data import', de: 'Menü-Einrichtung & Datenimport', tr: 'Menü kurulumu ve veri aktarımı' },
     desc: {
       en: 'We prepare your menu, categories, products and modifiers for launch.',
@@ -76,6 +115,7 @@ export const SHOP_ADDONS = [
   },
   {
     id: 'warranty',
+    prices: { EUR: 190, TRY: 6900 },
     names: { en: 'Extended warranty', de: 'Erweiterte Garantie', tr: 'Uzatılmış garanti' },
     desc: {
       en: 'Extra peace of mind for your hardware beyond the standard warranty.',
@@ -85,7 +125,8 @@ export const SHOP_ADDONS = [
   },
   {
     id: 'priority',
-    names: { en: 'Priority support', de: 'Prioritäts-Support', tr: 'Öncelikli destek' },
+    prices: { EUR: 290, TRY: 10900 },
+    names: { en: 'Priority support (12 months)', de: 'Prioritäts-Support (12 Monate)', tr: 'Öncelikli destek (12 ay)' },
     desc: {
       en: 'Faster response times and a dedicated contact for your restaurant.',
       de: 'Schnellere Reaktionszeiten und ein fester Ansprechpartner für Ihr Restaurant.',
@@ -98,6 +139,7 @@ export const SHOP_OPTIONS = [
   {
     id: 'welcome',
     free: true,
+    prices: { EUR: 0, TRY: 0 },
     names: { en: 'Branded welcome screen', de: 'Gebrandeter Willkommensbildschirm', tr: 'Markalı karşılama ekranı' },
     desc: {
       en: 'Show your logo and restaurant name on screens when a device is idle.',
@@ -107,6 +149,7 @@ export const SHOP_OPTIONS = [
   },
   {
     id: 'branding',
+    prices: { EUR: 290, TRY: 10900 },
     names: { en: 'Custom branding wrap', de: 'Individuelles Branding', tr: 'Özel marka kaplaması' },
     desc: {
       en: 'Match your devices to your restaurant colours and logo.',
@@ -116,6 +159,7 @@ export const SHOP_OPTIONS = [
   },
   {
     id: 'cables',
+    prices: { EUR: 90, TRY: 3400 },
     names: { en: 'Extra cables & mounting kit', de: 'Zusätzliche Kabel & Montageset', tr: 'Ek kablo ve montaj seti' },
     desc: {
       en: 'Additional power cables, network cables and mounting hardware.',
@@ -134,16 +178,16 @@ export const SOFTWARE_PLANS = [
   {
     id: 'essential',
     names: { en: 'Essential plan', de: 'Essential-Paket', tr: 'Essential paketi' },
-    prices: { EUR: '€59', TRY: '₺990' }
+    prices: { EUR: 59, TRY: 990 }
   },
   {
     id: 'professional',
     names: { en: 'Professional plan', de: 'Professional-Paket', tr: 'Professional paketi' },
-    prices: { EUR: '€99', TRY: '₺1.990' }
+    prices: { EUR: 99, TRY: 1990 }
   },
   {
     id: 'ai-premium',
     names: { en: 'AI Premium plan', de: 'AI-Premium-Paket', tr: 'AI Premium paketi' },
-    prices: { EUR: '€149', TRY: '₺3.990' }
+    prices: { EUR: 149, TRY: 3990 }
   }
 ];
