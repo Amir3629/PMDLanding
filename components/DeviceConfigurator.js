@@ -25,8 +25,8 @@ const TEXT = {
     stepAddonsIntro: 'Add services and optional extras. You can change everything later.',
     softwarePlan: 'Software plan',
     stepOptions: 'Options',
-    stepOptionsTitle: 'Personalise your setup.',
-    stepOptionsIntro: 'Optional extras to match your restaurant and branding.',
+    stepOptionsTitle: 'Add more power to your setup.',
+    stepOptionsIntro: 'Optional PayMyDine modules. Add them to any plan — upgrade or cancel later.',
     stepPayment: 'Payment',
     stepPaymentTitle: 'How would you like to pay?',
     stepPaymentIntro: 'Choose the commercial model that suits your restaurant.',
@@ -53,7 +53,7 @@ const TEXT = {
     summarySoftware: 'Software plan',
     summaryEmpty: 'No devices selected yet.',
     summaryTotal: 'Estimated one-time total',
-    summarySoftwareTotal: 'Software subscription',
+    summarySoftwareTotal: 'Estimated monthly total',
     summaryPriceNote: 'Estimated prices. Final quote, taxes and delivery are confirmed by our team.',
     name: 'Full name',
     email: 'Work email',
@@ -98,8 +98,8 @@ const TEXT = {
     stepAddonsIntro: 'Ergänzen Sie Services und optionale Extras. Alles ist später anpassbar.',
     softwarePlan: 'Software-Paket',
     stepOptions: 'Optionen',
-    stepOptionsTitle: 'Personalisieren Sie Ihr Setup.',
-    stepOptionsIntro: 'Optionale Extras passend zu Restaurant und Branding.',
+    stepOptionsTitle: 'Mehr Leistung für Ihr Setup.',
+    stepOptionsIntro: 'Optionale PayMyDine-Module. Zu jedem Paket hinzufügbar — jederzeit anpassbar.',
     stepPayment: 'Zahlung',
     stepPaymentTitle: 'Wie möchten Sie bezahlen?',
     stepPaymentIntro: 'Wählen Sie das Geschäftsmodell, das zu Ihrem Restaurant passt.',
@@ -126,7 +126,7 @@ const TEXT = {
     summarySoftware: 'Software-Paket',
     summaryEmpty: 'Noch keine Geräte ausgewählt.',
     summaryTotal: 'Geschätzte Einmal-Summe',
-    summarySoftwareTotal: 'Software-Abo',
+    summarySoftwareTotal: 'Geschätzte Monatssumme',
     summaryPriceNote: 'Geschätzte Preise. Endgültiges Angebot, Steuern und Lieferung bestätigt unser Team.',
     name: 'Vollständiger Name',
     email: 'Geschäftliche E-Mail',
@@ -171,8 +171,8 @@ const TEXT = {
     stepAddonsIntro: 'Hizmetler ve isteğe bağlı ekstralar ekleyin. Daha sonra her şeyi değiştirebilirsiniz.',
     softwarePlan: 'Yazılım paketi',
     stepOptions: 'Seçenekler',
-    stepOptionsTitle: 'Kurulumunuzu kişiselleştirin.',
-    stepOptionsIntro: 'Restoranınıza ve markanıza uygun isteğe bağlı ekstralar.',
+    stepOptionsTitle: 'Kurulumunuza daha fazla güç katın.',
+    stepOptionsIntro: 'İsteğe bağlı PayMyDine modülleri. Her pakete eklenebilir — daha sonra yükseltin veya kaldırın.',
     stepPayment: 'Ödeme',
     stepPaymentTitle: 'Nasıl ödemek istersiniz?',
     stepPaymentIntro: 'Restoranınıza uygun ticari modeli seçin.',
@@ -199,7 +199,7 @@ const TEXT = {
     summarySoftware: 'Yazılım paketi',
     summaryEmpty: 'Henüz cihaz seçilmedi.',
     summaryTotal: 'Tahmini tek seferlik toplam',
-    summarySoftwareTotal: 'Yazılım aboneliği',
+    summarySoftwareTotal: 'Tahmini aylık toplam',
     summaryPriceNote: 'Tahmini fiyatlar. Nihai teklif, vergiler ve teslimat ekibimiz tarafından onaylanır.',
     name: 'Ad soyad',
     email: 'İş e-postası',
@@ -290,8 +290,9 @@ export default function DeviceConfigurator({ locale = 'en' }) {
   const isProductSlide = (galleryIndex % gallery.length) === gallery.length - 1;
   const subtotal =
     selectedDevices.reduce((sum, device) => sum + (qty[device.id] || 0) * (device.prices?.[currency] || 0), 0) +
-    selectedAddons.reduce((sum, addon) => sum + (addon.prices?.[currency] || 0), 0) +
-    selectedOptions.reduce((sum, option) => sum + (option.prices?.[currency] || 0), 0);
+    selectedAddons.reduce((sum, addon) => sum + (addon.prices?.[currency] || 0), 0);
+  const optionsMonthly = selectedOptions.reduce((sum, option) => sum + (option.prices?.[currency] || 0), 0);
+  const monthlyTotal = (softwarePrice || 0) + optionsMonthly;
 
   useEffect(() => {
     setGalleryIndex(0);
@@ -340,11 +341,12 @@ export default function DeviceConfigurator({ locale = 'en' }) {
       selectedAddons.forEach((addon) => lines.push(`- ${localName(addon, lk)} — ${formatMoney(addon.prices?.[currency] || 0, currency)}`));
     }
     if (selectedOptions.length) {
-      lines.push('Options:');
-      selectedOptions.forEach((option) => lines.push(`- ${localName(option, lk)} — ${formatMoney(option.prices?.[currency] || 0, currency)}`));
+      lines.push('Options (monthly):');
+      selectedOptions.forEach((option) => lines.push(`- ${localName(option, lk)} — ${formatMoney(option.prices?.[currency] || 0, currency)} ${t.perMonth}`));
     }
     lines.push(`Software plan: ${localName(softwarePlan, lk)}${softwarePriceLabel ? ` (${softwarePriceLabel})` : ''}`);
     lines.push(`Estimated one-time total: ${formatMoney(subtotal, currency)}`);
+    if (monthlyTotal > 0) lines.push(`Estimated monthly total: ${formatMoney(monthlyTotal, currency)} ${t.perMonth}`);
     lines.push(`Currency: ${currency}`);
     return lines.join('\n');
   }
@@ -597,7 +599,7 @@ export default function DeviceConfigurator({ locale = 'en' }) {
                       <div>
                         <strong>{localName(option, lk)}</strong>
                         <p>{localDesc(option, lk)}</p>
-                        <em>{option.free ? t.free : formatMoney(option.prices?.[currency], currency)}</em>
+                        <em>{formatMoney(option.prices?.[currency] || 0, currency)} {t.perMonth}</em>
                       </div>
                       <span className="cfgToggle" aria-hidden="true">
                         {on ? <Icon name="check" size={16} /> : '+'}
@@ -658,10 +660,10 @@ export default function DeviceConfigurator({ locale = 'en' }) {
                       <dd>{localName(softwarePlan, lk)} {softwarePriceLabel ? `· ${softwarePriceLabel}` : ''}</dd>
                       <dt><strong>{t.summaryTotal}</strong></dt>
                       <dd><strong>{formatMoney(subtotal, currency)}</strong></dd>
-                      {softwarePrice != null ? (
+                      {monthlyTotal > 0 ? (
                         <>
                           <dt>{t.summarySoftwareTotal}</dt>
-                          <dd>{formatMoney(softwarePrice, currency)} {t.perMonth}</dd>
+                          <dd>{formatMoney(monthlyTotal, currency)} {t.perMonth}</dd>
                         </>
                       ) : null}
                     </dl>

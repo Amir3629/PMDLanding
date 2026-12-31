@@ -147,34 +147,47 @@ export const SHOP_ADDONS = [
 
 export const SHOP_OPTIONS = [
   {
-    id: 'welcome',
-    free: true,
-    prices: { EUR: 0, TRY: 0 },
-    names: { en: 'Branded welcome screen', de: 'Gebrandeter Willkommensbildschirm', tr: 'Markalı karşılama ekranı' },
+    id: 'ai-voice',
+    monthly: true,
+    prices: { EUR: 49, TRY: 1990 },
+    names: { en: 'AI Voice Ordering', de: 'KI-Sprachbestellung', tr: 'Yapay Zeka Sesli Sipariş' },
     desc: {
-      en: 'Show your logo and restaurant name on screens when a device is idle.',
-      de: 'Zeigen Sie Logo und Restaurantnamen auf inaktiven Displays.',
-      tr: 'Cihaz boştayken ekranlarda logonuzu ve restoran adınızı gösterin.'
+      en: 'Let guests order and customise by voice in multiple languages — on kiosks, phones and POS.',
+      de: 'Gäste bestellen und individualisieren per Sprache in mehreren Sprachen — am Kiosk, Telefon und POS.',
+      tr: 'Misafirler kiosk, telefon ve POS üzerinden çok dilli sesli sipariş verip özelleştirebilir.'
     }
   },
   {
-    id: 'branding',
-    prices: { EUR: 290, TRY: 10900 },
-    names: { en: 'Custom branding wrap', de: 'Individuelles Branding', tr: 'Özel marka kaplaması' },
+    id: 'loyalty-crm',
+    monthly: true,
+    prices: { EUR: 29, TRY: 1190 },
+    names: { en: 'Loyalty & Guest CRM', de: 'Loyalty & Gäste-CRM', tr: 'Sadakat & Misafir CRM' },
     desc: {
-      en: 'Match your devices to your restaurant colours and logo.',
-      de: 'Passen Sie Geräte an Restaurantfarben und Logo an.',
-      tr: 'Cihazlarınızı restoran renklerinize ve logonuza uyarlayın.'
+      en: 'Guest profiles, loyalty points, personalised offers and campaigns that bring guests back.',
+      de: 'Gästeprofile, Bonuspunkte, personalisierte Angebote und Kampagnen für wiederkehrende Gäste.',
+      tr: 'Misafir profilleri, sadakat puanları, kişiye özel teklifler ve kampanyalarla misafirleri geri kazanın.'
     }
   },
   {
-    id: 'cables',
-    prices: { EUR: 90, TRY: 3400 },
-    names: { en: 'Extra cables & mounting kit', de: 'Zusätzliche Kabel & Montageset', tr: 'Ek kablo ve montaj seti' },
+    id: 'inventory',
+    monthly: true,
+    prices: { EUR: 39, TRY: 1590 },
+    names: { en: 'Inventory & Recipe Control', de: 'Lager & Rezeptkontrolle', tr: 'Stok & Reçete Kontrolü' },
     desc: {
-      en: 'Additional power cables, network cables and mounting hardware.',
-      de: 'Zusätzliche Strom- und Netzwerkkabel sowie Montagematerial.',
-      tr: 'Ek güç kabloları, ağ kabloları ve montaj ekipmanı.'
+      en: 'Real-time stock, automatic deduction, recipe costing, supplier orders and low-stock alerts.',
+      de: 'Echtzeitbestand, automatische Abbuchung, Rezeptkosten, Lieferantenbestellungen und Mindestbestandswarnungen.',
+      tr: 'Gerçek zamanlı stok, otomatik düşüm, reçete maliyeti, tedarikçi siparişleri ve düşük stok uyarıları.'
+    }
+  },
+  {
+    id: 'workforce',
+    monthly: true,
+    prices: { EUR: 19, TRY: 790 },
+    names: { en: 'Staff Planning & Time Tracking', de: 'Personaleinsatz & Zeiterfassung', tr: 'Personel Planlama & Mesai Takibi' },
+    desc: {
+      en: 'Shift planning, clock-in and clock-out, overtime tracking, absences and labour cost analysis.',
+      de: 'Schichtplanung, Ein- und Ausstempeln, Überstunden, Abwesenheiten und Personalkostenanalyse.',
+      tr: 'Vardiya planlama, giriş-çıkış, fazla mesai, izinler ve işgücü maliyeti analizi.'
     }
   }
 ];
