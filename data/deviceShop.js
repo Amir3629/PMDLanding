@@ -17,11 +17,28 @@ const SCENES = {
   workflow: '/site-assets/home-workflow-20261005/cozy-cafe-pos-ordering-scene.webp'
 };
 
+const NEW_SCENES = {
+  bakery: '/site-assets/hardware-scenes-20261231/bakery-counter-pos.webp',
+  cafePay: '/site-assets/hardware-scenes-20261231/cafe-counter-payment.webp',
+  posPay: '/site-assets/hardware-scenes-20261231/desktop-pos-payment.webp',
+  posPrinter: '/site-assets/hardware-scenes-20261231/desktop-pos-printer.webp',
+  posWelcome: '/site-assets/hardware-scenes-20261231/desktop-pos-welcome.webp',
+  cardTap: '/site-assets/hardware-scenes-20261231/handheld-card-tap.webp',
+  contactless: '/site-assets/hardware-scenes-20261231/handheld-contactless-tap.webp',
+  tableService: '/site-assets/hardware-scenes-20261231/handheld-table-service.webp',
+  terrace: '/site-assets/hardware-scenes-20261231/handheld-terrace.webp',
+  kioskOrder: '/site-assets/hardware-scenes-20261231/kiosk-ordering-payment.webp',
+  kioskOutdoor: '/site-assets/hardware-scenes-20261231/kiosk-outdoor.webp',
+  kioskTable: '/site-assets/hardware-scenes-20261231/kiosk-table-ordering.webp',
+  tableTerminal: '/site-assets/hardware-scenes-20261231/table-kiosk-with-terminal.webp',
+  menuOrder: '/site-assets/hardware-scenes-20261231/touchscreen-menu-ordering.webp'
+};
+
 export const SHOP_DEVICES = [
   {
     id: 'd100',
     image: PRODUCT.d100,
-    gallery: [SCENES.counter, PRODUCT.d100],
+    gallery: [NEW_SCENES.posWelcome, NEW_SCENES.posPrinter, NEW_SCENES.bakery, PRODUCT.d100],
     prices: { EUR: 1490, TRY: 54900 },
     names: { en: 'PayMyDine Pro D100', de: 'PayMyDine Pro D100', tr: 'PayMyDine Pro D100' },
     categories: { en: 'Single-Screen Desktop POS', de: 'Desktop-POS mit einem Display', tr: 'Tek Ekranlı Masaüstü POS' }
@@ -29,7 +46,7 @@ export const SHOP_DEVICES = [
   {
     id: 'd200',
     image: PRODUCT.d200,
-    gallery: [SCENES.counter, PRODUCT.d200],
+    gallery: [NEW_SCENES.posPay, NEW_SCENES.bakery, PRODUCT.d200],
     prices: { EUR: 1990, TRY: 72900 },
     names: { en: 'PayMyDine Pro D200', de: 'PayMyDine Pro D200', tr: 'PayMyDine Pro D200' },
     categories: { en: 'Dual-Screen Desktop POS', de: 'Desktop-POS mit zwei Displays', tr: 'Çift Ekranlı Masaüstü POS' }
@@ -37,7 +54,7 @@ export const SHOP_DEVICES = [
   {
     id: 'miniD200',
     image: PRODUCT.miniD200,
-    gallery: [SCENES.ecosystem, PRODUCT.miniD200],
+    gallery: [NEW_SCENES.posPrinter, NEW_SCENES.bakery, PRODUCT.miniD200],
     prices: { EUR: 1290, TRY: 47900 },
     names: { en: 'PayMyDine Mini D200', de: 'PayMyDine Mini D200', tr: 'PayMyDine Mini D200' },
     categories: { en: 'Mini Dual-Screen Desktop POS', de: 'Mini-Desktop-POS mit zwei Displays', tr: 'Mini Çift Ekranlı Masaüstü POS' }
@@ -45,7 +62,7 @@ export const SHOP_DEVICES = [
   {
     id: 'ht100',
     image: PRODUCT.ht100,
-    gallery: [SCENES.counter, PRODUCT.ht100],
+    gallery: [NEW_SCENES.terrace, NEW_SCENES.tableService, NEW_SCENES.contactless, PRODUCT.ht100],
     prices: { EUR: 690, TRY: 25900 },
     names: { en: 'PayMyDine Pro HT 100', de: 'PayMyDine Pro HT 100', tr: 'PayMyDine Pro HT 100' },
     categories: { en: 'Handheld POS', de: 'Handheld-POS', tr: 'El Terminali POS' }
@@ -53,7 +70,7 @@ export const SHOP_DEVICES = [
   {
     id: 'k100',
     image: PRODUCT.k100,
-    gallery: [SCENES.hardware, PRODUCT.k100],
+    gallery: [NEW_SCENES.kioskOrder, NEW_SCENES.kioskOutdoor, NEW_SCENES.kioskTable, PRODUCT.k100],
     prices: { EUR: 2590, TRY: 95900 },
     names: { en: 'PayMyDine K100', de: 'PayMyDine K100', tr: 'PayMyDine K100' },
     categories: { en: 'Self-Service Kiosk', de: 'Selbstbedienungskiosk', tr: 'Self-Servis Kiosk' }
@@ -69,7 +86,7 @@ export const SHOP_DEVICES = [
   {
     id: 'pt100',
     image: PRODUCT.pt100,
-    gallery: [SCENES.counter, PRODUCT.pt100],
+    gallery: [NEW_SCENES.menuOrder, NEW_SCENES.contactless, NEW_SCENES.cardTap, NEW_SCENES.tableTerminal, PRODUCT.pt100],
     prices: { EUR: 290, TRY: 10900 },
     names: { en: 'PayMyDine Mini PT 100', de: 'PayMyDine Mini PT 100', tr: 'PayMyDine Mini PT 100' },
     categories: { en: 'Mini Payment Terminal', de: 'Mini-Zahlungsterminal', tr: 'Mini Ödeme Terminali' }
@@ -77,7 +94,7 @@ export const SHOP_DEVICES = [
   {
     id: 'printer',
     image: PRODUCT.printer,
-    gallery: [SCENES.ecosystem, PRODUCT.printer],
+    gallery: [SCENES.ecosystem, NEW_SCENES.bakery, PRODUCT.printer],
     prices: { EUR: 295, TRY: 10900 },
     names: { en: 'Receipt Printer', de: 'Belegdrucker', tr: 'Fiş Yazıcısı' },
     categories: { en: 'Receipts', de: 'Belege', tr: 'Fişler' }
