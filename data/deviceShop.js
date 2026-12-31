@@ -10,13 +10,6 @@ const PRODUCT = {
   drawer: '/site-assets/hardware-device-20261004/cash-drawer.webp'
 };
 
-const SCENES = {
-  counter: '/site-assets/home-hero-modern-cafe-pos.webp',
-  ecosystem: '/site-assets/extra/pos-ecosystem.webp',
-  hardware: '/site-assets/hardware-device-20261004/hardware-hero.webp',
-  workflow: '/site-assets/home-workflow-20261005/cozy-cafe-pos-ordering-scene.webp'
-};
-
 const NEW_SCENES = {
   bakery: '/site-assets/hardware-scenes-20261231/bakery-counter-pos.webp',
   cafePay: '/site-assets/hardware-scenes-20261231/cafe-counter-payment.webp',
@@ -78,7 +71,7 @@ export const SHOP_DEVICES = [
   {
     id: 'kd100',
     image: PRODUCT.kd100,
-    gallery: [SCENES.workflow, PRODUCT.kd100],
+    gallery: [PRODUCT.kd100],
     prices: { EUR: 890, TRY: 32900 },
     names: { en: 'PayMyDine KD 100', de: 'PayMyDine KD 100', tr: 'PayMyDine KD 100' },
     categories: { en: 'Kitchen Display System', de: 'Küchen-Displaysystem', tr: 'Mutfak Ekran Sistemi' }
@@ -94,7 +87,7 @@ export const SHOP_DEVICES = [
   {
     id: 'printer',
     image: PRODUCT.printer,
-    gallery: [SCENES.ecosystem, NEW_SCENES.bakery, PRODUCT.printer],
+    gallery: [PRODUCT.printer],
     prices: { EUR: 295, TRY: 10900 },
     names: { en: 'Receipt Printer', de: 'Belegdrucker', tr: 'Fiş Yazıcısı' },
     categories: { en: 'Receipts', de: 'Belege', tr: 'Fişler' }
@@ -102,7 +95,7 @@ export const SHOP_DEVICES = [
   {
     id: 'drawer',
     image: PRODUCT.drawer,
-    gallery: [SCENES.ecosystem, PRODUCT.drawer],
+    gallery: [PRODUCT.drawer],
     prices: { EUR: 95, TRY: 3500 },
     names: { en: 'Cash Drawer', de: 'Kassenschublade', tr: 'Nakit Çekmecesi' },
     categories: { en: 'Cash handling', de: 'Bargeld', tr: 'Nakit' }
