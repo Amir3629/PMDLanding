@@ -315,6 +315,11 @@ export default function DeviceConfigurator({ locale = 'en' }) {
     if (delta > 0) setActive(id);
   }
 
+  function selectDevice(id) {
+    setActive(id);
+    setQty((current) => (current[id] ? current : { ...current, [id]: 1 }));
+  }
+
   function toggle(list, setter, id) {
     setter((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current, id]));
   }
@@ -472,30 +477,34 @@ export default function DeviceConfigurator({ locale = 'en' }) {
                     <article
                       key={device.id}
                       className={`cfgCard${count > 0 ? ' isSelected' : ''}${active === device.id ? ' isActive' : ''}`}
+                      role="button"
+                      tabIndex={0}
+                      aria-pressed={count > 0}
+                      aria-label={localName(device, lk)}
+                      onClick={() => selectDevice(device.id)}
+                      onKeyDown={(event) => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                          event.preventDefault();
+                          selectDevice(device.id);
+                        }
+                      }}
                     >
-                      <button
-                        type="button"
-                        className="cfgCardMain"
-                        onClick={() => setActive(device.id)}
-                        aria-label={localName(device, lk)}
-                      >
+                      <div className="cfgCardMain">
                         <span className="cfgCardImg">
                           <img src={device.image} alt="" loading="lazy" />
                         </span>
                         <span className="cfgCardCat">{localCategory(device, lk)}</span>
                         <strong>{localName(device, lk)}</strong>
                         <em>{formatMoney(device.prices?.[currency], currency)}</em>
-                      </button>
+                      </div>
                       <div className="cfgCardAction">
                         {count === 0 ? (
-                          <button type="button" className="cfgAddBtn" onClick={() => changeQty(device.id, 1)}>
-                            + {t.add}
-                          </button>
+                          <span className="cfgAddBtn">+ {t.add}</span>
                         ) : (
                           <div className="cfgQty" aria-label={t.qty}>
-                            <button type="button" onClick={() => changeQty(device.id, -1)} aria-label="−">−</button>
+                            <button type="button" onClick={(event) => { event.stopPropagation(); changeQty(device.id, -1); }} aria-label="−">−</button>
                             <b>{count}</b>
-                            <button type="button" onClick={() => changeQty(device.id, 1)} aria-label="+">+</button>
+                            <button type="button" onClick={(event) => { event.stopPropagation(); changeQty(device.id, 1); }} aria-label="+">+</button>
                           </div>
                         )}
                       </div>
@@ -533,15 +542,28 @@ export default function DeviceConfigurator({ locale = 'en' }) {
                 {SHOP_ADDONS.map((addon) => {
                   const on = addons.includes(addon.id);
                   return (
-                    <article key={addon.id} className={`cfgAddonCard${on ? ' isSelected' : ''}`}>
+                    <article
+                      key={addon.id}
+                      className={`cfgAddonCard${on ? ' isSelected' : ''}`}
+                      role="button"
+                      tabIndex={0}
+                      aria-pressed={on}
+                      onClick={() => toggle(addons, setAddons, addon.id)}
+                      onKeyDown={(event) => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                          event.preventDefault();
+                          toggle(addons, setAddons, addon.id);
+                        }
+                      }}
+                    >
                       <div>
                         <strong>{localName(addon, lk)}</strong>
                         <p>{localDesc(addon, lk)}</p>
                         <em>{formatMoney(addon.prices?.[currency], currency)}</em>
                       </div>
-                      <button type="button" className="cfgToggle" onClick={() => toggle(addons, setAddons, addon.id)} aria-pressed={on}>
+                      <span className="cfgToggle" aria-hidden="true">
                         {on ? <Icon name="check" size={16} /> : '+'}
-                      </button>
+                      </span>
                     </article>
                   );
                 })}
@@ -558,15 +580,28 @@ export default function DeviceConfigurator({ locale = 'en' }) {
                 {SHOP_OPTIONS.map((option) => {
                   const on = options.includes(option.id);
                   return (
-                    <article key={option.id} className={`cfgAddonCard${on ? ' isSelected' : ''}`}>
+                    <article
+                      key={option.id}
+                      className={`cfgAddonCard${on ? ' isSelected' : ''}`}
+                      role="button"
+                      tabIndex={0}
+                      aria-pressed={on}
+                      onClick={() => toggle(options, setOptions, option.id)}
+                      onKeyDown={(event) => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                          event.preventDefault();
+                          toggle(options, setOptions, option.id);
+                        }
+                      }}
+                    >
                       <div>
                         <strong>{localName(option, lk)}</strong>
                         <p>{localDesc(option, lk)}</p>
                         <em>{option.free ? t.free : formatMoney(option.prices?.[currency], currency)}</em>
                       </div>
-                      <button type="button" className="cfgToggle" onClick={() => toggle(options, setOptions, option.id)} aria-pressed={on}>
+                      <span className="cfgToggle" aria-hidden="true">
                         {on ? <Icon name="check" size={16} /> : '+'}
-                      </button>
+                      </span>
                     </article>
                   );
                 })}

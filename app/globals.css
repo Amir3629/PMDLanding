@@ -12138,3 +12138,50 @@ main.cfgPage {
   overflow: visible !important;
 }
 /* === PMD CONFIGURATOR STICKY ANCESTOR FIX V2.2 END === */
+
+/* === PMD CONFIGURATOR CARD CLICK + FAQ COLUMNS V3 START === */
+.cfgCard {
+  cursor: pointer;
+}
+.cfgCardMain {
+  cursor: pointer;
+}
+.cfgAddBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.cfgAddonCard {
+  cursor: pointer;
+  transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.cfgAddonCard:hover {
+  border-color: #a9cfbb;
+  box-shadow: 0 8px 20px rgba(5, 55, 41, .06);
+}
+.cfgAddonCard:focus-visible,
+.cfgCard:focus-visible {
+  outline: 3px solid rgba(12, 86, 61, .28);
+  outline-offset: 3px;
+}
+.cfgToggle {
+  cursor: pointer;
+  pointer-events: none;
+}
+.cfgFaqList {
+  display: block !important;
+  columns: 2;
+  column-gap: 8px;
+}
+.cfgFaqList details {
+  display: block;
+  break-inside: avoid;
+  margin: 0 0 8px;
+}
+@media (max-width: 760px) {
+  .cfgFaqList {
+    columns: 1;
+  }
+}
+/* === PMD CONFIGURATOR CARD CLICK + FAQ COLUMNS V3 END === */
