@@ -12185,3 +12185,65 @@ main.cfgPage {
   }
 }
 /* === PMD CONFIGURATOR CARD CLICK + FAQ COLUMNS V3 END === */
+
+/* === PMD CONFIGURATOR FULL-BLEED LEFT BACKGROUND IMAGE V4 START === */
+.cfgPreviewCard {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+.cfgPreviewStage {
+  aspect-ratio: auto;
+  height: calc(100vh - 170px);
+  min-height: 520px;
+  max-height: 720px;
+  border-radius: 0;
+  background: #0c1e19;
+}
+.cfgPreviewStage > img {
+  object-fit: cover;
+}
+.cfgPreviewStage > img.isProduct {
+  object-fit: contain;
+  padding: 26px;
+  background: #f7f8f5;
+}
+.cfgPreviewOverlay {
+  padding: 90px 24px 26px;
+}
+.cfgPreviewNav {
+  border: 0;
+  background: rgba(4, 20, 16, .58);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .18);
+}
+.cfgPreviewDots {
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: rgba(4, 20, 16, .35);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.cfgPreviewSelected {
+  margin-top: 14px;
+}
+@media (max-width: 1050px) {
+  .cfgPreviewStage {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+    max-height: 380px;
+  }
+}
+@media (max-width: 760px) {
+  .cfgPreviewStage {
+    aspect-ratio: 4 / 3.2;
+    min-height: 0;
+    max-height: none;
+  }
+  .cfgPreviewOverlay {
+    padding: 60px 18px 18px;
+  }
+}
+/* === PMD CONFIGURATOR FULL-BLEED LEFT BACKGROUND IMAGE V4 END === */
