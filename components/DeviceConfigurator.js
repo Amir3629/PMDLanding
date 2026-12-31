@@ -398,11 +398,11 @@ export default function DeviceConfigurator({ locale = 'en' }) {
 
           <aside className="cfgPreview" aria-label={t.previewTitle}>
             <div className="cfgPreviewSticky">
-              <span className="cfgPreviewLabel">{t.previewTitle}</span>
               <div className="cfgPreviewCard">
                 <div className="cfgPreviewStage">
                   <img
                     key={`${activeDevice.id}-${galleryIndex}`}
+                    className={gallery.length === 1 ? 'isProduct' : ''}
                     src={currentImage}
                     alt={localName(activeDevice, lk)}
                   />
@@ -411,33 +411,6 @@ export default function DeviceConfigurator({ locale = 'en' }) {
                     <h2>{localName(activeDevice, lk)}</h2>
                     <em>{formatMoney(activeDevice.prices?.[currency], currency)}</em>
                   </div>
-                  {gallery.length > 1 ? (
-                    <>
-                      <button
-                        type="button"
-                        className="cfgPreviewNav isPrev"
-                        aria-label="Previous image"
-                        onClick={() => setGalleryIndex((index) => (index - 1 + gallery.length) % gallery.length)}
-                      >‹</button>
-                      <button
-                        type="button"
-                        className="cfgPreviewNav isNext"
-                        aria-label="Next image"
-                        onClick={() => setGalleryIndex((index) => (index + 1) % gallery.length)}
-                      >›</button>
-                      <div className="cfgPreviewDots">
-                        {gallery.map((_, index) => (
-                          <button
-                            type="button"
-                            key={index}
-                            className={index === galleryIndex % gallery.length ? 'isActive' : ''}
-                            aria-label={`Image ${index + 1}`}
-                            onClick={() => setGalleryIndex(index)}
-                          />
-                        ))}
-                      </div>
-                    </>
-                  ) : null}
                 </div>
               </div>
               {selectedDevices.length > 0 ? (
