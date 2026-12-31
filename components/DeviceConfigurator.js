@@ -287,7 +287,6 @@ export default function DeviceConfigurator({ locale = 'en' }) {
   const softwarePriceLabel = softwarePrice != null ? `${formatMoney(softwarePrice, currency)} ${t.perMonth}` : '';
   const gallery = activeDevice.gallery && activeDevice.gallery.length ? activeDevice.gallery : [activeDevice.image];
   const currentImage = gallery[galleryIndex % gallery.length] || activeDevice.image;
-  const isProductSlide = (galleryIndex % gallery.length) === gallery.length - 1;
   const subtotal =
     selectedDevices.reduce((sum, device) => sum + (qty[device.id] || 0) * (device.prices?.[currency] || 0), 0) +
     selectedAddons.reduce((sum, addon) => sum + (addon.prices?.[currency] || 0), 0);
@@ -403,7 +402,6 @@ export default function DeviceConfigurator({ locale = 'en' }) {
                 <div className="cfgPreviewStage">
                   <img
                     key={`${activeDevice.id}-${galleryIndex}`}
-                    className={isProductSlide ? 'isProduct' : ''}
                     src={currentImage}
                     alt={localName(activeDevice, lk)}
                   />
@@ -453,7 +451,7 @@ export default function DeviceConfigurator({ locale = 'en' }) {
                         onClick={() => setActive(device.id)}
                         aria-label={localName(device, lk)}
                       >
-                        <img src={device.image} alt="" />
+                        <img src={(device.gallery && device.gallery[0]) || device.image} alt="" />
                         <b>{qty[device.id]}</b>
                       </button>
                     ))}
