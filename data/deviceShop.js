@@ -24,14 +24,22 @@ const NEW_SCENES = {
   kioskOutdoor: '/site-assets/hardware-scenes-20261231/kiosk-outdoor.webp',
   kioskTable: '/site-assets/hardware-scenes-20261231/kiosk-table-ordering.webp',
   tableTerminal: '/site-assets/hardware-scenes-20261231/table-kiosk-with-terminal.webp',
-  menuOrder: '/site-assets/hardware-scenes-20261231/touchscreen-menu-ordering.webp'
+  menuOrder: '/site-assets/hardware-scenes-20261231/touchscreen-menu-ordering.webp',
+  coreveinDualBar: '/site-assets/hardware-scenes-20261231/corevein-dual-back-bar.webp',
+  coreveinDualWelcome: '/site-assets/hardware-scenes-20261231/corevein-dual-welcome.webp',
+  coreveinSingleMenu: '/site-assets/hardware-scenes-20261231/corevein-single-menu-cafe.webp',
+  coreveinSingleCheckout: '/site-assets/hardware-scenes-20261231/corevein-single-checkout-close.webp',
+  coreveinFrontCard: '/site-assets/hardware-scenes-20261231/corevein-front-card-printer.webp',
+  coreveinReceipt: '/site-assets/hardware-scenes-20261231/corevein-receipt-closeup.webp',
+  coreveinDualMenu: '/site-assets/hardware-scenes-20261231/corevein-dual-menu-cafe.webp',
+  coreveinDualCroissant: '/site-assets/hardware-scenes-20261231/corevein-dual-croissant-bakery.webp',
 };
 
 export const SHOP_DEVICES = [
   {
     id: 'd100',
     image: PRODUCT.d100,
-    gallery: [NEW_SCENES.posWelcome, NEW_SCENES.posPrinter, NEW_SCENES.bakery],
+    gallery: [NEW_SCENES.coreveinSingleMenu, NEW_SCENES.coreveinSingleCheckout, NEW_SCENES.bakery],
     prices: { EUR: 1490, TRY: 54900 },
     names: { en: 'PayMyDine Pro D100', de: 'PayMyDine Pro D100', tr: 'PayMyDine Pro D100' },
     categories: { en: 'Single-Screen Desktop POS', de: 'Desktop-POS mit einem Display', tr: 'Tek Ekranlı Masaüstü POS' }
@@ -39,7 +47,7 @@ export const SHOP_DEVICES = [
   {
     id: 'd200',
     image: PRODUCT.d200,
-    gallery: [NEW_SCENES.posPay, NEW_SCENES.bakery, NEW_SCENES.posPrinter],
+    gallery: [NEW_SCENES.coreveinDualBar, NEW_SCENES.coreveinDualWelcome, NEW_SCENES.coreveinDualMenu, NEW_SCENES.coreveinDualCroissant],
     prices: { EUR: 1990, TRY: 72900 },
     names: { en: 'PayMyDine Pro D200', de: 'PayMyDine Pro D200', tr: 'PayMyDine Pro D200' },
     categories: { en: 'Dual-Screen Desktop POS', de: 'Desktop-POS mit zwei Displays', tr: 'Çift Ekranlı Masaüstü POS' }
@@ -47,7 +55,7 @@ export const SHOP_DEVICES = [
   {
     id: 'miniD200',
     image: PRODUCT.miniD200,
-    gallery: [NEW_SCENES.posPrinter, NEW_SCENES.bakery, NEW_SCENES.posPay],
+    gallery: [NEW_SCENES.coreveinFrontCard, NEW_SCENES.coreveinReceipt, NEW_SCENES.posPrinter, NEW_SCENES.bakery],
     prices: { EUR: 1290, TRY: 47900 },
     names: { en: 'PayMyDine Mini D200', de: 'PayMyDine Mini D200', tr: 'PayMyDine Mini D200' },
     categories: { en: 'Mini Dual-Screen Desktop POS', de: 'Mini-Desktop-POS mit zwei Displays', tr: 'Mini Çift Ekranlı Masaüstü POS' }
