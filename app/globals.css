@@ -12389,3 +12389,96 @@ main.cfgPage {
   }
 }
 /* === PMD CONFIGURATOR FULL-VIEWPORT OFFSET FIX V6.1 END === */
+
+/* === PMD CONFIGURATOR ONESIX-STYLE OPTIONS LIST V7 START === */
+.cfgOptionList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cfgOptionRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid #dfe8e0;
+  border-radius: 16px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.cfgOptionRow:hover {
+  border-color: #a9cfbb;
+  box-shadow: 0 8px 20px rgba(5, 55, 41, .06);
+}
+.cfgOptionRow.isSelected {
+  border-color: #0c563d;
+  background: #f3faf5;
+  box-shadow: 0 0 0 2px rgba(12, 86, 61, .12);
+}
+.cfgOptionRow:focus-visible {
+  outline: 3px solid rgba(12, 86, 61, .28);
+  outline-offset: 3px;
+}
+.cfgOptionIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #eaf5ee;
+  color: #0c563d;
+}
+.cfgOptionRow.isSelected .cfgOptionIcon {
+  background: #0c563d;
+  color: #d8f47b;
+}
+.cfgOptionText {
+  flex: 1;
+  min-width: 0;
+}
+.cfgOptionText strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #082f26;
+  font-size: 15px;
+}
+.cfgOptionText p {
+  margin: 0 0 5px;
+  color: #61726a;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.cfgOptionText em {
+  color: #267051;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 800;
+}
+.cfgOptionAction {
+  flex: none;
+  width: 104px;
+}
+.cfgOptionAdd {
+  min-height: 36px;
+}
+@media (max-width: 620px) {
+  .cfgOptionRow {
+    align-items: flex-start;
+    padding: 13px;
+    gap: 11px;
+  }
+  .cfgOptionIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+  .cfgOptionAction {
+    width: 92px;
+  }
+  .cfgOptionText p {
+    font-size: 12px;
+  }
+}
+/* === PMD CONFIGURATOR ONESIX-STYLE OPTIONS LIST V7 END === */

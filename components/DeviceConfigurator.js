@@ -256,8 +256,8 @@ export default function DeviceConfigurator({ locale = 'en' }) {
   const [active, setActive] = useState('k100');
   const [qty, setQty] = useState({});
   const [addons, setAddons] = useState([]);
-  const [options, setOptions] = useState([]);
-  const [software, setSoftware] = useState('none');
+  const [software, setSoftware] = useState('essential');
+  const [optionQty, setOptionQty] = useState({});
   const [galleryIndex, setGalleryIndex] = useState(0);
   const [status, setStatus] = useState('idle');
   const [reference, setReference] = useState('');
@@ -281,7 +281,7 @@ export default function DeviceConfigurator({ locale = 'en' }) {
   );
   const activeDevice = SHOP_DEVICES.find((d) => d.id === active) || SHOP_DEVICES[0];
   const selectedAddons = SHOP_ADDONS.filter((a) => addons.includes(a.id));
-  const selectedOptions = SHOP_OPTIONS.filter((o) => options.includes(o.id));
+  const selectedOptions = SHOP_OPTIONS.filter((o) => (optionQty[o.id] || 0) > 0);
   const softwarePlan = SOFTWARE_PLANS.find((p) => p.id === software) || SOFTWARE_PLANS[0];
   const softwarePrice = softwarePlan.prices[currency];
   const softwarePriceLabel = softwarePrice != null ? `${formatMoney(softwarePrice, currency)} ${t.perMonth}` : '';
@@ -290,7 +290,7 @@ export default function DeviceConfigurator({ locale = 'en' }) {
   const subtotal =
     selectedDevices.reduce((sum, device) => sum + (qty[device.id] || 0) * (device.prices?.[currency] || 0), 0) +
     selectedAddons.reduce((sum, addon) => sum + (addon.prices?.[currency] || 0), 0);
-  const optionsMonthly = selectedOptions.reduce((sum, option) => sum + (option.prices?.[currency] || 0), 0);
+  const optionsMonthly = selectedOptions.reduce((sum, option) => sum + (optionQty[option.id] || 0) * (option.prices?.[currency] || 0), 0);
   const monthlyTotal = (softwarePrice || 0) + optionsMonthly;
 
   useEffect(() => {
@@ -324,6 +324,15 @@ export default function DeviceConfigurator({ locale = 'en' }) {
     setter((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current, id]));
   }
 
+  function changeOptionQty(id, delta) {
+    setOptionQty((current) => {
+      const next = Math.max(0, Math.min(99, (current[id] || 0) + delta));
+      const updated = { ...current, [id]: next };
+      if (next === 0) delete updated[id];
+      return updated;
+    });
+  }
+
   function summaryText() {
     const lines = [];
     lines.push(`Configuration: PayMyDine hardware`);
@@ -341,7 +350,7 @@ export default function DeviceConfigurator({ locale = 'en' }) {
     }
     if (selectedOptions.length) {
       lines.push('Options (monthly):');
-      selectedOptions.forEach((option) => lines.push(`- ${localName(option, lk)} — ${formatMoney(option.prices?.[currency] || 0, currency)} ${t.perMonth}`));
+      selectedOptions.forEach((option) => lines.push(`- ${localName(option, lk)} x${optionQty[option.id]} — ${formatMoney((option.prices?.[currency] || 0) * optionQty[option.id], currency)} ${t.perMonth}`));
     }
     lines.push(`Software plan: ${localName(softwarePlan, lk)}${softwarePriceLabel ? ` (${softwarePriceLabel})` : ''}`);
     lines.push(`Estimated one-time total: ${formatMoney(subtotal, currency)}`);
@@ -580,32 +589,45 @@ export default function DeviceConfigurator({ locale = 'en' }) {
                 <h2>{t.stepOptionsTitle}</h2>
                 <p>{t.stepOptionsIntro}</p>
               </div>
-              <div className="cfgGrid cfgAddonGrid">
+              <div className="cfgOptionList">
                 {SHOP_OPTIONS.map((option) => {
-                  const on = options.includes(option.id);
+                  const count = optionQty[option.id] || 0;
                   return (
                     <article
                       key={option.id}
-                      className={`cfgAddonCard${on ? ' isSelected' : ''}`}
+                      className={`cfgOptionRow${count > 0 ? ' isSelected' : ''}`}
                       role="button"
                       tabIndex={0}
-                      aria-pressed={on}
-                      onClick={() => toggle(options, setOptions, option.id)}
+                      aria-pressed={count > 0}
+                      onClick={() => { if (count === 0) changeOptionQty(option.id, 1); }}
                       onKeyDown={(event) => {
                         if (event.key === 'Enter' || event.key === ' ') {
                           event.preventDefault();
-                          toggle(options, setOptions, option.id);
+                          if (count === 0) changeOptionQty(option.id, 1);
                         }
                       }}
                     >
-                      <div>
+                      <span className="cfgOptionIcon" aria-hidden="true">
+                        <Icon name={option.icon || 'operations'} size={22} />
+                      </span>
+                      <div className="cfgOptionText">
                         <strong>{localName(option, lk)}</strong>
                         <p>{localDesc(option, lk)}</p>
                         <em>{formatMoney(option.prices?.[currency] || 0, currency)} {t.perMonth}</em>
                       </div>
-                      <span className="cfgToggle" aria-hidden="true">
-                        {on ? <Icon name="check" size={16} /> : '+'}
-                      </span>
+                      <div className="cfgOptionAction" onClick={(event) => event.stopPropagation()}>
+                        {count === 0 ? (
+                          <button type="button" className="cfgAddBtn cfgOptionAdd" onClick={() => changeOptionQty(option.id, 1)}>
+                            + {t.add}
+                          </button>
+                        ) : (
+                          <div className="cfgQty" aria-label={t.qty}>
+                            <button type="button" onClick={() => changeOptionQty(option.id, -1)} aria-label="−">−</button>
+                            <b>{count}</b>
+                            <button type="button" onClick={() => changeOptionQty(option.id, 1)} aria-label="+">+</button>
+                          </div>
+                        )}
+                      </div>
                     </article>
                   );
                 })}
@@ -655,7 +677,7 @@ export default function DeviceConfigurator({ locale = 'en' }) {
                       {selectedOptions.length > 0 && (
                         <>
                           <dt>{t.summaryOptions}</dt>
-                          <dd>{selectedOptions.map((o) => localName(o, lk)).join(', ')}</dd>
+                          <dd>{selectedOptions.map((o) => `${localName(o, lk)} × ${optionQty[o.id] || 1}`).join(', ')}</dd>
                         </>
                       )}
                       <dt>{t.summarySoftware}</dt>

@@ -148,6 +148,7 @@ export const SHOP_ADDONS = [
 export const SHOP_OPTIONS = [
   {
     id: 'ai-voice',
+    icon: 'phone',
     monthly: true,
     prices: { EUR: 49, TRY: 1990 },
     names: { en: 'AI Voice Ordering', de: 'KI-Sprachbestellung', tr: 'Yapay Zeka Sesli Sipariş' },
@@ -159,6 +160,7 @@ export const SHOP_OPTIONS = [
   },
   {
     id: 'loyalty-crm',
+    icon: 'team',
     monthly: true,
     prices: { EUR: 29, TRY: 1190 },
     names: { en: 'Loyalty & Guest CRM', de: 'Loyalty & Gäste-CRM', tr: 'Sadakat & Misafir CRM' },
@@ -170,6 +172,7 @@ export const SHOP_OPTIONS = [
   },
   {
     id: 'inventory',
+    icon: 'kitchen',
     monthly: true,
     prices: { EUR: 39, TRY: 1590 },
     names: { en: 'Inventory & Recipe Control', de: 'Lager & Rezeptkontrolle', tr: 'Stok & Reçete Kontrolü' },
@@ -181,6 +184,7 @@ export const SHOP_OPTIONS = [
   },
   {
     id: 'workforce',
+    icon: 'calendar',
     monthly: true,
     prices: { EUR: 19, TRY: 790 },
     names: { en: 'Staff Planning & Time Tracking', de: 'Personaleinsatz & Zeiterfassung', tr: 'Personel Planlama & Mesai Takibi' },
@@ -193,11 +197,6 @@ export const SHOP_OPTIONS = [
 ];
 
 export const SOFTWARE_PLANS = [
-  {
-    id: 'none',
-    names: { en: 'No software plan', de: 'Kein Software-Paket', tr: 'Yazılım paketi yok' },
-    prices: { EUR: null, TRY: null }
-  },
   {
     id: 'essential',
     names: { en: 'Essential plan', de: 'Essential-Paket', tr: 'Essential paketi' },
