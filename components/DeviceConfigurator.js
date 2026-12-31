@@ -385,16 +385,8 @@ export default function DeviceConfigurator({ locale = 'en' }) {
 
   return (
     <main className="cfgPage">
-      <section className="cfgHero">
-        <div className="container">
-          <span className="eyebrow">{t.eyebrow}</span>
-          <h1>{t.title}</h1>
-          <p>{t.intro}</p>
-        </div>
-      </section>
+      <div className="cfgShell">
 
-      <section className="cfgSection">
-        <div className="container cfgLayout">
           <aside className="cfgPreview" aria-label={t.previewTitle}>
             <div className="cfgPreviewSticky">
               <span className="cfgPreviewLabel">{t.previewTitle}</span>
@@ -462,6 +454,18 @@ export default function DeviceConfigurator({ locale = 'en' }) {
               )}
             </div>
           </aside>
+
+        <div className="cfgMain">
+      <section className="cfgHero">
+        <div className="container">
+          <span className="eyebrow">{t.eyebrow}</span>
+          <h1>{t.title}</h1>
+          <p>{t.intro}</p>
+        </div>
+      </section>
+
+      <section className="cfgSection">
+        <div className="container cfgLayout">
 
           <div className="cfgSteps">
             <section className="cfgStep">
@@ -709,6 +713,8 @@ export default function DeviceConfigurator({ locale = 'en' }) {
           </div>
         </div>
       </section>
+        </div>
+      </div>
     </main>
   );
 }

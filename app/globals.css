@@ -12272,3 +12272,120 @@ main.cfgPage {
   border-radius: 10px;
 }
 /* === PMD CONFIGURATOR LEFT FULL-PHOTO BACKGROUND V5 END === */
+
+/* === PMD CONFIGURATOR FULL-VIEWPORT LEFT PANEL V6 START === */
+@media (min-width: 1051px) {
+  .cfgShell {
+    display: grid;
+    grid-template-columns: min(40vw, 640px) minmax(0, 1fr);
+    align-items: start;
+  }
+  .cfgPreview {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    z-index: 2;
+  }
+  .cfgPreviewSticky {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .cfgPreviewLabel {
+    position: absolute;
+    top: 26px;
+    left: 28px;
+    z-index: 4;
+    margin: 0;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(4, 20, 16, .45);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    color: #ffffff;
+  }
+  .cfgPreviewCard {
+    flex: 1;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .cfgPreviewStage {
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+  .cfgPreviewSelected {
+    display: none;
+  }
+  .cfgMain {
+    min-width: 0;
+  }
+  .cfgHero {
+    padding: 128px 44px 34px 48px;
+  }
+  .cfgHero .container {
+    width: auto;
+    max-width: none;
+    margin: 0;
+  }
+  .cfgSection {
+    padding: 0 44px 16px 48px;
+  }
+  .cfgSection .container.cfgLayout {
+    display: block;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  .cfgSteps {
+    max-width: 900px;
+  }
+  .cfgFaqSection {
+    padding: 6px 44px 34px 48px;
+  }
+  .cfgFaqSection .container {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+}
+@media (max-width: 1050px) {
+  .cfgPreview {
+    position: static;
+    height: auto;
+    width: 100%;
+  }
+  .cfgPreviewLabel {
+    position: static;
+  }
+  .cfgPreviewStage {
+    height: auto;
+  }
+  .cfgPreviewSelected {
+    display: block;
+  }
+}
+/* === PMD CONFIGURATOR FULL-VIEWPORT LEFT PANEL V6 END === */
+
+/* === PMD CONFIGURATOR FULL-VIEWPORT OFFSET FIX V6.1 START === */
+@media (min-width: 1051px) {
+  .cfgShell {
+    margin-top: -72px;
+  }
+  .cfgPreviewLabel {
+    top: 112px;
+  }
+  .cfgPreviewDots {
+    top: 112px;
+  }
+}
+/* === PMD CONFIGURATOR FULL-VIEWPORT OFFSET FIX V6.1 END === */
