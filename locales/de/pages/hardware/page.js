@@ -20,6 +20,8 @@ const copy = {
   productsTitle: 'Für jede Aufgabe das passende Gerät.',
   productsIntro: 'Mit den nötigen Geräten starten. Später einfach erweitern.',
   productCta: 'Dieses Gerät anfragen',
+  configureCta: 'Setup konfigurieren',
+  configureDeviceCta: 'Dieses Gerät konfigurieren',
   products: [
     {
       type: "cashier", shortLabel: "KASSE", category: "Desktop-POS mit einem Display", name: "PayMyDine Pro D100", image: "/site-assets/hardware-device-20261228/pro-d100-single-screen-pos.webp",

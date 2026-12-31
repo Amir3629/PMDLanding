@@ -20,6 +20,8 @@ const copy = {
   productsTitle: 'The right device for every task.',
   productsIntro: 'Start with the devices you need. Add more when you grow.',
   productCta: 'Ask about this device',
+  configureCta: 'Configure your setup',
+  configureDeviceCta: 'Configure this device',
   products: [
     {
       type: "cashier", shortLabel: "POS", category: "Single-Screen Desktop POS", name: "PayMyDine Pro D100", image: "/site-assets/hardware-device-20261228/pro-d100-single-screen-pos.webp",

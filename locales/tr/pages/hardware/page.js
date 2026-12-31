@@ -19,6 +19,8 @@ const copy = {
   productsTitle: 'Masadan mutfağa, her cihazın net bir görevi var.',
   productsIntro: 'Bugün ihtiyacınız olan donanımı seçin; restoranınız ve servis modeliniz büyüdükçe kurulumu genişletin.',
   productCta: 'Bu cihazı sor',
+  configureCta: 'Kurulumunuzu yapılandırın',
+  configureDeviceCta: 'Bu cihazı yapılandırın',
   products: [
     {
       type: "cashier", shortLabel: "POS", category: "Tek Ekranlı Masaüstü POS", name: "PayMyDine Pro D100", image: "/site-assets/hardware-device-20261228/pro-d100-single-screen-pos.webp",

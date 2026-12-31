@@ -20,6 +20,7 @@ import * as TR_PAGE_14 from '@/locales/tr/pages/solutions/[slug]/page';
 import * as TR_PAGE_15 from '@/locales/tr/pages/solutions/page';
 import * as TR_PAGE_16 from '@/locales/tr/pages/support/page';
 import * as TR_PAGE_17 from '@/locales/tr/pages/hardware/page';
+import * as TR_PAGE_18 from '@/locales/tr/pages/hardware/configure/page';
 import * as AR_PAGE_0 from '@/locales/ar/pages/ai/page';
 import * as AR_PAGE_1 from '@/locales/ar/pages/company/page';
 import * as AR_PAGE_2 from '@/locales/ar/pages/contact/page';
@@ -38,6 +39,7 @@ import * as AR_PAGE_14 from '@/locales/ar/pages/solutions/[slug]/page';
 import * as AR_PAGE_15 from '@/locales/ar/pages/solutions/page';
 import * as AR_PAGE_16 from '@/locales/ar/pages/support/page';
 import * as AR_PAGE_17 from '@/locales/ar/pages/hardware/page';
+import * as AR_PAGE_18 from '@/locales/ar/pages/hardware/configure/page';
 import * as DE_PAGE_0 from '@/locales/de/pages/ai/page';
 import * as DE_PAGE_1 from '@/locales/de/pages/company/page';
 import * as DE_PAGE_2 from '@/locales/de/pages/contact/page';
@@ -56,6 +58,7 @@ import * as DE_PAGE_14 from '@/locales/de/pages/solutions/[slug]/page';
 import * as DE_PAGE_15 from '@/locales/de/pages/solutions/page';
 import * as DE_PAGE_16 from '@/locales/de/pages/support/page';
 import * as DE_PAGE_17 from '@/locales/de/pages/hardware/page';
+import * as DE_PAGE_18 from '@/locales/de/pages/hardware/configure/page';
 
 const LOCALES = ['tr', 'ar', 'de'];
 
@@ -77,6 +80,7 @@ const STATIC = {
     "solutions": TR_PAGE_15,
     "support": TR_PAGE_16,
     "hardware": TR_PAGE_17,
+    "hardware/configure": TR_PAGE_18,
   },
   ar: {
     "ai": AR_PAGE_0,
@@ -95,6 +99,7 @@ const STATIC = {
     "solutions": AR_PAGE_15,
     "support": AR_PAGE_16,
     "hardware": AR_PAGE_17,
+    "hardware/configure": AR_PAGE_18,
   },
   de: {
     "ai": DE_PAGE_0,
@@ -113,6 +118,7 @@ const STATIC = {
     "solutions": DE_PAGE_15,
     "support": DE_PAGE_16,
     "hardware": DE_PAGE_17,
+    "hardware/configure": DE_PAGE_18,
   },
 };
 

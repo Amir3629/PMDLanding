@@ -52,12 +52,15 @@ async function sendLeadEmail(record) {
   });
 
   const isPlan = record.type === 'plan';
+  const isConfig = record.type === 'config';
   const subject = isPlan
     ? `PayMyDine website: Plan request – ${record.plan || 'Plan'} (${record.id})`
-    : `PayMyDine website: Demo request – ${record.name} (${record.id})`;
+    : isConfig
+      ? `PayMyDine website: Hardware configuration – ${record.company || record.name} (${record.id})`
+      : `PayMyDine website: Demo request – ${record.name} (${record.id})`;
 
   const rows = [
-    ['Type', isPlan ? 'Plan activation request' : 'Demo request'],
+    ['Type', isPlan ? 'Plan activation request' : isConfig ? 'Hardware configuration request' : 'Demo request'],
     ['Reference', record.id],
     ['Plan', record.plan],
     ['Price', record.price],

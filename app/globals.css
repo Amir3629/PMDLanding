@@ -11224,3 +11224,718 @@ body:has(.pmdCompareBlock) {
   margin-bottom: 18px;
 }
 /* === PMD LEAD MODAL FIX V1.1 END === */
+
+/* === PMD HARDWARE CONFIGURATOR V1 START === */
+.cfgPage {
+  background: #ffffff;
+  color: #102f27;
+}
+.cfgPage .container {
+  width: min(calc(100% - 48px), 1360px);
+  max-width: none;
+}
+.cfgHero {
+  padding: 64px 0 38px;
+  background: radial-gradient(circle at 88% 18%, rgba(216, 244, 123, .28), transparent 26%), linear-gradient(180deg, #f7faf6, #ffffff);
+  border-bottom: 1px solid #e1eae2;
+}
+.cfgHero h1 {
+  max-width: 920px;
+  margin: 14px 0 16px;
+  color: #082f26;
+  font-size: clamp(38px, 4.6vw, 62px);
+  line-height: 1.02;
+  letter-spacing: -.045em;
+  font-weight: 750;
+}
+.cfgHero p {
+  max-width: 720px;
+  margin: 0;
+  color: #5c6e65;
+  font-size: 17px;
+  line-height: 1.65;
+}
+.cfgSection {
+  padding: 42px 0 30px;
+}
+.cfgLayout {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: 40px;
+  align-items: start;
+}
+.cfgPreviewSticky {
+  position: sticky;
+  top: 108px;
+}
+.cfgPreviewLabel {
+  display: block;
+  margin-bottom: 12px;
+  color: #267051;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.cfgPreviewCard {
+  overflow: hidden;
+  border: 1px solid #dbe5dc;
+  border-radius: 28px;
+  background: linear-gradient(155deg, #f7faf6, #eef4ed);
+  box-shadow: 0 16px 36px rgba(5, 55, 41, .07);
+}
+.cfgPreviewImage {
+  display: grid;
+  place-items: center;
+  min-height: 330px;
+  max-height: 430px;
+  padding: 18px;
+  background: #ffffff;
+}
+.cfgPreviewImage img {
+  width: 100%;
+  height: 100%;
+  max-height: 390px;
+  object-fit: contain;
+}
+.cfgPreviewMeta {
+  padding: 20px 22px 22px;
+  border-top: 1px solid #e3ebe4;
+}
+.cfgPreviewMeta span {
+  display: block;
+  margin-bottom: 6px;
+  color: #267051;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.cfgPreviewMeta h2 {
+  margin: 0 0 8px;
+  color: #082f26;
+  font-size: clamp(24px, 2.2vw, 32px);
+  line-height: 1.05;
+  letter-spacing: -.035em;
+  font-weight: 750;
+}
+.cfgPreviewMeta em {
+  font-style: normal;
+  color: #6a7a72;
+  font-size: 12px;
+  font-weight: 700;
+}
+.cfgPreviewSelected {
+  margin-top: 16px;
+}
+.cfgPreviewSelected > span {
+  display: block;
+  margin-bottom: 9px;
+  color: #267051;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.cfgPreviewThumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.cfgPreviewThumbs button {
+  position: relative;
+  width: 62px;
+  height: 56px;
+  padding: 5px;
+  border: 1px solid #d7e3da;
+  border-radius: 12px;
+  background: #ffffff;
+  cursor: pointer;
+}
+.cfgPreviewThumbs button.isActive {
+  border-color: #0c563d;
+  box-shadow: 0 0 0 2px rgba(12, 86, 61, .14);
+}
+.cfgPreviewThumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.cfgPreviewThumbs b {
+  position: absolute;
+  top: -6px;
+  inset-inline-end: -6px;
+  display: grid;
+  place-items: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #0c563d;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 900;
+}
+.cfgPreviewHint {
+  margin: 14px 0 0;
+  color: #6a7a72;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.cfgSteps {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+.cfgStep {
+  padding: 26px;
+  border: 1px solid #dfe8e0;
+  border-radius: 26px;
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(5, 55, 41, .035);
+}
+.cfgStepHead {
+  margin-bottom: 20px;
+}
+.cfgStepHead > span {
+  display: block;
+  margin-bottom: 8px;
+  color: #267051;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.cfgStepHead h2 {
+  margin: 0 0 8px;
+  color: #082f26;
+  font-size: clamp(22px, 2.1vw, 30px);
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  font-weight: 750;
+}
+.cfgStepHead p {
+  margin: 0;
+  color: #5c6e65;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.cfgGrid {
+  display: grid;
+  gap: 12px;
+}
+.cfgDeviceGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cfgCard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #dfe8e0;
+  border-radius: 18px;
+  background: #ffffff;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.cfgCard:hover {
+  border-color: #a9cfbb;
+  box-shadow: 0 10px 24px rgba(5, 55, 41, .07);
+}
+.cfgCard.isSelected {
+  border-color: #0c563d;
+  box-shadow: 0 0 0 2px rgba(12, 86, 61, .13);
+}
+.cfgCard.isActive {
+  border-color: #3b9a72;
+}
+.cfgCardMain {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  width: 100%;
+  padding: 10px;
+  border: 0;
+  background: #ffffff;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.cfgCardImg {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1 / .82;
+  margin-bottom: 6px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f6f8f5;
+}
+.cfgCardImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.cfgCardCat {
+  color: #267051;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .09em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+.cfgCardMain strong {
+  color: #082f26;
+  font-size: 13.5px;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+.cfgCardMain em {
+  margin-top: auto;
+  padding-top: 4px;
+  color: #6c7c73;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+}
+.cfgCardAction {
+  padding: 0 10px 10px;
+}
+.cfgAddBtn {
+  width: 100%;
+  min-height: 34px;
+  border: 1px solid #cbe0d2;
+  border-radius: 10px;
+  background: #f2f9f4;
+  color: #0a5a40;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.cfgAddBtn:hover {
+  background: #e5f5ec;
+}
+.cfgQty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  border: 1px solid #cbe0d2;
+  border-radius: 10px;
+  background: #f2f9f4;
+}
+.cfgQty button {
+  width: 36px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+  color: #0a5a40;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cfgQty b {
+  color: #083f2e;
+  font-size: 13px;
+  font-weight: 800;
+}
+.cfgSubBlock {
+  margin-bottom: 18px;
+}
+.cfgSubLabel {
+  display: block;
+  margin-bottom: 10px;
+  color: #267051;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.cfgPlanPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cfgPlanPills button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 14px;
+  border: 1px solid #d5e3d9;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #0b2e25;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.cfgPlanPills button strong {
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.cfgPlanPills button span {
+  color: #64756d;
+  font-size: 11px;
+  font-weight: 700;
+}
+.cfgPlanPills button.isSelected {
+  border-color: #0c563d;
+  background: #eef8f2;
+  box-shadow: 0 0 0 2px rgba(12, 86, 61, .12);
+}
+.cfgAddonGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cfgAddonCard {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 16px;
+  border: 1px solid #dfe8e0;
+  border-radius: 16px;
+  background: #ffffff;
+}
+.cfgAddonCard.isSelected {
+  border-color: #0c563d;
+  background: #f3faf5;
+}
+.cfgAddonCard strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #082f26;
+  font-size: 14px;
+}
+.cfgAddonCard p {
+  margin: 0 0 6px;
+  color: #61726a;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.cfgAddonCard em {
+  color: #267051;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+}
+.cfgToggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #cbe0d2;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0c563d;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cfgAddonCard.isSelected .cfgToggle {
+  border-color: #0c563d;
+  background: #0c563d;
+  color: #ffffff;
+}
+.cfgChoiceGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.cfgChoice {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 16px;
+  border: 1px solid #dfe8e0;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #082f26;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.cfgChoice strong {
+  font-size: 14.5px;
+}
+.cfgChoice span {
+  color: #61726a;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.cfgChoice em {
+  margin-top: 4px;
+  color: #267051;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+}
+.cfgChoice.isSelected {
+  border-color: #0c563d;
+  background: #f3faf5;
+  box-shadow: 0 0 0 2px rgba(12, 86, 61, .12);
+}
+.cfgRequestStep {
+  background: #f7faf6;
+}
+.cfgForm label {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+  color: #31453c;
+  font-size: 12.5px;
+  font-weight: 750;
+}
+.cfgFieldGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.cfgForm input,
+.cfgForm textarea {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #d4e2da;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #13231c;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  outline: none;
+}
+.cfgForm input:focus,
+.cfgForm textarea:focus {
+  border-color: #5cc095;
+  box-shadow: 0 0 0 3px rgba(11, 166, 106, .1);
+}
+.cfgSummary {
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  border: 1px solid #cfe4d6;
+  border-radius: 16px;
+  background: #ffffff;
+}
+.cfgSummary > p {
+  margin: 0 0 8px;
+  color: #61726a;
+  font-size: 13px;
+}
+.cfgSummary ul {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+.cfgSummary li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #edf2ee;
+  color: #183e33;
+  font-size: 13px;
+}
+.cfgSummary li b {
+  color: #0c563d;
+}
+.cfgSummary li em {
+  color: #7a8a81;
+  font-style: normal;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.cfgSummary dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 5px 14px;
+  margin: 10px 0 0;
+  font-size: 12.5px;
+}
+.cfgSummary dt {
+  color: #64756d;
+  font-weight: 700;
+}
+.cfgSummary dd {
+  margin: 0;
+  color: #183e33;
+  font-weight: 650;
+}
+.cfgPriceNote {
+  margin: 10px 0 0;
+  color: #6a7a72;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+.cfgSubmitBtn {
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+}
+.cfgSubmitBtn[disabled] {
+  opacity: .65;
+  cursor: wait;
+}
+.cfgError {
+  margin: 4px 0 12px;
+  padding: 12px 14px;
+  border: 1px solid #f1c9c9;
+  border-radius: 10px;
+  background: #fdf0f0;
+  color: #982b2b;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.cfgSuccess {
+  padding: 8px 0 4px;
+  text-align: center;
+}
+.cfgSuccessIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: #e2f5ea;
+  color: #12794f;
+}
+.cfgSuccess h3 {
+  margin: 0 0 8px;
+  color: #082f26;
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -.03em;
+}
+.cfgSuccess p {
+  max-width: 480px;
+  margin: 0 auto 16px;
+  color: #5c6e65;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.cfgRef {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 18px;
+  padding: 9px 15px;
+  border: 1px solid #cfe4d6;
+  border-radius: 999px;
+  background: #f1f8f3;
+  color: #5c6e65;
+  font-size: 12px;
+}
+.cfgRef strong {
+  color: #083f2e;
+  font-size: 13px;
+  letter-spacing: .02em;
+}
+.cfgDoneBtn {
+  display: flex;
+  width: 100%;
+  cursor: pointer;
+}
+.cfgFaqSection {
+  padding: 20px 0 84px;
+  background: #ffffff;
+}
+.cfgFaqSection h2 {
+  margin: 0 0 20px;
+  color: #082f26;
+  font-size: clamp(26px, 2.6vw, 38px);
+  letter-spacing: -.035em;
+}
+.cfgFaqList {
+  display: grid;
+  gap: 10px;
+  max-width: 900px;
+}
+.cfgFaqList details {
+  padding: 0 18px;
+  border: 1px solid #dfe8e0;
+  border-radius: 14px;
+  background: #f9fbf8;
+}
+.cfgFaqList summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 0;
+  color: #0b2e25;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  list-style: none;
+}
+.cfgFaqList summary::-webkit-details-marker {
+  display: none;
+}
+.cfgFaqList summary::after {
+  content: '+';
+  color: #0c563d;
+  font-size: 20px;
+  font-weight: 500;
+}
+.cfgFaqList details[open] summary::after {
+  content: '−';
+}
+.cfgFaqList details p {
+  margin: 0 0 15px;
+  color: #5c6e65;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+@media (max-width: 1050px) {
+  .cfgLayout {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .cfgPreviewSticky {
+    position: static;
+  }
+  .cfgPreviewImage {
+    min-height: 240px;
+    max-height: 340px;
+  }
+  .cfgPreviewImage img {
+    max-height: 300px;
+  }
+}
+@media (max-width: 760px) {
+  .cfgPage .container {
+    width: min(calc(100% - 28px), 1360px);
+  }
+  .cfgHero {
+    padding: 48px 0 30px;
+  }
+  .cfgHero p {
+    font-size: 15px;
+  }
+  .cfgStep {
+    padding: 18px;
+    border-radius: 20px;
+  }
+  .cfgDeviceGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cfgAddonGrid,
+  .cfgChoiceGrid,
+  .cfgFieldGrid {
+    grid-template-columns: 1fr;
+  }
+  .cfgSummary li {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+/* === PMD HARDWARE CONFIGURATOR V1 END === */

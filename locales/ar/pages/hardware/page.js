@@ -19,6 +19,8 @@ const copy = {
   productsTitle: 'من الطاولة إلى المطبخ، لكل جهاز وظيفة واضحة.',
   productsIntro: 'اختر الأجهزة التي يحتاجها مطعمك اليوم ووسع الإعداد مع نمو نموذج الخدمة.',
   productCta: 'اسأل عن هذا الجهاز',
+  configureCta: 'إعداد الأجهزة',
+  configureDeviceCta: 'إعداد هذا الجهاز',
   products: [
     {
       type: "cashier", shortLabel: "POS", category: "نقطة بيع مكتبية بشاشة واحدة", name: "PayMyDine Pro D100", image: "/site-assets/hardware-device-20261228/pro-d100-single-screen-pos.webp",

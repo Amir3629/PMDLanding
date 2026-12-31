@@ -4,6 +4,18 @@ import { SITE_URL } from '@/lib/seo';
 
 const PRODUCT_TONES = ['green', 'blue', 'orange', 'purple', 'forest', 'gold', 'mint', 'slate'];
 
+const DEVICE_QUERY_BY_TYPE = {
+  cashier: 'd100',
+  payment: 'd200',
+  mini: 'miniD200',
+  mobile: 'ht100',
+  kiosk: 'k100',
+  kds: 'kd100',
+  'payment-terminal': 'pt100',
+  printer: 'printer',
+  drawer: 'drawer'
+};
+
 const PRODUCT_IMAGES = {
   table: '/site-assets/hardware-device-20261004/table-qr-pay-display.webp',
   cashier: '/site-assets/hardware-device-20261228/pro-d100-single-screen-pos.webp',
@@ -35,6 +47,7 @@ function DeviceMock({ type, label, compact = false }) {
 export default function HardwareShowcase({ copy }) {
   const prefix = copy.contactHref.replace('/contact', '');
   const hardwareUrl = `${SITE_URL}${prefix}/hardware`;
+  const configureHref = `${prefix}/hardware/configure`;
   const hardwareSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -73,7 +86,7 @@ export default function HardwareShowcase({ copy }) {
               <h1>{copy.hero.title}</h1>
               <p>{copy.hero.intro}</p>
               <div className={styles.heroActions}>
-                <a className={styles.primaryButton} href={copy.contactHref}>{copy.hero.primaryCta}</a>
+                <a className={styles.primaryButton} href={configureHref}>{copy.configureCta || 'Configure your setup'}</a>
                 <a className={styles.secondaryButton} href="#hardware-products">{copy.hero.secondaryCta}</a>
               </div>
               <div className={styles.heroMeta}>
@@ -126,7 +139,7 @@ export default function HardwareShowcase({ copy }) {
                   <ul>
                     {product.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
                   </ul>
-                  <a href={copy.contactHref}>{copy.productCta}<span aria-hidden="true">→</span></a>
+                  <a href={`${configureHref}?device=${DEVICE_QUERY_BY_TYPE[product.type] || ''}`}>{copy.configureDeviceCta || copy.productCta}<span aria-hidden="true">→</span></a>
                 </div>
               </article>
             ))}
