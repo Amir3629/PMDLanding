@@ -259,6 +259,7 @@ export default function DeviceConfigurator({ locale = 'en' }) {
   const [software, setSoftware] = useState('essential');
   const [optionQty, setOptionQty] = useState({});
   const [galleryIndex, setGalleryIndex] = useState(0);
+  const [showMobileThumb, setShowMobileThumb] = useState(false);
   const [status, setStatus] = useState('idle');
   const [reference, setReference] = useState('');
 
@@ -304,6 +305,20 @@ export default function DeviceConfigurator({ locale = 'en' }) {
     }, 4500);
     return () => window.clearInterval(timer);
   }, [active, gallery.length]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowMobileThumb(window.scrollY > 260);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  function scrollToPreview() {
+    const el = document.querySelector('.cfgPreview');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   function changeQty(id, delta) {
     setQty((current) => {
@@ -710,6 +725,18 @@ export default function DeviceConfigurator({ locale = 'en' }) {
       </section>
         </div>
       </div>
+
+      {showMobileThumb ? (
+        <button
+          type="button"
+          className="cfgMobileThumb"
+          onClick={scrollToPreview}
+          aria-label={localName(activeDevice, lk)}
+        >
+          <img src={currentImage} alt="" />
+          <span className="cfgMobileThumbIcon" aria-hidden="true">↗</span>
+        </button>
+      ) : null}
     </main>
   );
 }
