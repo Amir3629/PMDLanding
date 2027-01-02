@@ -72,16 +72,16 @@ export function StatusGallery() {
 export function LifestyleMarquee() {
 
   const images = [
-    '/site-assets/exhibition-2027/01-point-of-sale.webp',
-    '/site-assets/exhibition-2027/02-kitchen-display.webp',
-    '/site-assets/exhibition-2027/03-reservations.webp',
-    '/site-assets/exhibition-2027/04-digital-menu.webp',
-    '/site-assets/exhibition-2027/05-payments.webp',
-    '/site-assets/exhibition-2027/06-inventory.webp',
-    '/site-assets/exhibition-2027/07-sales-reports.webp',
-    '/site-assets/exhibition-2027/08-qr-ordering.webp',
-    '/site-assets/exhibition-2027/09-shift-planning.webp',
-    '/site-assets/exhibition-2027/10-multi-location.webp',
+    '/site-assets/exhibition-2027-v2/01-point-of-sale.webp',
+    '/site-assets/exhibition-2027-v2/02-kitchen-display.webp',
+    '/site-assets/exhibition-2027-v2/03-reservations.webp',
+    '/site-assets/exhibition-2027-v2/04-digital-menu.webp',
+    '/site-assets/exhibition-2027-v2/05-payments.webp',
+    '/site-assets/exhibition-2027-v2/06-inventory.webp',
+    '/site-assets/exhibition-2027-v2/07-sales-reports.webp',
+    '/site-assets/exhibition-2027-v2/08-qr-ordering.webp',
+    '/site-assets/exhibition-2027-v2/09-shift-planning.webp',
+    '/site-assets/exhibition-2027-v2/10-multi-location.webp',
   ];
 
   return (
