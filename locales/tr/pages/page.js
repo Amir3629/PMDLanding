@@ -3,7 +3,7 @@ import HomeHardwareRunway from '@/components/HomeHardwareRunway';
 import OfferGrid from '@/locales/tr/components/OfferGrid';
 import Workflow from '@/locales/tr/components/Workflow';
 import InteractiveDemos from '@/locales/tr/components/InteractiveDemos';
-import { StatusGallery, LifestyleMarquee } from '@/locales/tr/components/StatusGallery';
+import { StatusGallery } from '@/locales/tr/components/StatusGallery';
 import { RoleAndAISections, FlexibilityAndIntegrationSections } from '@/locales/tr/components/StorySections';
 import CTA from '@/locales/tr/components/CTA';
 import HomepageMainExperience from '@/components/homepage-main/HomepageMainExperience';
@@ -25,7 +25,6 @@ export function HomePageContent() {
       <StatusGallery />
       <InteractiveDemos />
       <FlexibilityAndIntegrationSections />
-      <LifestyleMarquee />
       <CTA
         title="PayMyDine restoranınıza nasıl uyuyor?"
         body="Ekibinizi ve mevcut sistemlerinizi anlatın. Size uygun modülleri gösterelim."

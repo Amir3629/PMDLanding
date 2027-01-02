@@ -3,7 +3,7 @@ import HomeHardwareRunway from '@/components/HomeHardwareRunway';
 import OfferGrid from "@/locales/ar/components/OfferGrid";
 import Workflow from "@/locales/ar/components/Workflow";
 import InteractiveDemos from "@/locales/ar/components/InteractiveDemos";
-import { StatusGallery, LifestyleMarquee } from "@/locales/ar/components/StatusGallery";
+import { StatusGallery } from "@/locales/ar/components/StatusGallery";
 import { RoleAndAISections, FlexibilityAndIntegrationSections } from "@/locales/ar/components/StorySections";
 import CTA from "@/locales/ar/components/CTA";
 export default function HomePage() {
@@ -26,7 +26,6 @@ export default function HomePage() {
 
       <FlexibilityAndIntegrationSections />
 
-      <LifestyleMarquee />
 
       <CTA title={"اكتشف PayMyDine في مطعمك."} body={"عرّفنا على فريقك وأنظمتك الحالية. سنعرض الوحدات المناسبة لمطعمك."} secondaryLabel={"استكشف PayMyDine AI"} secondaryHref="/ar/ai" />
 

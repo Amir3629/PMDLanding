@@ -3,10 +3,7 @@ import HomeHardwareRunway from '@/components/HomeHardwareRunway';
 import OfferGrid from '@/components/OfferGrid';
 import Workflow from '@/components/Workflow';
 import InteractiveDemos from '@/components/InteractiveDemos';
-import {
-  StatusGallery,
-  LifestyleMarquee
-} from '@/components/StatusGallery';
+import { StatusGallery } from '@/components/StatusGallery';
 import {
   RoleAndAISections,
   FlexibilityAndIntegrationSections
@@ -41,7 +38,6 @@ export function HomePageContent() {
 
       <FlexibilityAndIntegrationSections />
 
-      <LifestyleMarquee />
 
       <CTA
         title="See PayMyDine in your restaurant."

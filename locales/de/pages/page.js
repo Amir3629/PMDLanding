@@ -3,7 +3,7 @@ import HomeHardwareRunway from "@/components/HomeHardwareRunway";
 import OfferGrid from "@/locales/de/components/OfferGrid";
 import Workflow from "@/locales/de/components/Workflow";
 import InteractiveDemos from "@/locales/de/components/InteractiveDemos";
-import { StatusGallery, LifestyleMarquee } from "@/locales/de/components/StatusGallery";
+import { StatusGallery } from "@/locales/de/components/StatusGallery";
 import { RoleAndAISections, FlexibilityAndIntegrationSections } from "@/locales/de/components/StorySections";
 import CTA from "@/locales/de/components/CTA";
 import { metadataForRoute } from '@/lib/seo';
@@ -30,7 +30,6 @@ export function HomePageContent() {
 
       <FlexibilityAndIntegrationSections />
 
-      <LifestyleMarquee />
 
       <CTA title={"PayMyDine für Ihr Restaurant entdecken."} body={"Zeigen Sie uns Ihr Team und Ihre Systeme. Wir finden die passenden Module."} secondaryLabel={"PayMyDine KI entdecken"} secondaryHref="/de/ai" />
 

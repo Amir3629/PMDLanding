@@ -1,12 +1,7 @@
 import { offerCards } from '@/data/site';
 import { Icon } from './Icons';
-
-const HOME_OFFER_IMAGES = {
-  'PayMyDine AI': '/site-assets/home-product-areas-20261005/ai.webp',
-  'Analytics, Forecasting & Profitability': '/site-assets/home-product-areas-20261005/analytics-sunlit-cafe.webp',
-  'Guest CRM, Marketing & Growth': '/site-assets/home-product-areas-20261005/guest-crm-marketing-growth.webp',
-  'Integrations, Multi-location & Inventory': '/site-assets/home-product-areas-20261005/integrations-multilocation-inventory.webp'
-};
+import PosterCard from '@/components/PosterCard';
+import { POSTER_IMAGES_BY_INDEX } from '@/data/posterCards';
 
 export default function OfferGrid({ compact = false }) {
   return (
@@ -14,73 +9,38 @@ export default function OfferGrid({ compact = false }) {
       className={`section offerSection ${compact ? 'compactSection' : ''}`}
       id="what-we-offer"
     >
-
       <div className="container">
-
         {!compact && (
-
           <div className="sectionHeading centerHeading">
-
-            <span className="eyebrow">
-              9 connected product areas
-            </span>
-
-            <h2>
-              One platform. Nine connected modules.
-            </h2>
-
-
-
+            <span className="eyebrow">9 connected product areas</span>
+            <h2>One platform. Nine connected modules.</h2>
           </div>
-
         )}
 
-        <div className="offerGrid offerGridVisual">
-
-          {offerCards.map((card) => (
-
-            <a
-              className="offerCard offerCardWithImage"
-              href={card.href}
-              key={card.title}
-            >
-
-              <div className="offerCardMedia">
-
-                <img
-                  src={compact ? card.compactImage : (HOME_OFFER_IMAGES[card.title] || card.image)}
-                  alt=""
-                  loading="lazy"
-                />
-
-              </div>
-
-              <div className="offerCardBody">
-
-                <span className="iconBubble">
-                  <Icon name={card.icon}/>
-                </span>
-
-                <h3>{card.title}</h3>
-
-                <p>{card.body}</p>
-
-                <span className="cardLink">
-                  See the workflow
-                  {' '}
-                  <Icon name="arrow" size={15}/>
-                </span>
-
-              </div>
-
-            </a>
-
+        <div className={`offerGrid offerGridVisual${compact ? '' : ' offerPosterStack'}`}>
+          {offerCards.map((card, index) => (
+            compact ? (
+              <a className="offerCard offerCardWithImage" href={card.href} key={card.title}>
+                <div className="offerCardMedia">
+                  <img src={card.compactImage} alt="" loading="lazy" />
+                </div>
+                <div className="offerCardBody">
+                  <span className="iconBubble"><Icon name={card.icon} /></span>
+                  <h3>{card.title}</h3>
+                  <p>{card.body}</p>
+                  <span className="cardLink">See the workflow <Icon name="arrow" size={15} /></span>
+                </div>
+              </a>
+            ) : (
+              <PosterCard
+                card={card}
+                images={POSTER_IMAGES_BY_INDEX[index] || [card.image]}
+                key={card.title}
+              />
+            )
           ))}
-
         </div>
-
       </div>
-
     </section>
   );
 }
