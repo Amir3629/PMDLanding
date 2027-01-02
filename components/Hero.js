@@ -6,7 +6,7 @@ export default function Hero() {
       <div className="container heroGrid">
         <div className="heroCopy">
           <span className="eyebrow">
-            9 connected product areas
+            10 connected product areas
           </span>
 
           <h1 className="pmdGrowthHeroTitle">
@@ -42,7 +42,7 @@ export default function Hero() {
 
           <div className="heroProof">
             {[
-              '9 connected product areas',
+              '10 connected product areas',
               '6 AI-assisted actions',
               '6 role workspaces',
               'Source-linked AI review'

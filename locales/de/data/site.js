@@ -73,13 +73,24 @@ export const productAreas = [{
 }, {
   number: 9,
   icon: 'link',
-  title: "Integrationen, Standorte & Warenbestand",
+  title: "Integrationen & Standorte",
   href: "/de/integrations",
-  body: "Kassensysteme, Zahlungen und Lieferdienste mit Berichten verbinden.",
-  navNote: "4 Integrationsbereiche sowie zentrale Berichte, Menüs, Warenbestand, Wareneinsatz und Einkauf.",
+  body: "Kassensysteme, Zahlungen und Lieferdienste mit zentralen Berichten verbinden.",
+  navNote: "4 Integrationsbereiche sowie zentrale Berichte und gemeinsame Menüs über Standorte hinweg.",
   image: '/site-assets/custom/page-heroes/integrations-hero-chatgpt-20260814.webp',
   compactImage: '/site-assets/custom/page-heroes/integrations-hero-chatgpt-20260814.webp'
-}];
+},
+{
+  number: 10,
+  icon: 'box',
+  title: "Warenbestand & Rezepte",
+  href: "/de/solutions/inventory",
+  body: "Lager, Rezepte, Wareneinsatz und Einkauf verfolgen.",
+  navNote: "6 Bestandsfunktionen für Lager, Rezepte, Wareneinsatz, Verluste und Einkauf.",
+  image: '/site-assets/home-product-areas-20261005/integrations-multilocation-inventory.webp',
+  compactImage: '/site-assets/home-product-areas-20261005/integrations-multilocation-inventory.webp'
+}
+];
 const productLink = index => {
   const item = productAreas[index];
   return [item.title, item.href, item.navNote, item.number];
@@ -95,7 +106,7 @@ export const primaryNav = [{
     links: [productLink(3), productLink(4), productLink(5)]
   }, {
     title: "Teams, Gäste & Wachstum",
-    links: [productLink(6), productLink(7), productLink(8)]
+    links: [productLink(6), productLink(7), productLink(8), productLink(9)]
   }]
 }, {
   label: "Integrationen",
@@ -153,6 +164,31 @@ export const imageGroups = {
   }, (_, i) => `/site-assets/table/${i + 1}.webp`)
 };
 export const solutionPages = {
+  inventory: {
+    eyebrow: "Warenbestand & Rezeptverwaltung",
+    title: "Bestand kennen. Marge sichern.",
+    intro: "Lager, Rezepte, Wareneinsatz und Einkauf über Standorte hinweg verfolgen.",
+    storyEyebrow: "Bestand & Rezepte",
+    capabilityEyebrow: "6 Bestandsfunktionen",
+    capabilityTitle: "Jede Zutat mit Rezept und Kosten verbunden.",
+    capabilityBody: "Lagerbewegungen, Rezeptmengen, Lieferanteneinkäufe und Wareneinsatz bleiben verbunden, damit Manager Abweichungen erklären und sicher nachbestellen können.",
+    ctaTitle: "Möchten Sie Warenbestand & Rezeptverwaltung kennenlernen?",
+    ctaBody: "Wir zeigen Bestandszählungen, Rezepte, Wareneinsatz, Verluste, Lieferantenbestellungen und Einkaufsplanung für Ihre Küche.",
+    heroImage: '/site-assets/home-product-areas-20261005/integrations-multilocation-inventory.webp',
+    accent: 'green',
+    highlights: [["Lagerartikel", "Zutaten, Mengen und Einheiten in einer live gepflegten Bestandsansicht."], ["Rezepte", "Menüartikel mit Zutatenmengen verbinden, damit Verkäufe den Bestand korrekt abbuchen."], ["Wareneinsatz", "Artikel- und Menüspannen anhand aktueller Rezept- und Einkaufskosten sehen."], ["Einkauf", "Lieferantenbestellungen aus Meldebeständen, Verbrauch und Lieferzeiten planen."]],
+    story: [{
+      title: "Jedes verkaufte Gericht erklärt seine Lagerbewegung.",
+      body: "Rezeptverknüpfungen machen aus Bestellungen Zutatenverbrauch, sodass theoretischer und gezählter Bestand sicher verglichen werden können.",
+      image: '/site-assets/extra/chef-warm-kitchen.webp'
+    }, {
+      title: "Nachbestellen, bevor ein Artikel ausgeht.",
+      body: "Meldebestände, Verbrauchshistorie und Lieferzeiten unterstützen die Einkaufsplanung statt kurzfristiger Bestellungen.",
+      image: '/site-assets/extra/bistro-dashboard.webp'
+    }],
+    bullets: ["Lagerartikel", "Rezepte", "Wareneinsatz", "Verluste", "Lieferantenbestellungen", "Einkaufsplanung"]
+  },
+
   operations: {
     eyebrow: "Restaurantbetrieb",
     title: "Sehen Sie, wo der Service Unterstützung braucht.",

@@ -82,12 +82,22 @@ export const productAreas = [
   {
     number: 9,
     icon: 'link',
-    title: 'Integrations, Multi-location & Inventory',
+    title: 'Integrations & Multi-Location',
     href: '/integrations',
-    body: 'Connect supported POS, payments and delivery data with reporting.',
-    navNote: '4 integration types plus central reporting, menus, inventory, food cost and purchasing.',
+    body: 'Connect supported POS, payments and delivery data with central reporting.',
+    navNote: '4 integration types plus central reporting and shared menus across locations.',
     image: '/site-assets/custom/page-heroes/integrations-hero-chatgpt-20260814.webp',
     compactImage: '/site-assets/custom/page-heroes/integrations-hero-chatgpt-20260814.webp'
+  },
+  {
+    number: 10,
+    icon: 'box',
+    title: 'Inventory & Recipe Management',
+    href: '/solutions/inventory',
+    body: 'Track stock, recipes, food cost and purchasing.',
+    navNote: '6 inventory controls for stock, recipes, food cost, wastage and purchasing.',
+    image: '/site-assets/home-product-areas-20261005/integrations-multilocation-inventory.webp',
+    compactImage: '/site-assets/home-product-areas-20261005/integrations-multilocation-inventory.webp'
   }
 ];
 
@@ -111,7 +121,7 @@ export const primaryNav = [
       },
       {
         title: 'Teams, guests & scale',
-        links: [productLink(6), productLink(7), productLink(8)]
+        links: [productLink(6), productLink(7), productLink(8), productLink(9)]
       }
     ]
   },
@@ -169,6 +179,39 @@ export const imageGroups = {
 };
 
 export const solutionPages = {
+  inventory: {
+    eyebrow: 'Inventory & Recipe Management',
+    title: "Know what's left. Protect every margin.",
+    intro: 'Track stock, recipes, food cost and purchasing across locations.',
+    storyEyebrow: 'Inventory & recipes',
+    capabilityEyebrow: '6 inventory controls',
+    capabilityTitle: 'Every ingredient tied to a recipe and a cost.',
+    capabilityBody: 'Stock movements, recipe quantities, supplier purchases and food cost stay connected so managers can explain variance and reorder with confidence.',
+    ctaTitle: 'Want to explore Inventory & Recipe Management?',
+    ctaBody: 'We can walk through stock counts, recipes, food cost, wastage, supplier orders and purchase planning for your kitchen.',
+    heroImage: '/site-assets/home-product-areas-20261005/integrations-multilocation-inventory.webp',
+    accent: 'green',
+    highlights: [
+      ['Stock items', 'Keep ingredients, quantities and units in one live inventory view.'],
+      ['Recipes', 'Connect menu items to ingredient quantities so sales deduct stock correctly.'],
+      ['Food cost', 'See item and menu margins using current recipe and purchase costs.'],
+      ['Purchasing', 'Plan supplier orders from par levels, usage and lead times.']
+    ],
+    story: [
+      {
+        title: 'Every sold dish explains its stock movement.',
+        body: 'Recipe links turn orders into ingredient usage, so theoretical and counted stock can be compared with confidence.',
+        image: '/site-assets/extra/chef-warm-kitchen.webp'
+      },
+      {
+        title: 'Reorder before an item runs out.',
+        body: 'Par levels, usage history and supplier lead times support purchase planning instead of last-minute ordering.',
+        image: '/site-assets/extra/bistro-dashboard.webp'
+      }
+    ],
+    bullets: ['Stock items', 'Recipes', 'Food cost', 'Wastage', 'Supplier orders', 'Purchase planning']
+  },
+
   operations: {
     eyebrow: 'Restaurant Operations',
     title: 'Know what needs attention during service.',

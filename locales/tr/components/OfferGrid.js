@@ -12,8 +12,8 @@ export default function OfferGrid({ compact = false }) {
       <div className="container">
         {!compact && (
           <div className="sectionHeading centerHeading">
-            <span className="eyebrow">Birbirine bağlı 9 ürün alanı</span>
-            <h2>Tek platform. Birbirine bağlı dokuz modül.</h2>
+            <span className="eyebrow">Birbirine bağlı 10 ürün alanı</span>
+            <h2>Tek platform. Birbirine bağlı on modül.</h2>
             <nav className="offerPosterIndex" aria-label="Modules">
               {offerCards.map((card, index) => (
                 <a href={card.href} key={card.title}>

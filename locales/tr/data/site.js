@@ -82,12 +82,22 @@ export const productAreas = [
   {
     number: 9,
     icon: 'link',
-    title: 'Entegrasyonlar, Çoklu Şube ve Stok',
+    title: 'Entegrasyonlar ve Çoklu Şube',
     href: '/tr/integrations',
-    body: '4 sistem türünü bağlayın — POS, muhasebe, teslimat ve ödemeler — ardından merkezi raporlama, ortak menüler, stok, gıda maliyeti ve satın alma içeriğini ekleyin.',
-    navNote: '4 entegrasyon tipine ek olarak merkezi raporlama, menüler, stok, gıda maliyeti ve satın alma.',
+    body: 'Desteklenen POS, ödeme ve teslimat verilerini merkezi raporlamayla bağlayın.',
+    navNote: '4 entegrasyon türü ile merkezi raporlama ve şubeler arası ortak menüler.',
     image: '/site-assets/custom/page-heroes/integrations-hero-chatgpt-20260814.webp',
     compactImage: '/site-assets/custom/page-heroes/integrations-hero-chatgpt-20260814.webp'
+  },
+  {
+    number: 10,
+    icon: 'box',
+    title: 'Stok & Reçete Yönetimi',
+    href: '/tr/solutions/inventory',
+    body: 'Stok, reçeteler, gıda maliyeti ve satın alımı takip edin.',
+    navNote: 'Stok, reçeteler, gıda maliyeti, fire ve satın alım için 6 kontrol.',
+    image: '/site-assets/home-product-areas-20261005/integrations-multilocation-inventory.webp',
+    compactImage: '/site-assets/home-product-areas-20261005/integrations-multilocation-inventory.webp'
   }
 ];
 
@@ -111,7 +121,7 @@ export const primaryNav = [
       },
       {
         title: 'Takımlar, müşteriler ve ölçek',
-        links: [productLink(6), productLink(7), productLink(8)]
+        links: [productLink(6), productLink(7), productLink(8), productLink(9)]
       }
     ]
   },
@@ -169,6 +179,31 @@ export const imageGroups = {
 };
 
 export const solutionPages = {
+  inventory: {
+    eyebrow: 'Stok & Reçete Yönetimi',
+    title: 'Ne kaldığını bilin. Marjınızı koruyun.',
+    intro: 'Şubeler arasında stok, reçeteler, gıda maliyeti ve satın alımı takip edin.',
+    storyEyebrow: 'Stok & reçeteler',
+    capabilityEyebrow: '6 stok kontrolü',
+    capabilityTitle: 'Her malzeme bir reçeteye ve maliyete bağlı.',
+    capabilityBody: 'Stok hareketleri, reçete miktarları, tedarikçi alımları ve gıda maliyeti birlikte kalır; yöneticiler farkı açıklayabilir ve güvenle sipariş verebilir.',
+    ctaTitle: 'Stok & Reçete Yönetimini keşfetmek ister misiniz?',
+    ctaBody: 'Mutfakınız için stok sayımları, reçeteler, gıda maliyeti, fire, tedarikçi siparişleri ve satın alma planlamasını birlikte inceleyebiliriz.',
+    heroImage: '/site-assets/home-product-areas-20261005/integrations-multilocation-inventory.webp',
+    accent: 'green',
+    highlights: [['Stok kalemleri', 'Malzemeleri, miktarları ve birimleri tek bir canlı stok görünümünde tutun.'], ['Reçeteler', 'Menü ürünlerini malzeme miktarlarına bağlayın; satışlar stoğu doğru düşsün.'], ['Gıda maliyeti', 'Güncel reçete ve alım maliyetleriyle ürün ve menü marjlarını görün.'], ['Satın alma', 'Minimum stok, kullanım ve teslim sürelerine göre tedarikçi siparişlerini planlayın.']],
+    story: [{
+      title: 'Satılan her tabak stok hareketini açıklar.',
+      body: 'Reçete bağlantıları siparişleri malzeme kullanımına dönüştürür; böylece teorik ve sayılan stok güvenle karşılaştırılabilir.',
+      image: '/site-assets/extra/chef-warm-kitchen.webp'
+    }, {
+      title: 'Bir ürün bitmeden yeniden sipariş verin.',
+      body: 'Minimum stok seviyeleri, kullanım geçmişi ve tedarikçi teslim süreleri, son dakika siparişleri yerine planlı satın alımı destekler.',
+      image: '/site-assets/extra/bistro-dashboard.webp'
+    }],
+    bullets: ['Stok kalemleri', 'Reçeteler', 'Gıda maliyeti', 'Fire', 'Tedarikçi siparişleri', 'Satın alma planı']
+  },
+
   operations: {
     eyebrow: 'Restoran Operasyonları',
     title: 'Masaları, siparişleri ve istisnaları servis sorununa dönüşmeden görün.',

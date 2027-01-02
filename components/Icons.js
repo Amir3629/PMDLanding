@@ -21,6 +21,7 @@ export function Icon({ name, size = 24 }) {
     kitchen: <svg {...common}><path d="M5 3v8M9 3v8M5 7h4M7 11v10M16 3v18M16 3c3 2 3 7 0 9"/></svg>,
     table: <svg {...common}><path d="M4 8h16M6 8v10M18 8v10M3 5h18"/></svg>,
     qr: <svg {...common}><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM15 14h2v2h-2zM19 14h2v4h-2zM14 19h4v2h-4zM20 20h1v1h-1z"/></svg>,
+    box: <svg {...common}><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>,
     link: <svg {...common}><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7.07-7.07l-1.15 1.15"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7.07 7.07l1.15-1.15"/></svg>,
     check: <svg {...common}><path d="m5 12 4 4L19 6"/></svg>,
     arrow: <svg {...common}><path d="M5 12h14M13 6l6 6-6 6"/></svg>,

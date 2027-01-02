@@ -7,5 +7,6 @@ export const POSTER_IMAGES_BY_INDEX = [
   '/site-assets/exhibition-2027-v3/07-sales-reports.webp',
   '/site-assets/exhibition-2027-v3/09-shift-planning.webp',
   '/site-assets/exhibition-2027-v3/08-qr-ordering.webp',
+  '/site-assets/exhibition-2027-v3/10-multi-location.webp',
   '/site-assets/exhibition-2027-v3/06-inventory.webp'
 ];

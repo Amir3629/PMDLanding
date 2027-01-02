@@ -73,13 +73,24 @@ export const productAreas = [{
 }, {
   number: 9,
   icon: 'link',
-  title: "التكاملات وتعدد الفروع والمخزون",
+  title: "التكاملات وتعدد الفروع",
   href: "/ar/integrations",
-  body: "اربط 4 أنواع من الأنظمة — POS، والمحاسبة، والتوصيل، والمدفوعات — ثم أضف التقارير المركزية، والقوائم المشتركة، والمخزون، وتكلفة الطعام، وسياق المشتريات.",
-  navNote: "4 أنواع من التكاملات، إضافة إلى التقارير المركزية والقوائم والمخزون وتكلفة الطعام والمشتريات.",
+  body: "اربط أنظمة POS والمدفوعات والتوصيل مع التقارير المركزية.",
+  navNote: "4 أنواع من التكاملات مع التقارير المركزية والقوائم المشتركة بين الفروع.",
   image: '/site-assets/custom/page-heroes/integrations-hero-chatgpt-20260814.webp',
   compactImage: '/site-assets/custom/page-heroes/integrations-hero-chatgpt-20260814.webp'
-}];
+},
+{
+  number: 10,
+  icon: 'box',
+  title: "إدارة المخزون والوصفات",
+  href: "/ar/solutions/inventory",
+  body: "تتبّع المخزون والوصفات وتكلفة الطعام والمشتريات.",
+  navNote: "6 أدوات للمخزون والوصفات وتكلفة الطعام والهدر والمشتريات.",
+  image: '/site-assets/home-product-areas-20261005/integrations-multilocation-inventory.webp',
+  compactImage: '/site-assets/home-product-areas-20261005/integrations-multilocation-inventory.webp'
+}
+];
 const productLink = index => {
   const item = productAreas[index];
   return [item.title, item.href, item.navNote, item.number];
@@ -95,7 +106,7 @@ export const primaryNav = [{
     links: [productLink(3), productLink(4), productLink(5)]
   }, {
     title: "الفرق والضيوف والتوسع",
-    links: [productLink(6), productLink(7), productLink(8)]
+    links: [productLink(6), productLink(7), productLink(8), productLink(9)]
   }]
 }, {
   label: "التكاملات",
@@ -153,6 +164,31 @@ export const imageGroups = {
   }, (_, i) => `/site-assets/table/${i + 1}.webp`)
 };
 export const solutionPages = {
+  inventory: {
+    eyebrow: "إدارة المخزون والوصفات",
+    title: "اعرف ما تبقى. واحمِ هامش الربح.",
+    intro: "تتبّع المخزون والوصفات وتكلفة الطعام والمشتريات عبر الفروع.",
+    storyEyebrow: "المخزون والوصفات",
+    capabilityEyebrow: "6 أدوات للمخزون",
+    capabilityTitle: "كل مكوّن مرتبط بوصفة وتكلفة.",
+    capabilityBody: "تبقى حركات المخزون وكميات الوصفات ومشتريات الموردين وتكلفة الطعام مترابطة، ليتمكن المديرون من تفسير الفروقات وإعادة الطلب بثقة.",
+    ctaTitle: "هل تريد استكشاف إدارة المخزون والوصفات؟",
+    ctaBody: "يمكننا استعراض جرد المخزون والوصفات وتكلفة الطعام والهدر وطلبات الموردين وتخطيط المشتريات لمطبخك.",
+    heroImage: '/site-assets/home-product-areas-20261005/integrations-multilocation-inventory.webp',
+    accent: 'green',
+    highlights: [["أصناف المخزون", "احتفظ بالمكونات والكميات والوحدات في عرض مخزون حي واحد."], ["الوصفات", "اربط أصناف القائمة بكميات المكونات لتخصم المبيعات المخزون بشكل صحيح."], ["تكلفة الطعام", "اطّلع على هوامش الأصناف والقوائم باستخدام تكاليف الوصفات والمشتريات الحالية."], ["المشتريات", "خطّط طلبات الموردين وفق حدود المخزون والاستخدام ومهل التوريد."]],
+    story: [{
+      title: "كل طبق يُباع يفسّر حركة مخزونه.",
+      body: "تحوّل روابط الوصفات الطلبات إلى استخدام للمكونات، ليمكن مقارنة المخزون النظري والمعدود بثقة.",
+      image: '/site-assets/extra/chef-warm-kitchen.webp'
+    }, {
+      title: "أعد الطلب قبل نفاد الصنف.",
+      body: "تدعم حدود المخزون وسجل الاستخدام ومهل الموردين تخطيط المشتريات بدل الطلب في اللحظة الأخيرة.",
+      image: '/site-assets/extra/bistro-dashboard.webp'
+    }],
+    bullets: ["أصناف المخزون", "الوصفات", "تكلفة الطعام", "الهدر", "طلبات الموردين", "تخطيط المشتريات"]
+  },
+
   operations: {
     eyebrow: "عمليات المطعم",
     title: "انظر الطاولات والطلبات والاستثناءات قبل أن تصبح مشاكل في الخدمات.",
