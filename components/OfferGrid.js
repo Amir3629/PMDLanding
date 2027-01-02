@@ -14,6 +14,14 @@ export default function OfferGrid({ compact = false }) {
           <div className="sectionHeading centerHeading">
             <span className="eyebrow">9 connected product areas</span>
             <h2>One platform. Nine connected modules.</h2>
+            <nav className="offerPosterIndex" aria-label="Modules">
+              {offerCards.map((card, index) => (
+                <a href={card.href} key={card.title}>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  {card.title}
+                </a>
+              ))}
+            </nav>
           </div>
         )}
 
@@ -34,7 +42,7 @@ export default function OfferGrid({ compact = false }) {
             ) : (
               <PosterCard
                 card={card}
-                images={POSTER_IMAGES_BY_INDEX[index] || [card.image]}
+                image={POSTER_IMAGES_BY_INDEX[index] || card.image}
                 key={card.title}
               />
             )

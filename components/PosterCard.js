@@ -1,12 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Icon } from './Icons';
 
-export default function PosterCard({ card, images = [] }) {
+export default function PosterCard({ card, image }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
-  const [activeImage, setActiveImage] = useState(0);
 
   useEffect(() => {
     const el = ref.current;
@@ -30,16 +28,6 @@ export default function PosterCard({ card, images = [] }) {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (images.length < 2) return undefined;
-    const timer = window.setInterval(() => {
-      setActiveImage((index) => (index + 1) % images.length);
-    }, 6000);
-    return () => window.clearInterval(timer);
-  }, [images.length]);
-
-  const list = images.length ? images : [card.image];
-
   return (
     <a
       ref={ref}
@@ -47,27 +35,13 @@ export default function PosterCard({ card, images = [] }) {
       href={card.href}
       aria-label={card.title}
     >
-      <div className="offerPosterMedia">
-        {list.map((src, index) => (
-          <img
-            key={src}
-            src={src}
-            alt={index === 0 ? card.title : ''}
-            loading="lazy"
-            decoding="async"
-            className={index === activeImage % list.length ? 'isActive' : ''}
-          />
-        ))}
-      </div>
-      <div className="offerPosterOverlay">
-        <span className="offerPosterNumber">0{card.number}</span>
-        <h3>{card.title}</h3>
-        <p>{card.body}</p>
-        <span className="offerPosterLink">
-          Explore
-          <Icon name="arrow" size={16} />
-        </span>
-      </div>
+      <img
+        className="offerPosterImg"
+        src={image || card.image}
+        alt={card.title}
+        loading="lazy"
+        decoding="async"
+      />
     </a>
   );
 }
