@@ -43,18 +43,16 @@ export function StatusGallery() {
 
 export function LifestyleMarquee() {
   const images = [
-    '/site-assets/extra/seaside-dinner.webp',
-    '/site-assets/extra/twilight-cafe.webp',
-    '/site-assets/extra/friends-split-bill.webp',
-    '/site-assets/extra/friends-qr.webp',
-    '/site-assets/extra/bill-paid-cafe.webp',
-    '/site-assets/extra/split-bill-table.webp',
-    '/site-assets/custom/split-friends-replacement.webp',
-    '/site-assets/extra/qr-ordering-experience.webp',
-    imageGroups.social[0],
-    imageGroups.social[2],
-    imageGroups.table[3],
-    imageGroups.kitchen[3]
+    '/site-assets/exhibition-2027/01-point-of-sale.webp',
+    '/site-assets/exhibition-2027/02-kitchen-display.webp',
+    '/site-assets/exhibition-2027/03-reservations.webp',
+    '/site-assets/exhibition-2027/04-digital-menu.webp',
+    '/site-assets/exhibition-2027/05-payments.webp',
+    '/site-assets/exhibition-2027/06-inventory.webp',
+    '/site-assets/exhibition-2027/07-sales-reports.webp',
+    '/site-assets/exhibition-2027/08-qr-ordering.webp',
+    '/site-assets/exhibition-2027/09-shift-planning.webp',
+    '/site-assets/exhibition-2027/10-multi-location.webp',
   ];
 
   return (
